@@ -213,8 +213,13 @@ def energy_balance(profiles, training):
         lbm = w * (1 - bf / 100.0)
         bmr = 370 + 21.6 * lbm
         days = rhythm.get(key, [])
-        n_train = sum(1 for x in days if x.get("type") == "training")
-        n_move = sum(1 for x in days if x.get("type") == "move")
+        # A "light" training day (the evening swap: ~15 min of Rayofi plus a
+        # walk) costs about what a walking day does, not what a full session does.
+        n_train = sum(1 for x in days
+                      if x.get("type") == "training" and not x.get("light"))
+        n_move = sum(1 for x in days
+                     if x.get("type") == "move"
+                     or (x.get("type") == "training" and x.get("light")))
         # a sedentary base, plus what the week actually contains
         factor = 1.2 + 0.05 * n_train + 0.025 * n_move
         target = p["dailyTargets"]["calories"]
