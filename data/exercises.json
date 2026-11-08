@@ -1380,7 +1380,7 @@
     },
     "rayofi-row": {
       "id": "rayofi-row",
-      "name": "Rayofi Row (one arm)",
+      "name": "Rayofi Row (two-handed)",
       "equipment": "Rayofi Go-Tone Pro",
       "locations": [
         "home",
@@ -1391,7 +1391,7 @@
         "upper back",
         "lats"
       ],
-      "cue": "One handle — pull one elbow to the ribs, no swing, then switch sides.",
+      "cue": "Both handles on the one cable — sit upright, pull the elbows to the ribs, shoulder blades together, no swing.",
       "video": {
         "id": "wNF_bqilP1Q",
         "url": "https://www.youtube.com/watch?v=wNF_bqilP1Q",

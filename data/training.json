@@ -122,8 +122,8 @@
   },
   "locationNotes": {
     "gym": "Holmes Place · cable tower + machines. All primary exercises run on the cable tower — constant tension, exact progression.",
-    "home": "Everything at home runs on the Rayofi Go-Tone Pro: one unit, 3-30 kg, anchors to a doorframe, chair, or your own foot. One unit means pulls go one arm at a time.",
-    "travel": "The Rayofi Go-Tone Pro is the entire travel kit — under a kilo, anchors to any door. Same one-unit rules as at home: the pulls go one arm at a time, and the second handle covers the two-handed moves."
+    "home": "Everything at home runs on the Rayofi Go-Tone Pro: one unit, 3-30 kg, anchors to a doorframe, chair, or your own foot. Lat pulldown and lateral raise go one arm at a time; row and pull-aparts use both handles.",
+    "travel": "The Rayofi Go-Tone Pro is the entire travel kit — under a kilo, anchors to any door. Same rules as at home: lat pulldown and lateral raise one arm at a time, row and pull-aparts with both handles."
   },
   "equipmentByLocation": {
     "gym": [
@@ -297,18 +297,18 @@
               "cue": "Anchor high, kneel, pull the elbow down and out, squeeze the lat. Only one Rayofi, so this is one arm at a time — both sides make one set. Left then right back to back — the other side is the rest. Pause only after both, not between sides."
             },
             {
-              "name": "Rayofi Row (one arm)",
+              "name": "Rayofi Row (two-handed)",
               "ref": "gym: Cable Row",
               "focus": "a",
               "tier": "primary",
               "sets": 3,
-              "reps": "10-12/side",
+              "reps": "10-12",
               "extras": {
                 "rir": "RIR 2",
                 "rest": "90s",
-                "load": "12 kg · start"
+                "load": "24 kg · start"
               },
-              "cue": "Upright, pull the elbow to the ribs, shoulder blades together, no swing. Only one Rayofi, so this is one arm at a time — both sides make one set. Left then right back to back — the other side is the rest. Pause only after both, not between sides."
+              "cue": "Both handles on the one cable. Upright, pull the elbows to the ribs, shoulder blades together, no swing."
             },
             {
               "name": "Rayofi Rear Delt Pull-Apart",
@@ -352,7 +352,7 @@
               "cue": "Maintenance — hold, don't build. Demo video shows a standing variant — this one is done lying back. Rayofi under one foot, flat on the floor. Hold the handle in both hands, pressed into your hip crease. Shoulders on a low bench or the floor, knees bent, other foot flat. Drive the hips to a straight line from knee to shoulder, squeeze 1s at the top, lower under control."
             }
           ],
-          "durationMin": 38
+          "durationMin": 36
         },
         "evening": {
           "title": "Evening Swap",
@@ -540,17 +540,17 @@
               "cue": "The shoulder that makes the waist look narrower. Lead with the elbow. Left then right back to back — the other side is the rest. Pause only after both, not between sides."
             },
             {
-              "name": "Rayofi Row (one arm)",
+              "name": "Rayofi Row (two-handed)",
               "focus": "a",
               "tier": "primary",
               "sets": 2,
-              "reps": "10-12/side",
+              "reps": "10-12",
               "extras": {
                 "rir": "RIR 2-3",
                 "rest": "75s",
-                "load": "8 kg · start"
+                "load": "16 kg · start"
               },
-              "cue": "Upright, elbow to the ribs, shoulder blades together. Only one Rayofi, so this is one arm at a time — both sides make one set. Left then right back to back — the other side is the rest. Pause only after both, not between sides."
+              "cue": "Both handles on the one cable. Upright, pull the elbows to the ribs, shoulder blades together, no swing."
             },
             {
               "name": "Push-Up (knee or standard)",
@@ -577,7 +577,7 @@
               "cue": "Anchor high, pull the elbow down and out, shoulder blade down. Only one Rayofi, so this is one arm at a time — both sides make one set. Left then right back to back — the other side is the rest. Pause only after both, not between sides."
             }
           ],
-          "durationMin": 40
+          "durationMin": 38
         },
         "evening": {
           "title": "Evening Swap",
@@ -742,17 +742,17 @@
               "shared": true
             },
             {
-              "name": "Rayofi Row (one arm)",
+              "name": "Rayofi Row (two-handed)",
               "focus": "a",
               "tier": "primary",
               "sets": 3,
-              "reps": "10-12/side",
+              "reps": "10-12",
               "extras": {
                 "rest": "75s"
               },
-              "philippLoad": "12 kg · start",
-              "euniceLoad": "8 kg · start",
-              "cue": "One handle — sit facing the anchor, pull one elbow to the ribs, no swing. Left then right back to back — the other side is the rest. Pause only after both, not between sides.",
+              "philippLoad": "24 kg · start",
+              "euniceLoad": "16 kg · start",
+              "cue": "Both handles on the one cable — sit facing the anchor, pull the elbows to the ribs, no swing.",
               "shared": true
             },
             {
@@ -770,7 +770,7 @@
               "shared": true
             }
           ],
-          "durationMin": 35
+          "durationMin": 33
         }
       }
     },
@@ -827,17 +827,17 @@
               "shared": true
             },
             {
-              "name": "Rayofi Row (one arm)",
+              "name": "Rayofi Row (two-handed)",
               "focus": "a",
               "tier": "primary",
               "sets": 3,
-              "reps": "10-12/side",
+              "reps": "10-12",
               "extras": {
                 "rest": "75s"
               },
-              "philippLoad": "12 kg · start",
-              "euniceLoad": "8 kg · start",
-              "cue": "Upright, elbow to the ribs, shoulder blades together, no swing. Only one Rayofi, so this is one arm at a time — both sides make one set. Left then right back to back — the other side is the rest. Pause only after both, not between sides.",
+              "philippLoad": "24 kg · start",
+              "euniceLoad": "16 kg · start",
+              "cue": "Both handles on the one cable. Upright, pull the elbows to the ribs, shoulder blades together, no swing.",
               "shared": true
             },
             {
@@ -870,7 +870,7 @@
               "shared": true
             }
           ],
-          "durationMin": 42
+          "durationMin": 40
         }
       }
     }
@@ -925,7 +925,7 @@
     "jointGymSessions": "Training together at one station was never the problem; he said it worked. What failed was the old Friday plan, which gave them five shared exercises and then split into different tails, so they started together and had to separate halfway. A joint session works if the list is genuinely identical.",
     "homeIsPerPerson": "Home is not a shared session. Each of them does their own session there when the weather stops the gym trip; Friday's Rayofi session is the only genuinely shared one at home. If both are rained out the same day they take turns on the one unit.",
     "travelIsShared": "Travel is the opposite — always one shared session, both of them, same exercises, swapping during rest, because there is only one Rayofi to pack.",
-    "oneRayofi": "They own exactly one Rayofi Go-Tone Pro. Anything that would be a wide-bar two-hand pull at the gym goes one arm at a time, with per-side rep counts; the rear delt pull-apart is the exception, which is what the second cable handle is for. When both train at once they take turns and the rest period is the swap. Every load is marked '· start' because none of them has been measured on the device — see rayofiStartingLoads for where each number came from. The 30 kg ceiling only realistically bites on his one-arm lat pulldown.",
+    "oneRayofi": "They own exactly one Rayofi Go-Tone Pro. Anything that would be a wide-bar two-hand pull at the gym goes one arm at a time, with per-side rep counts; the rear delt pull-apart is the exception, which is what the second cable handle is for. When both train at once they take turns and the rest period is the swap. Every load is marked '· start' because none of them has been measured on the device — see rayofiStartingLoads for where each number came from. The 30 kg ceiling only realistically bites on his one-arm lat pulldown. UPDATE 2026-11-08: the row is two-handed now (both handles on the one cable); only the pulldown and the lateral raise are still one arm at a time. See twoHandedRow.",
     "eunicesMonday": "eGym, always, and recorded as a single line rather than a station list: the machines pick and progress their own resistance, so there is nothing here to plan a load or a set count for. Reconstructing it as individual exercises would be invention.",
     "conferenceWeeks": "His Tuesday gym day moves to Wednesday on conference weeks. Nothing else shifts.",
     "rayofiStartingLoads": "Now written into the sessions rather than kept here, because a number he cannot see while standing at the device is no use. Philipp's are derived from his MacroFactor workout log (Aug 2026 cable sets): lateral raise 5 kg transfers directly since it was already logged single-arm; row and pulldown are roughly 55% of his two-handed loads; face pull 10 kg and crunch 20 kg transfer near enough; biceps curl 7 kg is half of the 15 kg he did two-armed on a straight bar. Eunice has no workout export, so hers are conservative guesses to climb from, not derived. Everything is marked '· start' and should be replaced with real numbers after the first session. The stack figures they came from are not force at the handle, which is what the Rayofi reads.",
@@ -937,6 +937,7 @@
     "homeLocationNoteFull": "Full version of locationNotes.home before the 2026-09-10 trim (509 chars vs. gym's 122): Everything at home runs on the Rayofi Go-Tone Pro: motor-controlled resistance from 3 to 30 kg, dialled in rather than stacked, anchored to a doorframe, a chair, or your own foot. One quick-attach handle ships with it; the second is for the two-handed moves. There is only one unit, so anything that would be a wide-bar two-hand pull at the gym goes one arm at a time here, and the rep counts say so. Rayofi's manual gives no anchor height per exercise — their videos do, worth watching once per new movement.",
     "eveningSwap": "Added 2026-10-29. Both are mentally tired after work, so the evening is built to survive a bad day: one person lifts ~15 min while the other walks, then they swap (30 min total, inside their 30-45 target). One Rayofi, so nobody waits. Exercises are ordered by value and the first two are the session; the third is a bonus. Chosen as a trainer against the actual goal -- athletic, lean, harmonious, not bodybuilder: Philipp gets the taper drivers (side delt, lat) plus rear delt for balance; Eunice gets glutes, lat and side delt (shoulder-to-hip ratio). Biceps curl was in the first sketch and was dropped: rows and pulldowns already train it, and more arm moves the proportions toward bodybuilder. Avoid heavy shrugs (thicker traps) and weighted side bends (thicker waist). Wed and Thu because neither of them has a strength day then. Typed `light: true` in weeklyRhythm so check_targets.py counts these days like walking days, not like full sessions. NOT done on purpose: shortening the gym session -- wait two or three weeks to see whether the evenings actually happen.",
     "dayMatching": "build_hub_page.py and build_workout_page.py match a session to a weekday by finding the FULL weekday word (e.g. 'tuesday') in the session's `day` text. Philipp's gym session was 'Tue (Wed on conference weeks) & Sun', which contains neither 'tuesday' nor 'sunday', so the Hub said 'No session recorded' on both of his gym days. It is 'Tuesday & Sunday' now. Do NOT write 'Wednesday' into it: the Hub tries the gym first and would then show the gym session on every Wednesday instead of the evening swap.",
-    "gymTrim": "2026-11-01. His idea: give the non-gym days a job so the gym days stay short. Weekly sets are moved, not dropped. Gym 9 -> 6 exercises, ~58 -> ~46 min: Rear Delt Fly gone (the Rayofi pull-apart does it at the evening swap and on Friday), Triceps Pushdown gone (the press loads the triceps), Hollow Hold moved to the evening (no equipment), Lateral Raise 3 -> 2 sets (4 more a week at home). Kept: lat pulldown, chest press, row, hip thrust, leg press -- the heavy work the Rayofi's 30 kg cannot replace, and what holds muscle while the focus is fat loss. Biceps curl removed from both people's Optional Extras: rows and pulldowns already train it, and for an athletic-lean, not-bodybuilder look more arm is the wrong direction. REVISIT when he is clearly leaner: add 1-2 sets of arm work if the arms look flat, and give the legs a little more than maintenance so the body does not read top-heavy. Eunice's gym is eGym and untouched. The evenings must actually happen for this to work; if they are skipped, the gym has lost the sets. No body-composition figure belongs here: this file ships to a public site."
+    "gymTrim": "2026-11-01. His idea: give the non-gym days a job so the gym days stay short. Weekly sets are moved, not dropped. Gym 9 -> 6 exercises, ~58 -> ~46 min: Rear Delt Fly gone (the Rayofi pull-apart does it at the evening swap and on Friday), Triceps Pushdown gone (the press loads the triceps), Hollow Hold moved to the evening (no equipment), Lateral Raise 3 -> 2 sets (4 more a week at home). Kept: lat pulldown, chest press, row, hip thrust, leg press -- the heavy work the Rayofi's 30 kg cannot replace, and what holds muscle while the focus is fat loss. Biceps curl removed from both people's Optional Extras: rows and pulldowns already train it, and for an athletic-lean, not-bodybuilder look more arm is the wrong direction. REVISIT when he is clearly leaner: add 1-2 sets of arm work if the arms look flat, and give the legs a little more than maintenance so the body does not read top-heavy. Eunice's gym is eGym and untouched. The evenings must actually happen for this to work; if they are skipped, the gym has lost the sets. No body-composition figure belongs here: this file ships to a public site.",
+    "twoHandedRow": "2026-11-08. He asked to do pulls with both hands to save time and confirmed he can pull with two handles on the one cable. Row is now two-handed everywhere (home, Friday, travel). The saving is smaller than it sounds, about 1-2 min per exercise, because sides already ran back to back with one rest after the pair. Loads are doubled (12 -> 24, 8 -> 16 kg), assuming the cable force splits evenly across the two handles -- an assumption, not measured; they are still '- start'. Lat pulldown stays one arm: his 20 kg per arm would be 40 kg on one cable, over the 30 kg ceiling. Eunice's pulldown (10 -> 20 kg) would fit, but Friday shares the exercise and his load blocks it, so it stays one arm for both. Lateral raise stays one arm: two handles on one cable pull the same way, a side raise needs two directions. The demo video (Rayofi's bent-over row with the door attachment) is kept as the demo."
   }
 }
