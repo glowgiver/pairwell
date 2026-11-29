@@ -1,7 +1,7 @@
 /* Pairwell service worker.
    Update rule: bump CACHE whenever files have changed. */
 
-const CACHE = "hub-v109";
+const CACHE = "hub-v110";
 
 const SHELL = [
   "./",
