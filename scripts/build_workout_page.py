@@ -279,6 +279,10 @@ html = """<!DOCTYPE html>
   }
   .today-note b{color:var(--text);font-weight:600}
 
+  .alldone{padding:14px 18px;background:var(--accent);color:var(--bg);
+    font-size:15px;font-weight:700;line-height:1.5}
+  .run-body + .run-do + .alldone{margin:6px 18px 12px;border-radius:12px}
+
   .sess-head{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
   .sess-title{font-size:22px;font-weight:700;letter-spacing:-.01em}
   .sess-focus{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:3px}
@@ -551,6 +555,21 @@ function toggleSet(i, k, nSets, restSec){
   renderStage();
 }
 
+/* Every set of every exercise ticked, for the session the ticks belong to. */
+function sessionComplete(sess){
+  var ex = sess.exercises || [];
+  if(!ex.length || RUN.sess !== state.sess) return false;
+  return ex.every(function(e, i){
+    var n = Math.max(1, parseInt(e.sets, 10) || 1);
+    return setsArr(i, n).every(Boolean);
+  });
+}
+function allDoneHTML(sess){
+  return sessionComplete(sess)
+    ? '<div class="alldone" role="status">Session complete. Now tick it off in your calendar.</div>'
+    : '';
+}
+
 /* ---- rest timer --------------------------------------------------------
    Ephemeral. The ticking interval is created in wireRunner, bound to the
    node on screen, so it lives exactly as long as the runner is mounted. */
@@ -802,6 +821,7 @@ function runnerHTML(sess){
     '<div class="run-dots">' + dots + '</div>' +
     '<div class="run-body">' + exHTML(e, partnerSess[e.name], sess.partner) + '</div>' +
     '<div class="run-do">' + trackHTML + restHTML + '</div>' +
+    allDoneHTML(sess) +
     '<div class="run-nav">' +
       '<button type="button" class="run-prev" data-go="' + (i - 1) + '"' +
         (i === 0 ? " disabled" : "") + '>&larr; Back</button>' +
@@ -935,6 +955,7 @@ function renderStage(){
     '<div class="sess-focus">' + esc(sess.focus) + '</div>' +
     '<button type="button" class="startbtn" id="startBtn">Start session &rarr;</button>' +
     '</div>' +
+    allDoneHTML(sess) +
     (sess.note ? '<div class="opt-banner">' + esc(sess.note) + '</div>' : '') +
     body +
     noticeHTML() +

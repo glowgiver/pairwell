@@ -197,6 +197,21 @@
     details summary::after{transition:none}
   }
 
+  /* tonight's and this morning's ticks — today only */
+  ol.steps li.tickable{grid-template-columns:26px 1fr var(--tap);align-items:center}
+  .tick{
+    width:var(--tap);height:var(--tap);border-radius:12px;padding:0;
+    border:1px solid var(--line);background:var(--surface-2);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;color:var(--bg);
+  }
+  .tick svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;
+    stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .tick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+  .tick[aria-pressed="true"] svg{opacity:1}
+  .tick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .alldone{padding:14px 18px;border-top:1px solid var(--line);background:var(--accent);
+    color:var(--bg);font-size:15px;font-weight:700;line-height:1.5}
+  .alldone[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -334,6 +349,49 @@ function renderDays(){
   });
 }
 
+/* ---- step ticks -------------------------------------------------------
+   Which steps of today's routine are done, per person. Stamped with the day,
+   so tomorrow starts empty. Keyed by the step's own text rather than its
+   position: a phase change adds or drops step 03 and shifts every index. */
+function ticksKey(){ return "hub.skin.steps." + PW.person().code; }
+function dayStamp(){ return today0().toDateString(); }
+function loadTicks(){
+  try{
+    var v = JSON.parse(localStorage.getItem(ticksKey()) || "null");
+    if(v && v.d === dayStamp() && v.t) return v.t;
+  }catch(e){}
+  return {};
+}
+function saveTicks(t){
+  try{ localStorage.setItem(ticksKey(), JSON.stringify({ d:dayStamp(), t:t })); }catch(e){}
+}
+/* Kept in memory too, so ticking still works when storage is blocked. */
+var ticks = {};
+
+function tickList(part, steps, render){
+  var rows = steps.map(function(s,i){
+    var label = typeof s === "string" ? s : s.step;
+    var id = part + "|" + label + "|" + ((s && s.product) || "");
+    var on = !!ticks[id];
+    return '<li class="tickable"><span class="n">' + (i+1) + '</span><div>' + render(s) + '</div>' +
+      '<button type="button" class="tick" data-tick="' + esc(id) + '"' +
+      (s && s.isOptional ? ' data-optional="1"' : '') +
+      ' aria-pressed="' + on + '" aria-label="Done: ' + esc(label) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>';
+  }).join("");
+  return '<ol class="steps">' + rows + '</ol>' +
+    '<div class="alldone" role="status" hidden>All steps done. Now tick it off in your calendar.</div>';
+}
+
+/* Updated in place, never by re-rendering: a re-render would snap shut the
+   folded routine you are ticking inside. */
+function paintAllDone(card){
+  var note = card.querySelector(".alldone");
+  if(!note) return;
+  var open = card.querySelectorAll('.tick[aria-pressed="false"]:not([data-optional])');
+  note.hidden = open.length > 0;
+}
+
 /* Philipp's PM is a fixed base where step 03 is a slot. Fill the slot with
    whichever active the current phase puts on this weekday. A rest night drops
    the slot entirely rather than leaving a hole. */
@@ -367,7 +425,8 @@ function buildPhasedPM(r){
       step: s.step,
       product: active.name + (active.optional ? " · optional" : ""),
       how: active.how,
-      isActive: true
+      isActive: true,
+      isOptional: !!active.optional
     });
   });
   return out;
@@ -409,6 +468,11 @@ function renderStage(){
   var seasonEl = document.getElementById("season");
   var isToday = state.day === todayKey();
   var when = isToday ? "Today" : DAY_LONG[state.day];
+  /* Ticks only exist for today; another weekday is planning, not doing. */
+  ticks = loadTicks();
+  function list(part, steps, render){
+    return isToday ? tickList(part, steps, render) : stepList(steps, render);
+  }
 
   /* Nothing recorded for this person yet — say so, don't show the other one's. */
   if(!r || (!r.am && !r.seasons)){
@@ -439,7 +503,7 @@ function renderStage(){
 
   /* Morning */
   var amBody = am && am.steps && am.steps.length
-    ? stepList(am.steps, function(s){
+    ? list("am", am.steps, function(s){
         if(typeof s === "string") return '<div class="t">' + esc(s) + '</div>';
         return '<div class="t">' + esc(s.step) + '</div>' +
                (s.product ? '<div class="p">' + esc(s.product) + '</div>' : '') +
@@ -468,7 +532,7 @@ function renderStage(){
       (pmFocus ? '<span class="focus">' + esc(pmFocus) + '</span>' : '') +
       (restNight ? '<span class="focus">Rest night — no active</span>' : '') +
       '</div>' +
-      stepList(pmSteps, function(s){
+      list("pm", pmSteps, function(s){
         if(typeof s === "string") return '<div class="t">' + esc(s) + '</div>';
         return '<div class="t' + (s.isActive ? ' active-step' : '') + '">' + esc(s.step) + '</div>' +
                (s.product ? '<div class="p">' + esc(s.product) + '</div>' : '') +
@@ -571,6 +635,17 @@ function renderStage(){
     body = morning + folded("Tonight", pmCount, evening);
   }
   stage.innerHTML = body + weekly + dayRules + details;
+
+  stage.querySelectorAll("[data-tick]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(on));
+      if(on) ticks[b.dataset.tick] = true; else delete ticks[b.dataset.tick];
+      saveTicks(ticks);
+      paintAllDone(b.closest(".card"));
+    });
+  });
+  stage.querySelectorAll(".card").forEach(paintAllDone);
 
   document.querySelectorAll("[data-done]").forEach(function(b){
     b.addEventListener("click", function(){ markDone(b.dataset.done); renderStage(); });
