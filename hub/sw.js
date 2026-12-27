@@ -8,7 +8,7 @@ const SHELL = [
   "./index.html",
   /* Stamped by the build with a content hash; the pages request these exact
      URLs, so the cache key matches. Bare "./app.css" would never be hit. */
-  "./app.css?v=52081535",
+  "./app.css?v=7f425cc2",
   "./app.js?v=3f8263a7",
   "./manifest.json",
   "./icons/icon-192.png",

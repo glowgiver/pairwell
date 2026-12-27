@@ -190,8 +190,8 @@ html = """<!DOCTYPE html>
   .sw.reasons .sw-item{width:100%;align-items:baseline}
   .sw.reasons .sw-dot{align-self:center}
   .sw-label{
-    font-family:var(--f-data);font-size:12.5px;font-weight:700;letter-spacing:.09em;
-    text-transform:uppercase;color:var(--muted2);padding:12px 16px 0;
+    font-family:var(--f-data);font-size:12.5px;font-weight:700;
+    color:var(--muted2);padding:12px 16px 0;
   }
   /* .sw-sub lived here for the two branches of the unresolved undertone
      question. The question is answered, there are no branches, and a rule
@@ -215,7 +215,7 @@ html = """<!DOCTYPE html>
   .lk-row{display:grid;grid-template-columns:20px 74px 1fr;gap:8px;align-items:baseline}
   .lk-row .sw-dot{align-self:center}
   .lk-part{font-family:var(--f-data);font-size:12.5px;color:var(--muted2);
-    text-transform:uppercase;letter-spacing:.04em}
+    }
   .lk-item{font-family:var(--f-read);font-size:14.5px;color:var(--text);line-height:1.4}
   .lk-note{font-family:var(--f-read);font-size:14px;color:var(--muted);
     margin-top:10px;line-height:1.55}
@@ -289,8 +289,8 @@ html = """<!DOCTYPE html>
   /* A revision note — something that was deliberately changed, with the reason.
      Same shape as .note but marked, so it does not read as original source. */
   .rev{padding:12px 16px;border-top:1px solid var(--line);background:var(--surface-2)}
-  .rev-t{font-family:var(--f-data);font-size:12.5px;font-weight:700;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--accent)}
+  .rev-t{font-family:var(--f-data);font-size:12.5px;font-weight:700;
+    color:var(--accent)}
   .rev p{margin:5px 0 0;font-family:var(--f-read);font-size:14.5px;
     color:var(--muted);line-height:1.55}
   .rev p strong{color:var(--text)}
@@ -334,13 +334,13 @@ html = """<!DOCTYPE html>
   .season-h .now-pill{
     /* 13px, the secondary floor. The .pi-status pill nearby is 12px and
        predates the rule; new markup holds it. */
-    font-family:var(--f-data);font-size:13px;font-weight:700;letter-spacing:.06em;
-    text-transform:uppercase;padding:2px 8px;border-radius:20px;
+    font-family:var(--f-data);font-size:13px;font-weight:700;
+    padding:2px 8px;border-radius:20px;
     background:var(--accent);color:var(--bg);
   }
   .season-h .heading{font-family:var(--f-read);font-style:italic;font-weight:400;font-size:13.5px;color:var(--muted2)}
   .season dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
-  .season dt{font-family:var(--f-data);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted2);white-space:nowrap}
+  .season dt{font-family:var(--f-data);font-size:12.5px;color:var(--muted2);white-space:nowrap}
   .season dd{margin:0;font-family:var(--f-read);font-size:14.5px;color:var(--text);line-height:1.5}
 
   /* Brands */
@@ -355,7 +355,7 @@ html = """<!DOCTYPE html>
   .plan-item .pi-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .plan-item .pi-name{font-weight:700;font-size:15px}
   .plan-item .pi-status{font-family:var(--f-data);font-size:12px;font-weight:600;
-    text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:20px;
+    padding:2px 8px;border-radius:20px;
     background:var(--surface-2);color:var(--accent);white-space:nowrap}
   .plan-item .pi-detail{font-family:var(--f-read);font-size:14px;color:var(--muted);margin-top:4px;line-height:1.5}
   .plan-item .pi-detail b{color:var(--text);font-weight:600}
@@ -663,12 +663,7 @@ function looksCard(l, bare){
   /* Counted rather than written down — the intro used to say "Five" as a
      literal word, which silently went stale the moment a sixth look was
      added and nobody remembered to edit this sentence too. */
-  var total = l.items.length;
-  var missing = l.items.filter(function(o){ return !IMG[slug(o.occasion)]; }).length;
-  var intro = missing === 0
-    ? total + ' assemblies. Every colour comes from the palette above.'
-    : total + ' assemblies. ' + missing + ' of ' + total + ' still show the drawn placeholder — ' +
-      'each one carries the prompt that replaces it.';
+  var intro = l.items.length + ' assemblies. Every colour comes from the palette above.';
 
   return head('Looks', intro, bare) + items;
 }

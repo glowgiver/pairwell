@@ -63,7 +63,7 @@ SHARED_CSS = """
     padding:15px 18px 12px;border-bottom:1px solid var(--line);
   }
   .card-head .k{
-    font-family:var(--f-data);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    font-family:var(--f-data);font-size:13px;font-weight:700;
     color:var(--accent);
   }
   .card-head .meta{font-family:var(--f-data);font-size:13px;color:var(--muted2);margin-left:auto}
@@ -109,7 +109,7 @@ SHARED_CSS = """
     font-family:inherit;font-size:14px;color:var(--muted);cursor:pointer;
   }
   .phase-toggle .pl{
-    font-family:var(--f-data);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);
+    font-family:var(--f-data);font-size:13px;color:var(--muted2);
   }
   .phase-toggle b{color:var(--text);font-weight:600}
   .phase-toggle .chev{
@@ -146,7 +146,7 @@ SHARED_CSS = """
   }
   .rule.critical{border-left-color:var(--warn);background:var(--warn-fill)}
   .rule .rt{
-    font-family:var(--f-data);font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    font-family:var(--f-data);font-size:13px;font-weight:700;
     color:var(--muted2);margin-bottom:6px;display:flex;align-items:center;gap:7px;
   }
   .rule.critical .rt{color:var(--warn)}
@@ -187,7 +187,7 @@ SHARED_CSS = """
   }
   .dl{padding:2px 18px 16px}
   .dl div{padding:9px 0;border-top:1px solid var(--line)}
-  .dl .dk{font-family:var(--f-data);font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted2);margin-bottom:3px}
+  .dl .dk{font-family:var(--f-data);font-size:13px;color:var(--muted2);margin-bottom:3px}
   .dl .dv{font-family:var(--f-read);font-size:15px;line-height:1.6;color:var(--muted)}
   .dl .dv strong{color:var(--text)}
 
@@ -237,9 +237,8 @@ function esc(s){
 
 /* Turn a JSON key into a readable label. The Products list used the raw key
    as its heading, so "vitaminC" and "eyeCreamAM" rendered as VITAMINC and
-   EYECREAMAM — a mashed word that read like an error code. The heading is
-   shown uppercase by CSS, so all this has to do is restore the word breaks
-   the key name swallowed, and keep known acronyms whole. */
+   EYECREAMAM — a mashed word that read like an error code. Restore the word breaks
+   the key name swallowed, capitalise the first word, keep acronyms whole. */
 var ACRO = { am:"AM", pm:"PM", spf:"SPF", bha:"BHA", pha:"PHA", pdrn:"PDRN", uv:"UV" };
 function humanizeLabel(k){
   return String(k)
@@ -247,7 +246,7 @@ function humanizeLabel(k){
     .replace(/([a-zA-Z])(\\d)/g, "$1 $2")
     .replace(/(\\d)([a-zA-Z])/g, "$1 $2")
     .split(" ")
-    .map(function(w){ return ACRO[w.toLowerCase()] || w; })
+    .map(function(w, i){ return ACRO[w.toLowerCase()] || (i ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)); })
     .join(" ");
 }
 
@@ -284,7 +283,7 @@ __CSS__
   ol.steps li.tickable{grid-template-columns:26px 1fr var(--tap);align-items:center}
   .tick{
     width:var(--tap);height:var(--tap);border-radius:12px;padding:0;
-    border:1px solid var(--line);background:var(--surface-2);cursor:pointer;
+    border:2px solid var(--muted2);background:var(--surface-2);cursor:pointer;
     display:flex;align-items:center;justify-content:center;color:var(--bg);
   }
   .tick svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;
@@ -758,8 +757,8 @@ __CSS__
   /* "What kind of wash is it?" — the choice is made by the person at the sink,
      not inferred from a log they may never have filled in. */
   .washbox{padding:14px 18px 6px;border-bottom:1px solid var(--line)}
-  .washlabel{font-family:var(--f-data);font-size:13px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
+  .washlabel{font-family:var(--f-data);font-size:13px;
+    color:var(--muted2);margin-bottom:8px}
   .washbox .phases{margin-bottom:8px}
   .washbox .phase{font-size:15px;padding:8px 4px}
   .washbox .phase small{line-height:1.35}

@@ -104,7 +104,7 @@ html = """<!DOCTYPE html>
     color:var(--muted);transition:background .15s;
   }
   .pill b{display:block;font-size:15px;font-weight:700;color:var(--text)}
-  .pill span{display:block;font-family:var(--f-data);font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2);margin-top:2px}
+  .pill span{display:block;font-family:var(--f-data);font-size:13px;color:var(--muted2);margin-top:2px}
   .pill[aria-pressed="true"]{background:var(--train);border-color:var(--train)}
   .pill[aria-pressed="true"] b, .pill[aria-pressed="true"] span{color:var(--bg)}
   /* Weight only. This used to say color:inherit, which inherited --muted from
@@ -123,12 +123,12 @@ html = """<!DOCTYPE html>
   .profile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
   .pname{font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .pbadge{
-    font-family:var(--f-data);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    font-family:var(--f-data);font-size:13px;font-weight:600;
     padding:2px 8px;border-radius:20px;background:var(--accent);color:var(--bg);
   }
   .pgoal{font-size:13.5px;color:var(--muted);margin-top:3px;font-style:italic}
   .pmeta{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
-  .pmeta div{font-family:var(--f-data);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted2)}
+  .pmeta div{font-family:var(--f-data);font-size:13px;color:var(--muted2)}
   .pmeta strong{display:block;font-size:13px;color:var(--text);text-transform:none;letter-spacing:0;margin-top:2px;font-weight:700}
 
   .notice{padding:12px 18px;font-family:var(--f-read);font-size:15px;line-height:1.6;color:var(--muted);border-bottom:1px solid var(--line);background:var(--surface-2)}
@@ -141,7 +141,7 @@ html = """<!DOCTYPE html>
     background:none;border:0;border-bottom:2px solid transparent;
     font-family:inherit;
   }
-  .sess-tab span{display:block;font-family:var(--f-data);font-size:13px;font-weight:400;color:var(--muted2);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+  .sess-tab span{display:block;font-family:var(--f-data);font-size:13px;font-weight:400;color:var(--muted2);margin-top:2px}
   .sess-tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
   .sess-tab.together[aria-selected="true"]{border-bottom-color:var(--eunice)}
   /* A day trained with the other person is underlined in *their* colour, so it
@@ -210,8 +210,8 @@ html = """<!DOCTYPE html>
     margin-bottom:10px;
   }
   .track-lbl{
-    font-family:var(--f-data);font-size:12px;letter-spacing:.13em;
-    text-transform:uppercase;color:var(--muted2);
+    font-family:var(--f-data);font-size:12px;
+    color:var(--muted2);
   }
   .track-count{font-family:var(--f-data);font-size:14px;color:var(--muted)}
   .track-count b{color:var(--text);font-size:18px}
@@ -300,7 +300,7 @@ html = """<!DOCTYPE html>
   .tier-dot.primary{background:var(--accent)}
   .tier-dot.maint{background:var(--muted2)}
   .tier-name{font-size:15px;font-weight:700}
-  .tier-desc{font-family:var(--f-data);font-size:13px;color:var(--muted2);text-transform:uppercase;letter-spacing:.04em;margin-left:auto}
+  .tier-desc{font-family:var(--f-data);font-size:13px;color:var(--muted2);margin-left:auto}
 
   .ex{border-bottom:1px solid var(--line);padding:12px 18px}
   .ex:last-child{border-bottom:none}
@@ -349,7 +349,7 @@ html = """<!DOCTYPE html>
     font-family:var(--f-data);font-size:13px;color:var(--muted);
   }
   .ex-mate .who{
-    font-size:13px;text-transform:uppercase;letter-spacing:.05em;
+    font-size:13px;
     color:var(--bg);background:var(--mate);padding:2px 8px;border-radius:6px;
     font-weight:600;flex:none;
   }
@@ -366,7 +366,7 @@ html = """<!DOCTYPE html>
   .duo-half{flex:1;padding:10px 12px;font-size:14px;line-height:1.45}
   .duo-half.p{background:rgba(90,141,238,.08);border-right:1px solid var(--line)}
   .duo-half.e{background:rgba(201,166,242,.08)}
-  .duo-half .who{font-family:var(--f-data);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2);display:block;margin-bottom:3px}
+  .duo-half .who{font-family:var(--f-data);font-size:12.5px;color:var(--muted2);display:block;margin-bottom:3px}
   .duo-half strong{color:var(--text)}
 
   /* guide */
@@ -386,7 +386,7 @@ html = """<!DOCTYPE html>
   .hrz{flex:1;text-align:center;padding:9px 6px;border-radius:8px;border:1px solid var(--line)}
   .hrz.z2{background:rgba(90,141,238,.1);border-color:var(--accent)}
   .hrz-n{font-family:var(--f-data);font-variant-numeric:tabular-nums;font-size:18px;font-weight:700}
-  .hrz-l{font-family:var(--f-data);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted2);margin-top:2px}
+  .hrz-l{font-family:var(--f-data);font-size:12.5px;color:var(--muted2);margin-top:2px}
 
   @media (prefers-reduced-motion:reduce){ * { transition:none !important } }
 </style>

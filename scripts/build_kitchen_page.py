@@ -209,7 +209,7 @@ HTML = """<!DOCTYPE html>
   }
   .ch .k{
     font-family:var(--f-data);
-    font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    font-size:13px;font-weight:600;
     color:var(--accent);
   }
   .ch .meta{font-family:var(--f-data);font-size:13px;color:var(--muted2);margin-left:auto}
@@ -227,7 +227,7 @@ HTML = """<!DOCTYPE html>
   .lrow+.lrow{border-top:1px solid var(--line)}
   .lrow .lb{font-size:16px;font-weight:600;letter-spacing:-.01em}
   .lrow .ls span.tag{
-    font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);
+    font-weight:600;color:var(--muted2);
   }
   .lrow .lv{
     font-family:var(--f-data);font-size:16px;font-weight:600;
@@ -266,8 +266,8 @@ HTML = """<!DOCTYPE html>
     font-variant-numeric:tabular-nums;padding:10px 0 4px;line-height:1.5;
   }
   .brief h4{
-    font-family:var(--f-data);font-size:13px;font-weight:600;letter-spacing:.09em;
-    text-transform:uppercase;color:var(--muted2);margin:14px 0 6px;
+    font-family:var(--f-data);font-size:13px;font-weight:600;
+    color:var(--muted2);margin:14px 0 6px;
   }
   .brief ul{margin:0;padding:0;list-style:none}
   .brief li{
@@ -295,7 +295,7 @@ HTML = """<!DOCTYPE html>
   .weigh{padding:18px}
   .weigh label{
     display:block;font-family:var(--f-data);font-size:13px;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:10px;
+    color:var(--muted2);margin-bottom:10px;
   }
   .weigh-row{display:flex;gap:10px;align-items:stretch}
   .weigh input{
@@ -317,7 +317,7 @@ HTML = """<!DOCTYPE html>
     border-top:1px solid var(--line)}
   .half{background:var(--surface);padding:16px 18px}
   .half .who{
-    font-family:var(--f-data);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    font-family:var(--f-data);font-size:13px;
     display:flex;align-items:center;gap:7px;margin-bottom:9px;
   }
   .half .dot{width:8px;height:8px;border-radius:50%;background:var(--who)}
@@ -350,8 +350,8 @@ HTML = """<!DOCTYPE html>
     padding:14px 17px;margin-bottom:14px;
   }
   .flag .ft{
-    font-family:var(--f-data);font-size:13px;font-weight:600;letter-spacing:.09em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:6px;
+    font-family:var(--f-data);font-size:13px;font-weight:600;
+    color:var(--accent);margin-bottom:6px;
   }
   .flag p{margin:0;font-family:var(--f-read);font-size:15px;line-height:1.6;color:var(--muted)}
   .flag.warn{border-left-color:var(--warn);background:var(--warn-fill)}
@@ -376,8 +376,8 @@ HTML = """<!DOCTYPE html>
   details summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .dl{padding:2px 18px 16px}
   .dl div{padding:9px 0;border-top:1px solid var(--line)}
-  .dl .dk{font-family:var(--f-data);font-size:13px;letter-spacing:.07em;
-    text-transform:uppercase;color:var(--muted2);margin-bottom:3px}
+  .dl .dk{font-family:var(--f-data);font-size:13px;
+    color:var(--muted2);margin-bottom:3px}
   .dl .dv{font-family:var(--f-read);font-size:15px;line-height:1.55;color:var(--muted)}
   .dl .dv strong{color:var(--text)}
 
@@ -396,13 +396,13 @@ HTML = """<!DOCTYPE html>
     .planslot-snack .ps-list{grid-template-columns:1fr}
   }
   .ps-label{
-    font-family:var(--f-data);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    font-family:var(--f-data);font-size:13px;
     color:var(--muted2);margin-bottom:10px;
   }
   .ps-hint{text-transform:none;letter-spacing:0;font-family:var(--f-read);color:var(--muted2)}
   .ps-portion + .ps-portion{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-  .ps-tier{margin:14px 0 6px;font:600 12px/1 var(--f-ui);letter-spacing:.06em;
-           text-transform:uppercase;color:var(--muted)}
+  .ps-tier{margin:14px 0 6px;font:600 12px/1 var(--f-ui);
+           color:var(--muted)}
   .ps-rest{margin-top:14px;border-top:1px solid var(--line)}
   .ps-rest>summary{cursor:pointer;font:400 13px/1.4 var(--f-read);color:var(--muted);
                    padding:12px 0;min-height:var(--tap);display:flex;align-items:center}
@@ -412,7 +412,7 @@ HTML = """<!DOCTYPE html>
   }
   .ps-list{display:flex;flex-direction:column;gap:8px;min-width:0}
   .dishpick{
-    display:block;width:100%;text-align:left;min-height:var(--tap);min-width:0;
+    color:inherit;display:block;width:100%;text-align:left;min-height:var(--tap);min-width:0;
     background:var(--surface-2);border:1px solid var(--line-2,var(--line));
     border-radius:12px;padding:9px 12px;cursor:pointer;position:relative;
   }
@@ -442,7 +442,7 @@ HTML = """<!DOCTYPE html>
   .dp-pair.husk{color:var(--muted)}
   .dp-badge{
     display:inline-block;margin-top:6px;font-family:var(--f-data);font-size:11.5px;
-    font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);
+    font-weight:600;color:var(--accent);
   }
   .ps-change{
     margin-top:10px;min-height:var(--tap);background:none;border:1px solid var(--line);
@@ -502,8 +502,8 @@ HTML = """<!DOCTYPE html>
   /* ---- a dish's own scale reading ------------------------------------- */
   .dishsplit{padding:14px 18px;border-top:1px solid var(--line);background:var(--surface-2)}
   .dishsplit label{
-    display:block;font-family:var(--f-data);font-size:12.5px;letter-spacing:.09em;
-    text-transform:uppercase;color:var(--muted2);margin-bottom:8px;
+    display:block;font-family:var(--f-data);font-size:12.5px;
+    color:var(--muted2);margin-bottom:8px;
   }
   .dishsplit .weigh-row{display:flex;align-items:center;gap:10px}
   .dishsplit input{
@@ -524,8 +524,8 @@ HTML = """<!DOCTYPE html>
     display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
   }
   .perserve .ps-k{
-    font-family:var(--f-data);font-size:12.5px;letter-spacing:.09em;
-    text-transform:uppercase;color:var(--muted2);
+    font-family:var(--f-data);font-size:12.5px;
+    color:var(--muted2);
   }
   .perserve .ps-v{font-family:var(--f-data);font-size:17px;font-weight:700;color:var(--text)}
   .perserve .ps-m{display:flex;gap:12px;margin-left:auto}
@@ -541,8 +541,8 @@ HTML = """<!DOCTYPE html>
   .dishpick.picked .dp-icon{opacity:.9}
   .dp-cuisine{
     display:inline-block;margin-right:8px;
-    font-family:var(--f-data);font-size:12px;letter-spacing:.07em;
-    text-transform:uppercase;color:var(--accent);font-weight:600;
+    font-family:var(--f-data);font-size:12px;
+    color:var(--accent);font-weight:600;
   }
   .dishpick.picked .dp-cuisine{color:inherit;opacity:.85}
 
@@ -609,8 +609,8 @@ HTML = """<!DOCTYPE html>
   .cookcard > details > summary .dp-icon{grid-area:icon;margin:0;align-self:center}
   .cookcard > details > summary .k{
     grid-area:k;align-self:center;
-    font-family:var(--f-data);font-size:12px;letter-spacing:.09em;
-    text-transform:uppercase;color:var(--accent);font-weight:600;
+    font-family:var(--f-data);font-size:12px;
+    color:var(--accent);font-weight:600;
   }
   .cookcard > details > summary .title{
     grid-area:title;font-size:16px;font-weight:600;color:var(--text);
@@ -1064,8 +1064,8 @@ function cuisineTag(r){
 function carbTag(r){
   if(r.slot !== "mirror") return '';
   return r.carb === "own"
-    ? '<span class="dp-carb own">own carb</span>'
-    : '<span class="dp-carb">+ block</span>';
+    ? '<span class="dp-carb own">own carb</span> · '
+    : '<span class="dp-carb">+ block</span> · ';
 }
 
 function dishChip(r, opts){

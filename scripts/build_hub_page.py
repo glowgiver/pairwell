@@ -102,12 +102,7 @@ HTML = """<!DOCTYPE html>
   }
 
   header{margin-bottom:22px}
-  .date{
-    font-family:var(--f-data);font-size:13px;letter-spacing:.13em;
-    text-transform:uppercase;color:var(--muted2);margin:0 0 7px;
-  }
   h1{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.025em;margin:0}
-  h1 .who{color:var(--who-active,var(--philipp))}
 
   /* One card per part of the day. The accent says which module it belongs to,
      so the colour is doing navigational work, not decoration. */
@@ -124,7 +119,7 @@ HTML = """<!DOCTYPE html>
   .ch{display:flex;align-items:baseline;gap:10px;padding:14px 18px 0}
   .ch .k{
     font-family:var(--f-data);font-size:13px;font-weight:600;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
+    color:var(--accent);
   }
   .ch .meta{font-family:var(--f-data);font-size:13px;color:var(--muted2);margin-left:auto}
   .cb{padding:8px 18px 16px}
@@ -143,8 +138,8 @@ HTML = """<!DOCTYPE html>
     background:var(--warn-fill);
   }
   .warn .wt{
-    font-family:var(--f-data);font-size:12.5px;font-weight:600;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--warn);
+    font-family:var(--f-data);font-size:12.5px;font-weight:600;
+    color:var(--warn);
   }
   .warn p{margin:4px 0 0;font-family:var(--f-read);font-size:14.5px;line-height:1.5;color:var(--text)}
 
@@ -156,8 +151,8 @@ HTML = """<!DOCTYPE html>
     background:var(--surface-2);
   }
   .phase .pt{
-    font-family:var(--f-data);font-size:12.5px;font-weight:600;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--food);
+    font-family:var(--f-data);font-size:12.5px;font-weight:600;
+    color:var(--food);
   }
   .phase p{margin:4px 0 0;font-family:var(--f-read);font-size:14.5px;
     line-height:1.5;color:var(--text)}
@@ -204,8 +199,7 @@ HTML = """<!DOCTYPE html>
 </div>
 
 <header>
-  <p class="date" id="date">Pairwell</p>
-  <h1><span id="greeting">Hello</span>, <span class="who" id="name">Philipp</span></h1>
+  <h1 id="date">Pairwell</h1>
 </header>
 
 <main id="today"></main>
@@ -355,7 +349,6 @@ function render(){
   var hour = new Date().getHours();
   var prof = D.profiles.people[who];
 
-  document.getElementById("name").textContent = PW.PEOPLE[who].name;
 
   var skin = skincareToday(who, day);
   var train = trainingToday(who, day);
@@ -498,9 +491,6 @@ function render(){
                 "July","August","September","October","November","December"];
   document.getElementById("date").textContent =
     days[d.getDay()] + ", " + d.getDate() + " " + months[d.getMonth()];
-  var h = d.getHours();
-  document.getElementById("greeting").textContent =
-    h < 5 ? "Good night" : h < 11 ? "Good morning" : h < 18 ? "Hello" : "Good evening";
 })();
 
 (function(){
