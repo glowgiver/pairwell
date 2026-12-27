@@ -256,7 +256,7 @@ ol.steps li + li, ul.ing li + li{border-top:1px solid var(--line)}
 
 .pw-eyebrow{
   font-family:var(--f-data);
-  font-size:13px;letter-spacing:.13em;text-transform:uppercase;
+  font-size:13px;
   color:var(--muted2);
 }
 .pw-read{
@@ -309,3 +309,7 @@ ol.steps li + li, ul.ing li + li{border-top:1px solid var(--line)}
 /* every page reserves room so the bar never covers the last card */
 body{padding-bottom:calc(var(--bar) + 22px)}
 
+
+/* Lowercase data keys used as labels: capitalise the first letter only. */
+.dp-cuisine,.tag{display:inline-block}
+.dp-cuisine::first-letter,.tag::first-letter,.dk::first-letter{text-transform:uppercase}
