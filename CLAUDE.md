@@ -36,7 +36,7 @@ data/*.json  --[scripts/build_*.py]-->  hub/**/index.html
 pairwell/
 ├── data/
 │   ├── profiles.json      daily targets, mirror-meal logic
-│   ├── training.json      16 sessions; still holds full exercise objects
+│   ├── training.json      8 sessions; still holds full exercise objects
 │   ├── exercises.json     canonical library — 43 movements, one cue, one demo video
 │   ├── routines.json      skincare (both people, two different shapes) + hair
 │   ├── kitchen.json       standards + Asian Base Block + energyFactors

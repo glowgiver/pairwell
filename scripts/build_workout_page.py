@@ -97,6 +97,7 @@ html = """<!DOCTYPE html>
 
   /* location pills */
   .pills{display:flex;gap:8px;margin-bottom:16px}
+  .pills[hidden]{display:none}
   .pill{
     flex:1;min-height:var(--tap);padding:9px 6px;border-radius:12px;
     border:1px solid var(--line);background:var(--surface);
@@ -399,7 +400,7 @@ html = """<!DOCTYPE html>
 </div>
 
 <h1>Workout</h1>
-<p class="sub">Gym, home, travel — set to whoever this phone belongs to.</p>
+<p class="sub">One machine at a time.</p>
 
 <div class="pills" id="pills"></div>
 <div class="stage" id="stage"></div>
@@ -473,7 +474,15 @@ function todaysKey(list){
    nothing today — while the Hub, which searches every location, correctly
    sends them to it. Follow the session to wherever it is defined, unless a
    location was already chosen by hand today. */
+function locsFor(who){
+  return Object.keys(T.sessions).filter(function(l){ return sessionsFor(l, who).length; });
+}
 function resolveTodayLocation(){
+  /* A remembered place this person no longer trains at. */
+  var mine = locsFor(person());
+  if(state.loc !== "guide" && mine.length && mine.indexOf(state.loc) === -1){
+    state.loc = mine[0]; state.sess = null; state.locPinned = false;
+  }
   if(state.sess || state.locPinned) return;
   var who = person();
   if(todaysKey(sessionsFor(state.loc, who))) return;
@@ -489,7 +498,7 @@ function person(){ return PW.get(); }
 /* Second line is the kit, not the place. Home and travel both read Rayofi
    because they are the same single unit — the bands it replaced are gone. */
 var LOC_LABEL = {
-  gym: ["Gym","Cables"],
+  gym: ["Gym","Machines"],
   home: ["Home","Rayofi"],
   travel: ["Travel","Rayofi"],
   guide: ["Guide","Week"]
@@ -552,7 +561,19 @@ function toggleSet(i, k, nSets, restSec){
   /* Completing a set with work still to come starts the rest that follows it. */
   var allDone = a.filter(Boolean).length >= nSets;
   if(a[k] && !allDone && restSec) armRest(restSec);
+  /* A circuit is walked machine by machine, so a ticked round moves on by
+     itself and wraps from the last machine back to the first. */
+  var sess = currentSession();
+  if(a[k] && sess && sess.circuit && !sessionComplete(sess)){
+    goRun((i + 1) % sess.exercises.length, sess.exercises.length);
+    return;
+  }
   renderStage();
+}
+
+function currentSession(){
+  var hit = sessionsFor(state.loc, person()).filter(function(s){ return s.key === state.sess; })[0];
+  return hit ? hit.data : null;
 }
 
 /* Every set of every exercise ticked, for the session the ticks belong to. */
@@ -653,7 +674,9 @@ function renderPills(){
      pill, which put a reference section inside an equipment control — two
      different meanings wearing the same clothes. It has its own button below
      the session now. */
-  ["gym","home","travel"].forEach(function(loc){
+  var locs = locsFor(person());
+  wrap.hidden = locs.length < 2;
+  locs.forEach(function(loc){
     var lbl = LOC_LABEL[loc];
     var p = el("button", "pill",
       "<b>" + esc(lbl[0]) + "</b><span>" + esc(lbl[1]) + "</span>");
@@ -733,7 +756,7 @@ function exHTML(e, mate, mateName){
     demo + '</div>' +
     '<div class="tag-row">' +
       tierTag +
-      '<span class="tag sr">' + esc(e.sets) + ' × ' + esc(e.reps) + '</span>' +
+      '<span class="tag sr">' + esc(e.sets) + (e.reps ? ' × ' + esc(e.reps) : ' rounds') + '</span>' +
       '<span class="tag">' + esc(FOCUS_LABEL[e.focus]) + '</span>' +
       tagHTML(e.extras) +
     '</div>' +
@@ -778,7 +801,7 @@ function runnerHTML(sess){
     var xs = parseInt(x.sets, 10) || 0;
     var allTicked = xs > 0 && setsArr(n, xs).filter(Boolean).length >= xs;
     return '<button type="button" class="run-dot' + (n === i ? " on" : "") +
-      ((n < i || allTicked) ? " done" : "") + '" data-go="' + n + '" ' +
+      (((n < i && !sess.circuit) || allTicked) ? " done" : "") + '" data-go="' + n + '" ' +
       'aria-label="Exercise ' + (n+1) + ': ' + esc(x.name) + '"' +
       (n === i ? ' aria-current="true"' : '') + '></button>';
   }).join("");
@@ -789,13 +812,13 @@ function runnerHTML(sess){
   var setPills = done.map(function(on, k){
     return '<button type="button" class="set-pill' + (on ? " on" : "") + '" ' +
       'data-set="' + k + '" aria-pressed="' + on + '" ' +
-      'aria-label="Set ' + (k+1) + (on ? ", done — tap to undo" : "") + '">' +
+      'aria-label="' + (sess.circuit ? "Round " : "Set ") + (k+1) + (on ? ", done — tap to undo" : "") + '">' +
       '<span class="set-n">' + (k+1) + '</span>' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
     '</button>';
   }).join("");
   var trackHTML = '<div class="run-track" data-n="' + nSets + '">' +
-    '<div class="track-head"><span class="track-lbl">Sets done</span>' +
+    '<div class="track-head"><span class="track-lbl">' + (sess.circuit ? "Rounds" : "Sets") + ' done</span>' +
       '<span class="track-count"><b>' + nDone + '</b> / ' + nSets + '</span></div>' +
     '<div class="track-pills">' + setPills + '</div>' +
   '</div>';
@@ -825,7 +848,9 @@ function runnerHTML(sess){
     '<div class="run-nav">' +
       '<button type="button" class="run-prev" data-go="' + (i - 1) + '"' +
         (i === 0 ? " disabled" : "") + '>&larr; Back</button>' +
-      (i === ex.length - 1
+      (i === ex.length - 1 && sess.circuit && !sessionComplete(sess)
+        ? '<button type="button" class="run-next" data-go="0">First station &rarr;</button>'
+        : i === ex.length - 1
         ? '<button type="button" class="run-fin" id="runExit2">Finish</button>'
         : '<button type="button" class="run-next" data-go="' + (i + 1) + '">Next &rarr;</button>') +
     '</div>' +
@@ -926,6 +951,8 @@ function renderStage(){
     body = sess.exercises.map(function(e){
       return exHTML(e, partnerSess[e.name], sess.partner);
     }).join("");
+  } else if(sess.circuit){
+    body = sess.exercises.map(function(e){ return exHTML(e); }).join("");
   } else {
     body =
       '<div class="tier-head"><span class="tier-dot primary"></span><span class="tier-name">Primary</span>' +

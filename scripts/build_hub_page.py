@@ -462,11 +462,12 @@ function render(){
       if(!tr.rest) training.sub = "No session recorded for today.";
     } else {
       var s = tr.session;
+      var n = s.exercises.length + (s.circuit ? " stations" : " exercises");
       training.title = s.title;
       training.sub = tr.loc.charAt(0).toUpperCase() + tr.loc.slice(1) +
         (/together|with /i.test(s.day || "") ? " · together" : "");
-      training.meta = s.durationMin ? s.durationMin + "\\u00a0min" : s.exercises.length + " exercises";
-      training.info = s.exercises.length + " exercises" +
+      training.meta = s.durationMin ? s.durationMin + "\\u00a0min" : n;
+      training.info = n +
         (s.durationMin ? " · " + s.durationMin + "\\u00a0min" : "");
       training.done = trainingDone(who, tr);
     }
