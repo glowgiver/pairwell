@@ -991,8 +991,7 @@
       "appleWatchSetup": "Workout → Indoor Walk → ... → Heart Rate → Range 106-124 bpm, vibrates on drift",
       "duration": "20-30 min",
       "schedule": "Wed",
-      "eveningRule": "after 20:00 Zone 1 only (under 100 bpm) — Zone 2 late disrupts sleep",
-      "adhdBonus": "even 100 bpm rhythmic walking regulates dopamine/noradrenaline — never wasted"
+      "eveningRule": "after 20:00 Zone 1 only (under 100 bpm) — Zone 2 late disrupts sleep"
     },
     "stepTarget": {
       "current": "7000-11000/day through early September, ~4000 while ill",
