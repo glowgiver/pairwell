@@ -50,6 +50,7 @@ pairwell/
 │   ├── build_routines_page.py   routines.json → skincare + hair pages
 │   ├── build_kitchen_page.py    kitchen.json → splitter + method
 │   ├── build_style_page.py      style.json → style page (reference, no day logic)
+│   ├── icon_set.py              reads scripts/icons/ for the pages that inline them
 │   ├── build_sw.py              stamps hub/sw.js with the pages' own asset hashes
 │   ├── recompute_macros.py      derives kitchen macros; holds no data itself
 │   ├── read_inbox.py            inbox/*.md → recipes.json, blocking on unknowns
@@ -143,6 +144,19 @@ Two traps this exposed, both worth remembering:
   labels measured 4.91 over the page ground and 4.19 over dark ink. A ratio
   that depends on scroll position is not a ratio. The bar is opaque now and
   there is no `color-mix` left in `hub/`.
+
+**One thing at a time** (since 2027-01-01). Home shows
+one filled *Now* card; everything else is a quiet row, and its ticks are read
+from what the Skincare and Workout pages store. Before 12:00 the morning
+routine leads, from 18:00 the evening does, and a missed morning drops out.
+Kitchen asks for lunch, then dinner, then snacks, three dishes at a time.
+Reference material sits behind *More*.
+
+**Colour icons** live in `scripts/icons/` and are inlined by `icon_set.py`:
+`food/` is github.com/iconi-to/free-food (MIT, the notice ships in the page),
+`skin/` is drawn for Pairwell. A dish's icon comes from its heaviest protein or
+from `_ICON_BY_RECIPE`; a skincare step's from `STEP_ICONS`, first match wins.
+Their grounds are the `--tile-*` tokens, which never sit behind text.
 
 Rules learned the hard way:
 
@@ -257,6 +271,12 @@ inside one repository.
 
 **Mirror dishes are 6 servings** — three days of that meal for two people,
 which is the rhythm they actually meal-prep in.
+
+**`fixed: true` on a mirror dish keeps the household's own grams.** The dishes
+taken over from their notes on 2027-01-01 carry it, and two of them are cooked
+as 4 servings. The adapter measures them and never rescales: fitting the peanut
+dubu jorim cut the tofu from 800 g to 325 g and tripled the edamame. The price
+is that they miss the plate target, mostly on fibre.
 
 **Whole blocks, whole batches.** A block is a frozen 85 g puck out of a
 100–120 ml mould; there is no half of one, so the dial steps by one and rounds

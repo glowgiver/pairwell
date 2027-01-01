@@ -101,39 +101,59 @@ HTML = """<!DOCTYPE html>
       calc(env(safe-area-inset-left) + 18px);
   }
 
-  header{margin-bottom:22px}
+  header{margin-bottom:18px}
   h1{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.025em;margin:0}
+  #count{margin:5px 0 16px;font-size:15px;color:var(--muted)}
 
-  /* One card per part of the day. The accent says which module it belongs to,
-     so the colour is doing navigational work, not decoration. */
-  .card{
-    display:block;text-decoration:none;color:inherit;
-    background:var(--surface);border:1px solid var(--line);
-    border-left:3px solid var(--accent);
-    border-radius:0 16px 16px 0;margin-bottom:12px;overflow:hidden;
-    transition:background .18s ease, transform .18s ease;
+  /* One filled card: the next thing. Everything else stays quiet below it. */
+  .now{
+    display:block;text-decoration:none;
+    background:var(--accent);color:var(--bg);
+    border-radius:26px;padding:22px;transition:transform .18s ease;
   }
-  .card:active{background:var(--surface-2);transform:scale(.99)}
-  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  a.now:active{transform:scale(.99)}
+  .now:focus-visible,.row:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+  .now .k{font-size:14px;font-weight:700}
+  .now h2{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 6px}
+  .now p{margin:0;font-size:16px;line-height:1.45}
+  .now .btn{
+    display:block;margin-top:20px;padding:16px;border-radius:16px;
+    background:var(--bg);color:var(--text);
+    font-size:17px;font-weight:700;text-align:center;
+  }
 
-  .ch{display:flex;align-items:baseline;gap:10px;padding:14px 18px 0}
-  .ch .k{
-    font-family:var(--f-data);font-size:13px;font-weight:600;
-    color:var(--accent);
+  h3{font-size:14px;font-weight:600;color:var(--muted);margin:26px 0 2px}
+  .row{
+    display:flex;align-items:center;gap:14px;min-height:60px;padding:9px 0;
+    border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);
   }
-  .ch .meta{font-family:var(--f-data);font-size:13px;color:var(--muted2);margin-left:auto}
-  .cb{padding:8px 18px 16px}
-  .headline{font-size:19px;font-weight:600;letter-spacing:-.012em;line-height:1.35}
-  .detail{
-    font-family:var(--f-read);font-size:15px;line-height:1.55;
-    color:var(--muted);margin-top:5px;
+  .row .dot{
+    flex:none;width:26px;height:26px;border-radius:50%;
+    border:2px solid var(--accent);color:var(--bg);
+    display:grid;place-items:center;
   }
-  .detail .sep{color:var(--muted2)}
-  .rest{color:var(--muted)}
+  .row .dot svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3.5;
+    stroke-linecap:round;stroke-linejoin:round}
+  .row.done .dot{background:var(--accent)}
+  .row.rest .dot{border-style:dashed}
+  .row b{display:block;font-size:16.5px;font-weight:600;line-height:1.3}
+  .row small{display:block;font-size:14px;line-height:1.4;color:var(--muted);margin-top:2px}
+  .row.done b,.row.rest b{color:var(--muted)}
+  .row .meta{margin-left:auto;flex:none;font-size:14px;color:var(--muted)}
+
+  .food{margin-top:18px}
+  .food>summary{
+    min-height:var(--tap);display:flex;align-items:center;cursor:pointer;
+    list-style:none;font-size:15px;color:var(--muted);
+  }
+  .food>summary::-webkit-details-marker{display:none}
+  .food>summary::after{content:"\\25BE";margin-left:8px}
+  .food[open]>summary::after{content:"\\25B4"}
+  .food>summary:focus-visible{outline:2px solid var(--food);outline-offset:2px}
 
   .warn{
     display:flex;gap:9px;align-items:flex-start;
-    margin:10px 18px 14px;padding:11px 13px;
+    margin:14px 0 0;padding:11px 13px;
     border-radius:0 10px 10px 0;border-left:3px solid var(--warn);
     background:var(--warn-fill);
   }
@@ -146,7 +166,7 @@ HTML = """<!DOCTYPE html>
   /* A declared phase, not a warning: same shape as .warn, the module accent
      instead of the alarm colour, because nothing here is wrong. */
   .phase{
-    margin:10px 18px 14px;padding:11px 13px;
+    margin:14px 0 0;padding:11px 13px;
     border-radius:0 10px 10px 0;border-left:3px solid var(--food);
     background:var(--surface-2);
   }
@@ -161,13 +181,6 @@ HTML = """<!DOCTYPE html>
   .targets div{font-family:var(--f-data);font-size:13px;color:var(--muted2);
     font-variant-numeric:tabular-nums}
   .targets b{display:block;font-size:17px;color:var(--text);font-weight:700;margin-top:2px}
-
-  .meals{display:flex;flex-direction:column;gap:3px;margin-top:2px}
-  .meals div{font-size:14.5px;color:var(--text);display:flex;gap:8px}
-  .meals span{
-    font-family:var(--f-data);font-size:13px;color:var(--muted2);
-    min-width:52px;flex:none;
-  }
 
   .phase details.why{margin-top:8px}
   .phase details.why summary{
@@ -187,7 +200,7 @@ HTML = """<!DOCTYPE html>
   #status.offline{color:var(--food)}
 
   @media (prefers-reduced-motion:reduce){
-    .card{transition:none} .card:active{transform:none}
+    .now{transition:none} a.now:active{transform:none}
   }
 </style>
 </head>
@@ -200,6 +213,8 @@ HTML = """<!DOCTYPE html>
 
 <header>
   <h1 id="date">Pairwell</h1>
+  <p id="count"></p>
+  <div class="pw-progress" id="progress" aria-hidden="true"></div>
 </header>
 
 <main id="today"></main>
@@ -248,10 +263,10 @@ function trainingToday(who, day){
   function findAt(loc){
     var atLoc = D.training.sessions[loc] || {};
     var pool = [];
-    Object.keys(atLoc[who] || {}).forEach(function(k){ pool.push(atLoc[who][k]); });
-    Object.keys(atLoc.shared || {}).forEach(function(k){ pool.push(atLoc.shared[k]); });
-    return pool.filter(function(s){
-      return (s.day||"").toLowerCase().indexOf(want) !== -1;
+    Object.keys(atLoc[who] || {}).forEach(function(k){ pool.push({ key:who + ":" + k, s:atLoc[who][k] }); });
+    Object.keys(atLoc.shared || {}).forEach(function(k){ pool.push({ key:"shared:" + k, s:atLoc.shared[k] }); });
+    return pool.filter(function(x){
+      return (x.s.day||"").toLowerCase().indexOf(want) !== -1;
     })[0] || null;
   }
 
@@ -260,7 +275,7 @@ function trainingToday(who, day){
   }));
   for(var i = 0; i < order.length; i++){
     var hit = findAt(order[i]);
-    if(hit) return { rest:false, session:hit, loc:order[i],
+    if(hit) return { rest:false, session:hit.s, key:hit.key, loc:order[i],
                      elsewhere:(order[i] !== pref), what:rhythm.what };
   }
 
@@ -292,7 +307,7 @@ function hairDue(who){
     if(days >= due) return { t:t, state:"due", days:days };
     return { t:t, state:"soon", days:days };
   }).filter(function(x){
-    return x.state === "due" || x.state === "late" || x.state === "unknown";
+    return x.state !== "soon";
   });
 }
 
@@ -309,12 +324,20 @@ function skincareToday(who, day){
   var r = D.routines.skincare[who];
   if(!r) return null;
   var season = seasonFor(r);
-  var out = { am:null, pm:null, pmLabel:null, rules:[] };
+  var out = { am:null, pmLabel:null, pmMin:null, amIds:[], pmIds:[], rules:[] };
+
+  /* Must match the ids tickList() writes on the Skincare page. Optional steps
+     do not hold a routine open there, so they do not here either. */
+  function ids(part, steps){
+    return steps.map(function(s){
+      return part + "|" + (typeof s === "string" ? s : s.step) + "|" + ((s && s.product) || "");
+    });
+  }
 
   if(season){
     out.am = season.am;
     var ev = season.pmWeekly.filter(function(e){ return e.day === day; })[0];
-    if(ev){ out.pm = ev.steps.join(" · "); out.pmLabel = ev.focus; }
+    if(ev){ out.pmIds = ids("pm", ev.steps); out.pmLabel = ev.focus; }
   } else if(r.phases){
     out.am = r.am;
     var want = null;
@@ -324,9 +347,14 @@ function skincareToday(who, day){
     var entry = phase.schedule.filter(function(e){ return e.day === day; })[0];
     var act = entry && entry.active && r.actives[entry.active];
     out.pmLabel = act ? act.name : "Rest night";
-    out.pm = act ? "Cleanse · dry fully · " + act.name.toLowerCase() + " · hyaluronic · eye · moisturise"
-                 : "Cleanse · hyaluronic · eye · moisturise";
+    out.pmMin = r.pm.durationMin;
+    out.pmIds = ids("pm", r.pm.steps.filter(function(s){
+      return !s.activeSlot || (act && !act.optional);
+    }).map(function(s){
+      return s.activeSlot ? { step:s.step, product:act.name } : s;
+    }));
   }
+  if(out.am) out.amIds = ids("am", out.am.steps);
 
   out.rules = (r.safetyRules || []).filter(function(x){
     return x.appliesTo && x.appliesTo.indexOf(day.toLowerCase()) !== -1 && x.critical;
@@ -334,164 +362,157 @@ function skincareToday(who, day){
   return out;
 }
 
-function card(href, accent, kicker, meta, headline, detail){
-  return '<a class="card" href="' + href + '" style="--accent:' + accent + '">' +
-    '<div class="ch"><span class="k">' + esc(kicker) + '</span>' +
-    (meta ? '<span class="meta">' + esc(meta) + '</span>' : '') + '</div>' +
-    '<div class="cb"><div class="headline">' + headline + '</div>' +
-    (detail ? '<div class="detail">' + detail + '</div>' : '') +
-    '</div></a>';
+/* Ticks the other pages wrote today. Read here, never written. The workout page
+   stamps its day as 2027-1-9, the skincare page with toDateString(). */
+function stored(key){
+  var n = new Date();
+  var stamps = [n.toDateString(), n.getFullYear() + "-" + (n.getMonth()+1) + "-" + n.getDate()];
+  try{
+    var v = JSON.parse(localStorage.getItem(key) || "null");
+    return v && stamps.indexOf(v.d) !== -1 ? v : null;
+  }catch(e){ return null; }
+}
+
+function trainingDone(who, train){
+  var run = stored("hub.workout.run." + who);
+  if(!run || !run.setsDone || run.sess !== train.key) return false;
+  return train.session.exercises.every(function(e, i){
+    var n = Math.max(1, parseInt(e.sets, 10) || 1), a = run.setsDone[i] || [];
+    for(var k = 0; k < n; k++) if(!a[k]) return false;
+    return true;
+  });
+}
+
+function skinTask(ids, ticks, title, min, label){
+  var n = ids.filter(function(id){ return ticks[id]; }).length;
+  return { href:"skincare/", accent:"var(--skin)", title:title, sub:label || "",
+    meta:min ? min + "\\u00a0min" : ids.length + " steps",
+    info:(n ? n + " of " : "") + ids.length + " steps" + (min ? " · " + min + "\\u00a0min" : ""),
+    btn:n ? "Continue" : "Start", done:n === ids.length };
+}
+
+var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+function rowHTML(t){
+  return '<a class="row' + (t.done ? " done" : "") + (t.rest ? " rest" : "") +
+    '" href="' + t.href + '" style="--accent:' + t.accent + '">' +
+    '<span class="dot">' + (t.done ? CHECK : "") + '</span>' +
+    '<span><b>' + esc(t.title) + '</b>' +
+    (t.sub ? '<small>' + esc(t.sub) + '</small>' : '') + '</span>' +
+    '<span class="meta">' + esc(t.done ? "done" : t.meta) + '</span></a>';
+}
+
+function nowHTML(t){
+  if(!t) return '<div class="now" style="--accent:var(--skin)"><div class="k">Now</div>' +
+    '<h2>All done for today</h2><p>Nothing left on the list.</p></div>';
+  return '<a class="now" href="' + t.href + '" style="--accent:' + t.accent + '">' +
+    '<div class="k">Now</div><h2>' + esc(t.title) + '</h2>' +
+    '<p>' + esc([t.sub, t.info || t.meta].filter(Boolean).join(" · ")) + '</p>' +
+    '<span class="btn">' + esc(t.btn || "Start") + '</span></a>';
+}
+
+function foodHTML(prof){
+  var t = prof.dailyTargets, ph = prof._phase;
+  return '<details class="food"><summary>Food targets · ' + esc(t.calories) + ' kcal</summary>' +
+    '<div class="targets">' +
+      '<div>Protein<b>' + esc(t.proteinG) + ' g</b></div>' +
+      '<div>Fibre<b>' + esc(t.fiberG) + ' g</b></div>' +
+      '<div>Fat<b>' + esc(t.fatG) + ' g</b></div>' +
+    '</div>' +
+    /* Why the number changed: without it, the scale going up reads as failure. */
+    (ph ? '<div class="phase"><div class="pt">' + esc(ph.name) + '</div>' +
+      '<div class="pm">' + (ph.was == null ? '' : 'was ' + esc(ph.was) + ' kcal · ') +
+      'review ' + esc(ph.reviewOn) + '</div>' +
+      (ph.expect ? '<details class="why"><summary>What to expect</summary><p>' +
+        esc(ph.expect) + '</p></details>' : '') + '</div>' : '') +
+    '</details>';
 }
 
 function render(){
-  var who = person();
-  var day = todayKey();
-  var hour = new Date().getHours();
-  var prof = D.profiles.people[who];
-
-
+  var who = person(), day = todayKey(), now = new Date(), hour = now.getHours();
   var skin = skincareToday(who, day);
-  var train = trainingToday(who, day);
+  var ticks = (stored("hub.skin.steps." + PW.person().code) || {}).t || {};
 
-  /* Morning */
-  var morning = "";
-  if(skin && skin.am){
-    var steps = skin.am.steps.map(function(s){
-      return typeof s === "string" ? s : s.step;
-    });
-    morning = card("skincare/", "var(--skin)", "Morning",
-      skin.am.durationMin ? skin.am.durationMin + " min" : "",
-      esc(steps.length + " steps"),
-      esc(steps.join(" · ")));
+  var morning = null, tonight = null, hair = null, training = null, food;
+  if(skin && skin.amIds.length)
+    morning = skinTask(skin.amIds, ticks, "Morning skincare", skin.am.durationMin);
+  if(skin && skin.pmIds.length)
+    tonight = skinTask(skin.pmIds, ticks, "Evening skincare", skin.pmMin, skin.pmLabel);
+
+  /* Silent unless something is due, or was done today. */
+  var hd = hairDue(who), due = hd.filter(function(x){ return x.state !== "done"; });
+  if(hd.length){
+    var x = due[0] || hd[0];
+    hair = { href:"hair/", accent:"var(--hair)", title:x.t.title, done:!due.length,
+      meta:x.state === "late" ? "overdue" : "due",
+      sub:x.state === "unknown" ? "Not logged yet · " + x.t.cadence.toLowerCase()
+        : x.state === "done" ? "" : "Last done " + x.days + " days ago",
+      btn:"Open" };
+    if(due.length > 1) hair.sub += " · plus " + due[1].t.title.toLowerCase();
   }
 
-  /* Training */
-  var training = "";
-  if(train){
-    if(train.rest){
-      training = card("workout/", "var(--train)", "Training", "",
-        '<span class="rest">' + esc(train.what || "Rest day") + '</span>', "");
-    } else if(!train.session){
+  var tr = trainingToday(who, day);
+  if(tr){
+    training = { href:"workout/", accent:"var(--train)" };
+    if(tr.rest || !tr.session){
+      training.rest = true;
+      training.title = tr.what || (tr.rest ? "Rest day" : "Training day");
+      training.meta = "";
       /* Better to admit the gap than to show the wrong workout. */
-      training = card("workout/", "var(--train)", "Training", "",
-        '<span class="rest">' + esc(train.what || "Training day") + '</span>',
-        "No session recorded for today.");
+      if(!tr.rest) training.sub = "No session recorded for today.";
     } else {
-      var s = train.session;
-      var names = s.exercises.slice(0,3).map(function(e){ return e.name; }).join(" · ");
-      var together = /together|with /i.test(s.day || "");
-      training = card("workout/", "var(--train)", "Training",
-        train.loc.charAt(0).toUpperCase() + train.loc.slice(1) +
-          (together ? " · together" : ""),
-        esc(s.title),
-        '<span class="pw-num">' + s.exercises.length + ' exercises</span>' +
-        (s.durationMin ? ' <span class="sep">·</span> <span class="pw-num">~' + s.durationMin + ' min</span>' : '') +
-        '<br>' + esc(names) + ' …');
+      var s = tr.session;
+      training.title = s.title;
+      training.sub = tr.loc.charAt(0).toUpperCase() + tr.loc.slice(1) +
+        (/together|with /i.test(s.day || "") ? " · together" : "");
+      training.meta = s.durationMin ? s.durationMin + "\\u00a0min" : s.exercises.length + " exercises";
+      training.info = s.exercises.length + " exercises" +
+        (s.durationMin ? " · " + s.durationMin + "\\u00a0min" : "");
+      training.done = trainingDone(who, tr);
     }
   }
-
-  /* Food — the targets are constants and were the only thing this card showed.
-     What actually changed today is the plan, and it was already sitting in
-     localStorage one page away. */
-  var t = prof.dailyTargets;
-  var blocks = D.kitchen.asianMacroBase.blockRules.standardLeanDish;
 
   var plan = null;
   try{ plan = JSON.parse(localStorage.getItem("hub.kitchen.plan") || "null"); }catch(e){}
-  function mealName(id){ return id && D.mealTitles[id] ? D.mealTitles[id] : null; }
-  var lunch  = plan ? mealName(plan.lunch)  : null;
-  var dinner = plan ? mealName(plan.dinner) : null;
+  var lunch = plan && D.mealTitles[plan.lunch], dinner = plan && D.mealTitles[plan.dinner];
+  food = { href:"kitchen/", accent:"var(--food)", done:!!(lunch && dinner), btn:"Choose",
+    title:lunch && dinner ? "Lunch and dinner planned"
+      : lunch ? "Pick a dinner" : dinner ? "Pick a lunch" : "Pick lunch and dinner",
+    sub:[lunch, dinner].filter(Boolean).join(" · "), meta:"Kitchen" };
 
-  var targetsRow =
-    '<div class="targets">' +
-      '<div>Protein<b>' + t.proteinG + ' g</b></div>' +
-      '<div>Fibre<b>' + t.fiberG + ' g</b></div>' +
-      '<div>Fat<b>' + t.fatG + ' g</b></div>' +
-    '</div>';
+  /* A missed morning routine is not worth chasing at night, so it drops out. */
+  var tasks = (hour >= 18
+    ? [tonight, hair, training, food, morning && morning.done ? morning : null]
+    : hour >= 12 ? [hair, training, food, morning, tonight]
+    : [morning, hair, training, food, tonight]).filter(Boolean);
 
-  var food;
-  if(lunch || dinner){
-    /* Lead with the meal you have not eaten yet. */
-    var next = (hour >= 15 ? (dinner || lunch) : (lunch || dinner));
-    food = card("kitchen/", "var(--food)", "Food",
-      t.calories + " kcal",
-      esc(next),
-      '<div class="meals">' +
-        (lunch  ? '<div><span>Lunch</span>'  + esc(lunch)  + '</div>' : '') +
-        (dinner ? '<div><span>Dinner</span>' + esc(dinner) + '</div>' : '') +
-      '</div>' + targetsRow);
-  } else {
-    food = card("kitchen/", "var(--food)", "Food",
-      blocks + (blocks === 1 ? " block / meal" : " blocks / meal"),
-      esc(t.calories + " kcal"),
-      targetsRow);
-  }
+  var real = tasks.filter(function(t){ return !t.rest; });
+  var next = real.filter(function(t){ return !t.done; })[0];
+  var nDone = real.filter(function(t){ return t.done; }).length;
 
-  /* Why the number changed. Without this the target just moves one day and
-     the scale goes up a kilo two days later, which reads as failure. */
-  var ph = prof._phase;
-  if(ph){
-    food = food.replace("</a>",
-      '</a><div class="phase"><div class="pt">' + esc(ph.name) + '</div>' +
-      '<div class="pm">' + (ph.was == null ? '' :
-        'was ' + esc(String(ph.was)) + ' kcal <span class="sep">·</span> ') +
-      'review ' + esc(ph.reviewOn) + '</div>' +
-      /* The reasoning matters, but not at a glance — a dashboard is for
-         recognition, and this was 45 words of it. */
-      (ph.expect ? '<details class="why"><summary>What to expect</summary>' +
-        '<p>' + esc(ph.expect) + '</p></details>' : '') +
-      '</div>');
-  }
-
-  /* Tonight */
-  var tonight = "";
-  if(skin && skin.pm){
-    tonight = card("skincare/", "var(--skin)", "Tonight", "",
-      esc(skin.pmLabel || "Evening routine"), esc(skin.pm));
-    if(skin.rules.length){
-      var r = skin.rules[0];
-      tonight = tonight.replace("</a>",
-        '</a><div class="warn"><div><div class="wt">&#9888; ' + esc(r.title) + '</div>' +
-        '<p>' + esc(r.rule) + '</p></div></div>');
-    }
-  }
-
-  /* Hair — silent unless something is actually due. A card that says
-     "nothing to do" every day is a card you stop reading. */
-  var hair = "";
-  var due = hairDue(who);
-  if(due.length){
-    var lead = due[0];
-    hair = card("hair/", "var(--hair)", "Hair",
-      due.length > 1 ? due.length + " due" : "",
-      esc(lead.t.title),
-      esc(lead.state === "unknown"
-            ? "Never logged — " + lead.t.cadence.toLowerCase()
-            : lead.state === "late"
-              ? "Overdue — last done " + lead.days + " days ago"
-              : "Due — last done " + lead.days + " days ago") +
-      (due.length > 1
-        ? ' <span class="sep">·</span> plus ' + esc(due[1].t.title.toLowerCase())
-        : ''));
-  }
-
-  /* After 18:00 tonight leads. Before that, the morning does. */
-  var order = hour >= 18
-    ? [tonight, hair, training, food, morning]
-    : [morning, hair, training, food, tonight];
-
-  document.getElementById("today").innerHTML = order.join("");
-}
-
-/* header chrome */
-(function(){
-  var d = new Date();
-  var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  var months = ["January","February","March","April","May","June",
-                "July","August","September","October","November","December"];
   document.getElementById("date").textContent =
-    days[d.getDay()] + ", " + d.getDate() + " " + months[d.getMonth()];
-})();
+    now.toLocaleDateString("en-GB", { weekday:"long" }) +
+    (hour >= 18 ? " evening" : hour >= 12 ? " afternoon" : " morning");
+  document.getElementById("count").textContent =
+    now.toLocaleDateString("en-GB", { day:"numeric", month:"long" }) +
+    " · " + nDone + " of " + real.length + " done";
+  document.getElementById("progress").innerHTML = real.map(function(t, i){
+    return '<i' + (i < nDone ? ' class="on"' : '') + '></i>';
+  }).join("");
+
+  /* Tonight's safety rule sits against the routine it governs. */
+  var warn = skin && skin.rules.length && tonight && !tonight.done
+    ? '<div class="warn"><div><div class="wt">&#9888; ' + esc(skin.rules[0].title) + '</div><p>' +
+      esc(skin.rules[0].rule) + '</p></div></div>' : "";
+
+  var rest = tasks.filter(function(t){ return t !== next; });
+  rest.sort(function(a, b){ return !!a.done - !!b.done; });
+  document.getElementById("today").innerHTML =
+    nowHTML(next) + (next === tonight ? warn : "") +
+    (rest.length ? '<h3>' + (rest.some(function(t){ return !t.done; }) ? "After that" : "Done") + '</h3>' : '') +
+    rest.map(rowHTML).join("") +
+    (next !== tonight ? warn : "") + foodHTML(D.profiles.people[who]);
+}
 
 (function(){
   var el = document.getElementById("status");
@@ -509,6 +530,9 @@ PW.mountThemeToggle(document.getElementById("themeslot"), "in");
 PW.mountSwitcher(document.getElementById("switcher"));
 PW.mountTabs("hub", "");
 window.addEventListener("pw:person", render);
+/* Coming back from a module, its new ticks should already show. */
+window.addEventListener("pageshow", function(e){ if(e.persisted) render(); });
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) render(); });
 render();
 PW.registerServiceWorker("sw.js");
 </script>

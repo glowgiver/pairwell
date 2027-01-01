@@ -20,7 +20,7 @@
     "kabeljau":          { "name": "Kabeljau",                  "role": "protein", "basis": "raw",    "per100g": { "calories": 82,  "proteinG": 18.0, "carbsG": 0.0, "fiberG": 0.0, "fatG": 0.7 } },
     "lachs":             { "name": "Lachsfilet",                "role": "protein", "basis": "raw",    "per100g": { "calories": 208, "proteinG": 20.0, "carbsG": 0.0, "fiberG": 0.0, "fatG": 13.4 } },
     "garnelen":          { "name": "Garnelen",                  "role": "protein", "basis": "raw",    "per100g": { "calories": 85,  "proteinG": 20.0, "carbsG": 0.9, "fiberG": 0.0, "fatG": 0.5 } },
-    "tofu":              { "name": "Tofu natur",                "role": "protein", "basis": "raw",    "per100g": { "calories": 144, "proteinG": 15.8, "carbsG": 1.9, "fiberG": 2.3, "fatG": 8.7 } },
+    "tofu":              { "name": "Tofu natur",                "role": "protein", "basis": "raw",    "per100g": { "calories": 144, "proteinG": 14.0, "carbsG": 1.9, "fiberG": 2.4, "fatG": 8.7 }, "_verified": "protein and fibre from the K-Plant packet, 2026-12-21; the rest still generic" },
     "tempeh":            { "name": "Tempeh",                    "role": "protein", "basis": "raw",    "per100g": { "calories": 192, "proteinG": 20.3, "carbsG": 7.6, "fiberG": 5.0, "fatG": 10.8 } },
     "eier":              { "name": "Eier, ganz",                "role": "protein", "basis": "raw",    "per100g": { "calories": 143, "proteinG": 12.6, "carbsG": 0.7, "fiberG": 0.0, "fatG": 9.5 } },
     "eiklar":            { "name": "Eiklar",                    "role": "protein", "basis": "raw",    "per100g": { "calories": 52,  "proteinG": 10.9, "carbsG": 0.7, "fiberG": 0.0, "fatG": 0.2 } },
@@ -118,6 +118,13 @@
     "mandelmilch":         { "name": "Mandelmilch, ungesüßt",   "role": "aroma", "basis": "raw", "per100g": { "calories": 15,  "proteinG": 0.6,  "carbsG": 0.3,   "fiberG": 0.4,  "fatG": 1.2 } },
     "natron":              { "name": "Natron",                  "role": "aroma", "basis": "raw", "per100g": { "calories": 0,   "proteinG": 0.0,  "carbsG": 0.0,   "fiberG": 0.0,  "fatG": 0.0 } },
     "salz":                { "name": "Salz",                    "role": "aroma", "basis": "raw", "per100g": { "calories": 0,   "proteinG": 0.0,  "carbsG": 0.0,   "fiberG": 0.0,  "fatG": 0.0 } },
-    "suess_chili_sauce":   { "name": "Süß-Chili-Sauce",         "role": "aroma", "basis": "raw", "per100g": { "calories": 185, "proteinG": 0.5,  "carbsG": 45.0,  "fiberG": 0.5,  "fatG": 0.2 } }
+    "suess_chili_sauce":   { "name": "Süß-Chili-Sauce",         "role": "aroma", "basis": "raw", "per100g": { "calories": 185, "proteinG": 0.5,  "carbsG": 45.0,  "fiberG": 0.5,  "fatG": 0.2 } },
+
+    "rinderhuefte":     { "name": "Rinderhüfte, roh", "role": "protein", "basis": "raw", "per100g": { "calories": 131, "proteinG": 21.0, "carbsG": 0.0, "fiberG": 0.0, "fatG": 5.0 }, "_source": "REWE Bio Rinderhüftsteak label" },
+    "sesam":            { "name": "Sesamsamen", "role": "fat", "basis": "raw", "per100g": { "calories": 573, "proteinG": 17.7, "carbsG": 23.4, "fiberG": 11.8, "fatG": 49.7 }, "_source": "USDA 12023" },
+    "zitronengras":     { "name": "Zitronengras", "role": "aroma", "basis": "raw", "per100g": { "calories": 99, "proteinG": 1.8, "carbsG": 25.3, "fiberG": 0.0, "fatG": 0.5 }, "_source": "USDA 11972, fibre not stated" },
+    "reiswein":         { "name": "Shaoxing-Reiswein", "role": "aroma", "basis": "raw", "per100g": { "calories": 123, "proteinG": 0.5, "carbsG": 4.6, "fiberG": 0.0, "fatG": 0.5 }, "_source": "M&S label; brands range from 13 to 133 kcal" },
+    "curry_roux":       { "name": "S&B Golden Curry Roux", "role": "aroma", "basis": "raw", "per100g": { "calories": 476, "proteinG": 7.3, "carbsG": 45.0, "fiberG": 0.0, "fatG": 28.0 }, "_source": "packet; fibre is not declared, so 0 understates it" },
+    "proteinmilch":     { "name": "Protein-Milch, 0,9 % Fett", "role": "aroma", "basis": "raw", "per100g": { "calories": 58, "proteinG": 7.5, "carbsG": 4.8, "fiberG": 0.0, "fatG": 0.9 }, "_source": "Schwarzwaldmilch haltbar, per 100 ml, via wikifit — check the carton" }
   }
 }

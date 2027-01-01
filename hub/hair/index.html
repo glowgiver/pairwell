@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hair · Pairwell</title>
 <meta name="theme-color" content="#0B1220">
-<link rel="stylesheet" href="../app.css?v=6583b405">
+<link rel="stylesheet" href="../app.css?v=43435c14">
 <style>
   :root{ --accent:var(--hair); }
 
@@ -302,10 +302,11 @@ function todayKey(){
   return DAYS[(new Date().getDay() + 6) % 7];
 }
 
-function stepList(steps, render){
+function stepList(steps, render, icon){
   if(!steps || !steps.length) return "";
   return '<ol class="steps">' + steps.map(function(s,i){
-    return '<li><span class="n">' + (i+1) + '</span><div>' + render(s) + '</div></li>';
+    return '<li>' + (icon ? icon(typeof s === "string" ? s : s.step, i)
+        : '<span class="n">' + (i+1) + '</span>') + '<div>' + render(s) + '</div></li>';
   }).join("") + '</ol>';
 }
 

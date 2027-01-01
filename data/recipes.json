@@ -11,16 +11,562 @@
     "title": "display name",
     "slot": "mirror | breakfast | snack — mirror dishes are adapted to profiles.mirrorMeals",
     "person": "philipp | eunice | null — null means both, which is the point of a mirror meal",
-    "servings": "how many portions the amounts below produce — mirror dishes are 6, which is three days of that meal for two people, the rhythm they actually meal-prep in",
+    "servings": "how many portions the amounts below produce — mirror dishes are usually 6, which is three days of that meal for two people, the rhythm they actually meal-prep in. Dishes cooked as 4 stay 4",
     "blocks": "Asian Base blocks per serving. Mirror dishes are 0: the dish carries the protein and the fibre, and the base block is added at the plate, per person, because their days are different sizes",
     "source": "where it came from — a link, or who it belongs to",
     "ingredients": "[{ food: id from foods.json, g: grams, note?: 'as bought' }]",
     "steps": "Ninja OL750 method, numbered, with mode/level/time where it matters",
     "computed": "written by the script — do not edit by hand",
     "adapted": "written by the script — what it had to change to hit the target",
-    "carb": "mirror dishes only. 'block' = protein and veg, served on Asian Macro Blocks, fitted to mirrorMeals.dish so dish + 1 block hits the plate target. 'own' = the dish brings its own carb base (rice noodles, quinoa) and is fitted to the full plate target with no block on top. Not derivable from role:carb — cornflour on the chicken is a coating, not a base."
+    "carb": "mirror dishes only. 'block' = protein and veg, served on Asian Macro Blocks, fitted to mirrorMeals.dish so dish + 1 block hits the plate target. 'own' = the dish brings its own carb base (rice noodles, quinoa) and is fitted to the full plate target with no block on top. Not derivable from role:carb — cornflour on the chicken is a coating, not a base.",
+    "fixed": "true = the grams are the household's own; the adapter measures the dish and never rescales it"
   },
   "recipes": [
+    {
+      "id": "golden-chicken-curry",
+      "title": "Japanese Golden Chicken Curry",
+      "slot": "mirror",
+      "person": null,
+      "servings": 4,
+      "blocks": 0,
+      "cuisine": "asian",
+      "source": "Memory Bridge #160",
+      "ingredients": [
+        {
+          "food": "huehnerbrust",
+          "g": 680.0
+        },
+        {
+          "food": "karotte",
+          "g": 200.0
+        },
+        {
+          "food": "zwiebel",
+          "g": 150.0
+        },
+        {
+          "food": "baby_kartoffeln",
+          "g": 150.0
+        },
+        {
+          "food": "curry_roux",
+          "g": 110.0
+        },
+        {
+          "food": "rapsoel",
+          "g": 10.0
+        }
+      ],
+      "steps": [
+        "Sear/Sauté: soften the onion in the oil for about 3 min, add the chicken and sear for 4–5 min",
+        "Add the carrot and potato in chunks and 450 ml water; simmer for 15–20 min until cooked through",
+        "Turn the heat off and dissolve the roux completely (110 g is half a 220 g pack)",
+        "Simmer on low for about 5 min, stirring, until it thickens. No extra salt, stock or soy sauce"
+      ],
+      "computed": {
+        "calories": 404.4,
+        "proteinG": 42.7,
+        "carbsG": 25.9,
+        "fiberG": 2.9,
+        "fatG": 13.6,
+        "_generated": "by scripts/adapt_recipe.py — do not edit by hand"
+      },
+      "adapted": {
+        "target": "none (not rescaled)",
+        "notes": []
+      },
+      "carb": "block",
+      "fixed": true,
+      "_fixedNote": "The household's own grams, kept as written: the adapter reports the macros but never rescales it. Fitting would cut the tofu or chicken and triple the edamame."
+    },
+    {
+      "id": "peanut-dubu-jorim",
+      "title": "Korean Peanut Dubu Jorim",
+      "slot": "mirror",
+      "person": null,
+      "servings": 4,
+      "blocks": 0,
+      "cuisine": "asian",
+      "source": "Memory Bridge #160",
+      "ingredients": [
+        {
+          "food": "tofu",
+          "g": 800.0
+        },
+        {
+          "food": "edamame",
+          "g": 200.0
+        },
+        {
+          "food": "erdnussbutter",
+          "g": 30.0
+        },
+        {
+          "food": "gochujang",
+          "g": 30.0
+        },
+        {
+          "food": "sojasauce",
+          "g": 30.0
+        },
+        {
+          "food": "knoblauch",
+          "g": 15.0
+        },
+        {
+          "food": "rapsoel",
+          "g": 10.0
+        },
+        {
+          "food": "sesamoel",
+          "g": 5.0
+        },
+        {
+          "food": "reisessig",
+          "g": 5.0
+        },
+        {
+          "food": "speisestaerke",
+          "g": 3.0
+        }
+      ],
+      "steps": [
+        "Slice the tofu 1 cm thick, pat dry and fry in the oil until properly golden — do not rush this",
+        "Mix the gochujang, soy sauce, peanut butter, garlic, rice vinegar, sesame oil and 100 ml water",
+        "Add the sauce, tofu and frozen edamame; Sear/Sauté 2–3, uncovered, 10–12 min, stirring gently",
+        "Stir the starch into 2 tbsp cold water and add it; reduce for 3–5 min more if the sauce is thin. It thickens again on reheating"
+      ],
+      "computed": {
+        "calories": 455.5,
+        "proteinG": 36.6,
+        "carbsG": 15.7,
+        "fiberG": 8.1,
+        "fatG": 27.5,
+        "_generated": "by scripts/adapt_recipe.py — do not edit by hand"
+      },
+      "adapted": {
+        "target": "none (not rescaled)",
+        "notes": []
+      },
+      "carb": "block",
+      "fixed": true,
+      "_fixedNote": "The household's own grams, kept as written: the adapter reports the macros but never rescales it. Fitting would cut the tofu or chicken and triple the edamame."
+    },
+    {
+      "id": "teriyaki-chicken",
+      "title": "Teriyaki Chicken with Broccoli",
+      "slot": "mirror",
+      "person": null,
+      "servings": 6,
+      "blocks": 0,
+      "cuisine": "asian",
+      "source": "Memory Bridge #82",
+      "ingredients": [
+        {
+          "food": "haehnchenschenkel",
+          "g": 900.0
+        },
+        {
+          "food": "brokkoli",
+          "g": 400.0
+        },
+        {
+          "food": "edamame",
+          "g": 150.0
+        },
+        {
+          "food": "fruehlingszwiebel",
+          "g": 60.0
+        },
+        {
+          "food": "sojasauce",
+          "g": 60.0
+        },
+        {
+          "food": "mirin",
+          "g": 45.0
+        },
+        {
+          "food": "knoblauch",
+          "g": 15.0
+        },
+        {
+          "food": "ingwer",
+          "g": 10.0
+        },
+        {
+          "food": "honig",
+          "g": 7.0
+        },
+        {
+          "food": "sesamoel",
+          "g": 5.0
+        },
+        {
+          "food": "sesam",
+          "g": 9.0
+        }
+      ],
+      "steps": [
+        "Mix the soy sauce, mirin, honey, grated garlic, grated ginger and sesame oil; marinate the chicken for at least 30 min in the fridge",
+        "Lift the chicken out and keep the marinade; Air Fry 200°C, 18–20 min, turning and brushing after 10 min",
+        "Simmer the leftover marinade in a small pan for 3–4 min until syrupy",
+        "Blanch the broccoli and edamame for 3 min, drain and cool",
+        "Rest the chicken for 5 min, slice it and glaze with the sauce",
+        "Box up with the vegetables, spring onion and sesame"
+      ],
+      "computed": {
+        "calories": 322.6,
+        "proteinG": 35.3,
+        "carbsG": 11.4,
+        "fiberG": 3.6,
+        "fatG": 14.4,
+        "_generated": "by scripts/adapt_recipe.py — do not edit by hand"
+      },
+      "adapted": {
+        "target": "none (not rescaled)",
+        "notes": []
+      },
+      "carb": "block",
+      "fixed": true,
+      "_fixedNote": "The household's own grams, kept as written: the adapter reports the macros but never rescales it. Fitting would cut the tofu or chicken and triple the edamame."
+    },
+    {
+      "id": "bulgogi-beef",
+      "title": "Bulgogi Beef",
+      "slot": "mirror",
+      "person": null,
+      "servings": 6,
+      "blocks": 0,
+      "cuisine": "asian",
+      "source": "Memory Bridge #83",
+      "ingredients": [
+        {
+          "food": "rinderhuefte",
+          "g": 750.0
+        },
+        {
+          "food": "zucchini",
+          "g": 300.0
+        },
+        {
+          "food": "fruehlingszwiebel",
+          "g": 60.0
+        },
+        {
+          "food": "apfel",
+          "g": 80.0,
+          "note": "½ apple or pear (~80 g)"
+        },
+        {
+          "food": "sojasauce",
+          "g": 60.0
+        },
+        {
+          "food": "gochujang",
+          "g": 15.0
+        },
+        {
+          "food": "knoblauch",
+          "g": 20.0
+        },
+        {
+          "food": "ingwer",
+          "g": 10.0
+        },
+        {
+          "food": "zucker",
+          "g": 5.0
+        },
+        {
+          "food": "sesamoel",
+          "g": 5.0
+        },
+        {
+          "food": "sesam",
+          "g": 9.0
+        }
+      ],
+      "steps": [
+        "Freeze the beef for 20 min, then slice it 3–4 mm thin against the grain",
+        "Grate half an apple (or pear), mix with the soy sauce, gochujang, garlic, ginger, sugar, sesame oil and ½ tsp black pepper; marinate the beef for at least 30 min",
+        "Sear/Sauté High in small batches, 2–3 min each, until the edges caramelise",
+        "Sear the courgette half-moons for 2 min",
+        "Box up and top with spring onion and sesame"
+      ],
+      "computed": {
+        "calories": 219.2,
+        "proteinG": 28.5,
+        "carbsG": 7.5,
+        "fiberG": 1.5,
+        "fatG": 8.1,
+        "_generated": "by scripts/adapt_recipe.py — do not edit by hand"
+      },
+      "adapted": {
+        "target": "none (not rescaled)",
+        "notes": []
+      },
+      "carb": "block",
+      "fixed": true,
+      "_fixedNote": "The household's own grams, kept as written: the adapter reports the macros but never rescales it. Fitting would cut the tofu or chicken and triple the edamame."
+    },
+    {
+      "id": "lemongrass-chicken",
+      "title": "Vietnamese Lemongrass Chicken",
+      "slot": "mirror",
+      "person": null,
+      "servings": 6,
+      "blocks": 0,
+      "cuisine": "asian",
+      "source": "Memory Bridge #83",
+      "ingredients": [
+        {
+          "food": "haehnchenschenkel",
+          "g": 900.0
+        },
+        {
+          "food": "pak_choi",
+          "g": 300.0
+        },
+        {
+          "food": "fruehlingszwiebel",
+          "g": 60.0
+        },
+        {
+          "food": "zitronengras",
+          "g": 30.0,
+          "note": "3 stalks (~30 g)"
+        },
+        {
+          "food": "fischsauce",
+          "g": 45.0
+        },
+        {
+          "food": "sojasauce",
+          "g": 15.0
+        },
+        {
+          "food": "zitronensaft",
+          "g": 30.0
+        },
+        {
+          "food": "knoblauch",
+          "g": 20.0
+        },
+        {
+          "food": "ingwer",
+          "g": 10.0
+        },
+        {
+          "food": "chili",
+          "g": 10.0
+        },
+        {
+          "food": "honig",
+          "g": 7.0
+        },
+        {
+          "food": "sesamoel",
+          "g": 5.0
+        }
+      ],
+      "steps": [
+        "Chop the soft white part of 3 lemongrass stalks very finely",
+        "Mix with the fish sauce, soy sauce, juice of 1 lime, garlic, ginger, chilli, honey and sesame oil; marinate the chicken for at least 30 min",
+        "Lift the chicken out and keep the marinade; Air Fry 200°C, 18–20 min, turning and brushing after 10 min",
+        "Simmer the leftover marinade for 3–4 min until syrupy",
+        "Blanch the pak choi for 2 min",
+        "Rest the chicken for 5 min, slice it, glaze it and top with spring onion"
+      ],
+      "computed": {
+        "calories": 255.1,
+        "proteinG": 31.1,
+        "carbsG": 5.4,
+        "fiberG": 0.9,
+        "fatG": 12.3,
+        "_generated": "by scripts/adapt_recipe.py — do not edit by hand"
+      },
+      "adapted": {
+        "target": "none (not rescaled)",
+        "notes": []
+      },
+      "carb": "block",
+      "fixed": true,
+      "_fixedNote": "The household's own grams, kept as written: the adapter reports the macros but never rescales it. Fitting would cut the tofu or chicken and triple the edamame."
+    },
+    {
+      "id": "taiwanese-braised-beef",
+      "title": "Taiwanese Braised Beef",
+      "slot": "mirror",
+      "person": null,
+      "servings": 6,
+      "blocks": 0,
+      "cuisine": "asian",
+      "source": "Memory Bridge #81",
+      "ingredients": [
+        {
+          "food": "rinderhuefte",
+          "g": 750.0
+        },
+        {
+          "food": "pak_choi",
+          "g": 300.0
+        },
+        {
+          "food": "fruehlingszwiebel",
+          "g": 60.0
+        },
+        {
+          "food": "huehnerbruehe",
+          "g": 200.0
+        },
+        {
+          "food": "sojasauce",
+          "g": 105.0
+        },
+        {
+          "food": "reiswein",
+          "g": 45.0
+        },
+        {
+          "food": "knoblauch",
+          "g": 20.0
+        },
+        {
+          "food": "ingwer",
+          "g": 15.0
+        },
+        {
+          "food": "zucker",
+          "g": 5.0
+        },
+        {
+          "food": "sesamoel",
+          "g": 5.0
+        },
+        {
+          "food": "natron",
+          "g": 5.0
+        }
+      ],
+      "steps": [
+        "Cut the beef into 2–3 cm cubes, mix with the Natron, 1 tbsp water and 1 tbsp of the soy sauce, rest 20 min, then rinse cold and pat dry",
+        "Sear/Sauté High without oil, in batches, 2–3 min each, then set aside",
+        "Soften the garlic and ginger for 1 min, add the rice wine and let it bubble for 30 sec",
+        "Stir in the soy sauce (1 tbsp of it dark), sugar and stock; return the beef with 2 star anise and 1 cinnamon stick",
+        "Pressure Cook High, 25 min, then 10 min natural release; take out the star anise and cinnamon",
+        "Fold in the pak choi, Sear/Sauté Low, 3–4 min uncovered",
+        "Finish with the sesame oil and spring onion"
+      ],
+      "computed": {
+        "calories": 211.3,
+        "proteinG": 29.2,
+        "carbsG": 4.6,
+        "fiberG": 1.0,
+        "fatG": 7.4,
+        "_generated": "by scripts/adapt_recipe.py — do not edit by hand"
+      },
+      "adapted": {
+        "target": "none (not rescaled)",
+        "notes": []
+      },
+      "carb": "block",
+      "fixed": true,
+      "_fixedNote": "The household's own grams, kept as written: the adapter reports the macros but never rescales it. Fitting would cut the tofu or chicken and triple the edamame."
+    },
+    {
+      "id": "overnight-oats-batch",
+      "title": "Overnight Oats, Neutral Batch",
+      "slot": "breakfast",
+      "person": "philipp",
+      "servings": 3,
+      "blocks": 0,
+      "cuisine": "none",
+      "source": "Memory Bridge #80",
+      "ingredients": [
+        {
+          "food": "skyr",
+          "g": 300.0
+        },
+        {
+          "food": "whey",
+          "g": 90.0
+        },
+        {
+          "food": "haferflocken",
+          "g": 75.0
+        },
+        {
+          "food": "flohsamenschalen",
+          "g": 15.0
+        },
+        {
+          "food": "kreatin",
+          "g": 15.0
+        },
+        {
+          "food": "salz",
+          "g": 1.5
+        }
+      ],
+      "steps": [
+        "Whisk the psyllium into 600 ml water and wait 5 min",
+        "Stir in the Skyr and whey until smooth",
+        "Fold in the oats and salt, divide between 3 containers and refrigerate; eat within 3 days",
+        "In the morning: stir in 5 g creatine per portion, flavour powder and a splash of water if it is too thick"
+      ],
+      "computed": {
+        "calories": 284.8,
+        "proteinG": 38.5,
+        "carbsG": 20.9,
+        "fiberG": 6.5,
+        "fatG": 3.4,
+        "_generated": "by scripts/adapt_recipe.py — do not edit by hand"
+      },
+      "adapted": {
+        "target": "none (not rescaled)",
+        "notes": []
+      },
+      "fixed": true
+    },
+    {
+      "id": "protein-ice-cream",
+      "title": "Protein Ice Cream",
+      "slot": "snack",
+      "person": null,
+      "servings": 3,
+      "blocks": 0,
+      "cuisine": "none",
+      "source": "Memory Bridge #97",
+      "ingredients": [
+        {
+          "food": "proteinmilch",
+          "g": 600.0
+        },
+        {
+          "food": "whey",
+          "g": 45.0
+        }
+      ],
+      "steps": [
+        "Mix the whey with ⅜ tsp xanthan gum (just under ½ tsp) and a pinch of salt",
+        "Add the protein milk and vanilla flavour drops to taste; blend for 30 sec",
+        "Pour into 3 pre-frozen ice cream containers and freeze for 4–6 h"
+      ],
+      "computed": {
+        "calories": 174.5,
+        "proteinG": 27.0,
+        "carbsG": 10.5,
+        "fiberG": 0.0,
+        "fatG": 2.6,
+        "_generated": "by scripts/adapt_recipe.py — do not edit by hand"
+      },
+      "adapted": {
+        "target": "none (not rescaled)",
+        "notes": []
+      },
+      "fixed": true
+    },
     {
       "id": "magerquark-bowl",
       "title": "Quark Protein Bowl",
@@ -196,15 +742,15 @@
       "servings": 6,
       "blocks": 0,
       "cuisine": "asian",
-      "source": "inbox/Crispy Sweet Chili Chicken.pdf",
+      "source": "Memory Bridge #77",
       "ingredients": [
         {
           "food": "huehnerbrust",
-          "g": 675.0
+          "g": 1050.0
         },
         {
           "food": "eier",
-          "g": 32.0
+          "g": 55.0
         },
         {
           "food": "speisestaerke",
@@ -212,7 +758,7 @@
         },
         {
           "food": "leinsamen",
-          "g": 265.0
+          "g": 15.0
         },
         {
           "food": "suess_chili_sauce",
@@ -241,6 +787,10 @@
         {
           "food": "sesamoel",
           "g": 5.0
+        },
+        {
+          "food": "edamame",
+          "g": 300.0
         }
       ],
       "steps": [
@@ -248,21 +798,24 @@
         "Sauce: whisk together the sweet chilli sauce, soy sauce, rice vinegar, garlic, ginger, sriracha and sesame oil",
         "Air fry at 200°C, 14 min, turning after 7 (two batches)",
         "Reduce the sauce in a pan until it thickens slightly",
-        "Return the chicken to the pan and toss it through the sauce"
+        "Return the chicken to the pan and toss it through the sauce",
+        "Warm the edamame (Steam, 3 min) and serve 50 g beside each portion"
       ],
       "computed": {
-        "calories": 461.0,
-        "proteinG": 35.7,
-        "carbsG": 20.3,
-        "fiberG": 12.4,
-        "fatG": 22.2,
+        "calories": 372.8,
+        "proteinG": 48.4,
+        "carbsG": 24.2,
+        "fiberG": 3.5,
+        "fatG": 8.7,
         "_generated": "by scripts/adapt_recipe.py — do not edit by hand"
       },
       "adapted": {
-        "target": "mirrorMeals",
+        "target": "none (not rescaled)",
         "notes": []
       },
-      "carb": "block"
+      "carb": "block",
+      "fixed": true,
+      "_fixedNote": "Updated 2027-01-01 to the newer household version. The fitted one had 675 g chicken and 265 g flaxseed."
     },
     {
       "id": "korean-spicy-chicken-stew-dakbokkeumtang",

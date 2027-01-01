@@ -17,6 +17,8 @@ they govern.
 import json
 import os
 
+from icon_set import icon_set
+
 BASE = os.path.dirname(__file__)
 DATA = os.path.join(BASE, "..", "data", "routines.json")
 OUT_SKIN = os.path.join(BASE, "..", "hub", "skincare", "index.html")
@@ -259,10 +261,11 @@ function todayKey(){
   return DAYS[(new Date().getDay() + 6) % 7];
 }
 
-function stepList(steps, render){
+function stepList(steps, render, icon){
   if(!steps || !steps.length) return "";
   return '<ol class="steps">' + steps.map(function(s,i){
-    return '<li><span class="n">' + (i+1) + '</span><div>' + render(s) + '</div></li>';
+    return '<li>' + (icon ? icon(typeof s === "string" ? s : s.step, i)
+        : '<span class="n">' + (i+1) + '</span>') + '<div>' + render(s) + '</div></li>';
   }).join("") + '</ol>';
 }
 """
@@ -280,7 +283,14 @@ SKIN_HTML = """<!DOCTYPE html>
   :root{ --accent:var(--skin); }
 __CSS__
   /* tonight's and this morning's ticks — today only */
-  ol.steps li.tickable{grid-template-columns:26px 1fr var(--tap);align-items:center}
+  ol.steps li{grid-template-columns:52px 1fr;align-items:center;gap:14px;padding:13px 16px}
+  ol.steps li.tickable{grid-template-columns:52px 1fr var(--tap)}
+  .pw-tile{position:relative}
+  ol.steps .pw-tile .n{
+    position:absolute;left:-6px;top:-6px;min-width:21px;height:21px;border-radius:11px;
+    display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);
+    color:var(--text);
+  }
   .tick{
     width:var(--tap);height:var(--tap);border-radius:12px;padding:0;
     border:2px solid var(--muted2);background:var(--surface-2);cursor:pointer;
@@ -391,6 +401,33 @@ function renderDays(){
   });
 }
 
+/* ---- step icons --------------------------------------------------------
+   Chosen from the step's own words, first match wins, so a new step gets a
+   picture without touching the data. Order matters: "Booster Pro over the
+   sheet mask" is the device, "Night Cream + Rose Hip Oil" is the cream. */
+var ICONS = __ICONS__;
+var STEP_ICONS = [
+  [/eye/i, "eye", "blue"],
+  [/booster pro|high focus|glow pen/i, "device", "blue"],
+  [/sheet mask/i, "mask", "blue"],
+  [/micellar/i, "pad", "blue"],
+  [/cleanse/i, "cleanse", "blue"],
+  [/water wash/i, "water", "blue"],
+  [/spf|sunscreen/i, "sun", "warm"],
+  [/vitamin c/i, "vitc", "warm"],
+  [/dry fully/i, "wait", "warm"],
+  [/nivea|moisturi|cream/i, "cream", "green"],
+  [/retinol|active of the night/i, "night", "rose"],
+  [/gua sha/i, "guasha", "green"],
+  [/\\boil\\b|\u00f6l/i, "oil", "warm"],
+  [/./, "serum", "rose"]
+];
+function stepIcon(label, i){
+  var x = STEP_ICONS.filter(function(r){ return r[0].test(label); })[0];
+  return '<span class="pw-tile" style="--tile:var(--tile-' + x[2] + ')"><span class="n">' + (i+1) +
+    '</span>' + ICONS[x[1]].replace("<svg", '<svg aria-hidden="true"') + '</span>';
+}
+
 /* ---- step ticks -------------------------------------------------------
    Which steps of today's routine are done, per person. Stamped with the day,
    so tomorrow starts empty. Keyed by the step's own text rather than its
@@ -415,7 +452,7 @@ function tickList(part, steps, render){
     var label = typeof s === "string" ? s : s.step;
     var id = part + "|" + label + "|" + ((s && s.product) || "");
     var on = !!ticks[id];
-    return '<li class="tickable"><span class="n">' + (i+1) + '</span><div>' + render(s) + '</div>' +
+    return '<li class="tickable">' + stepIcon(label, i) + '<div>' + render(s) + '</div>' +
       '<button type="button" class="tick" data-tick="' + esc(id) + '"' +
       (s && s.isOptional ? ' data-optional="1"' : '') +
       ' aria-pressed="' + on + '" aria-label="Done: ' + esc(label) + '">' +
@@ -513,7 +550,7 @@ function renderStage(){
   /* Ticks only exist for today; another weekday is planning, not doing. */
   ticks = loadTicks();
   function list(part, steps, render){
-    return isToday ? tickList(part, steps, render) : stepList(steps, render);
+    return isToday ? tickList(part, steps, render) : stepList(steps, render, stepIcon);
   }
 
   /* Nothing recorded for this person yet — say so, don't show the other one's. */
@@ -1185,6 +1222,7 @@ renderStage();
 
 def build(template, out_path):
     html = template.replace("__CSS__", SHARED_CSS)
+    html = html.replace("__ICONS__", json.dumps(icon_set("skin")))
     html = html.replace("__JSHEAD__", SHARED_JS_HEAD)
     html = html.replace("__DATA__", data_json)\
         .replace("__CSSV__", ASSET_V["css"]).replace("__JSV__", ASSET_V["js"])

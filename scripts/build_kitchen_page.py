@@ -13,6 +13,8 @@ see scripts/recompute_macros.py for why that matters.
 import json
 import os
 
+from icon_set import FOOD_NOTICE, icon_set
+
 BASE = os.path.dirname(__file__)
 KITCHEN = os.path.join(BASE, "..", "data", "kitchen.json")
 PROFILES = os.path.join(BASE, "..", "data", "profiles.json")
@@ -89,7 +91,8 @@ _KIND_BY_FOOD = {
     "huehnerbrust": "poultry", "haehnchenschenkel": "poultry",
     "haehnchen_ganz": "poultry", "putenbrust": "poultry",
     "lachs": "fish", "garnelen": "fish",
-    "rinderbrust": "beef", "rinderfilet": "beef", "hackfleisch": "beef",
+    "rinderbrust": "beef", "rinderfilet": "beef", "rinderhuefte": "beef",
+    "hackfleisch": "beef",
     "magerquark": "dairy", "skyr": "dairy", "huettenkaese": "dairy",
     "ehrmann_pudding": "dairy",
     "whey": "shake",
@@ -131,6 +134,46 @@ def _protein_boost():
             "proteinPerG": round(f["per100g"]["proteinG"] / 100.0, 4)}
 
 
+# The heaviest protein picks the icon; a dish with a better picture names it here.
+_ICON_BY_KIND = {"poultry": "chicken", "fish": "salmon", "beef": "beef",
+                 "dairy": "yogurt", "shake": "smoothie", "egg": "egg",
+                 "plant": "bean"}
+_ICON_BY_RECIPE = {
+    "golden-chicken-curry": "curry",
+    "peanut-dubu-jorim": "tofu",
+    "crispy-sweet-chili-chicken": "chicken_wing",
+    "crispy-sweet-chili-chicken-light": "chicken_wing",
+    "korean-spicy-chicken-stew-dakbokkeumtang": "stew",
+    "lemongrass-chicken": "lemon",
+    "lemon-herb-roasted-butterflied-chicken": "lemon",
+    "lemon-herb-chicken-light": "lemon",
+    "orange-ginger-chicken-light": "orange",
+    "orange-ginger-chicken-with-quinoa": "rice_bowl",
+    "pho-bo-die-sch-ssel-br-he-separat": "ramen",
+    "overnight-oats-batch": "oats",
+    "philipp-overnight-oats": "oats",
+    "protein-ice-cream": "ice_cream",
+    "sugar-free-oatmeal-date-cookies": "cookie",
+    "die-herzhafte-dose-linsen-pute-paprika": "lentil",
+    "kraeuterquark-mit-linsen": "lentil",
+}
+_TILE = {"curry": "warm", "chicken_wing": "warm", "stew": "warm", "ramen": "warm",
+         "oats": "warm", "cookie": "warm", "egg": "warm",
+         "tofu": "green", "bean": "green", "lentil": "green", "lemon": "green",
+         "rice_bowl": "green", "orange": "green",
+         "chicken": "rose", "beef": "rose", "ice_cream": "rose", "smoothie": "rose",
+         "salmon": "blue", "yogurt": "blue"}
+
+
+def _dish_icons():
+    """Recipe id -> [icon name, tile colour]."""
+    out = {}
+    for rid, kind in _dish_kinds().items():
+        name = _ICON_BY_RECIPE.get(rid, _ICON_BY_KIND[kind])
+        out[rid] = [name, _TILE[name]]
+    return out
+
+
 def _dish_kinds():
     out = {}
     for r in _recipes:
@@ -151,7 +194,8 @@ data = {
     "profiles": strip_body(json.load(open(PROFILES, encoding="utf-8"))),
     "recipes": _recipes,
     "foodNames": dict((k, v["name"]) for k, v in _foods.items()),
-    "dishKinds": _dish_kinds(),
+    "dishIcons": _dish_icons(),
+    "icons": icon_set("food"),
     # The block is cooked from real ingredients that have to be bought. The
     # shopping list said "plus 10 Asian Base Blocks" and left you to remember
     # what that meant at the shop.
@@ -174,6 +218,8 @@ def _digest(rel):
 ASSET_V = {"css": _digest("app.css"), "js": _digest("app.js")}
 
 HTML = """<!DOCTYPE html>
+<!-- Food icons: github.com/iconi-to/free-food
+__NOTICE__ -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -196,7 +242,7 @@ HTML = """<!DOCTYPE html>
       calc(env(safe-area-inset-left) + 18px);
   }
 
-  h1{font-size:29px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px;color:var(--accent)}
+  h1{font-size:29px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
   .sub{font-family:var(--f-read);font-size:15.5px;line-height:1.6;color:var(--muted);margin:0 0 20px}
 
   .card{
@@ -289,7 +335,7 @@ HTML = """<!DOCTYPE html>
     border-top:1px solid var(--line);
   }
   .rnote .then b{display:block;margin-bottom:2px}
-  .card details[open] summary{color:var(--text);border-bottom:1px solid var(--line)}
+  .card details[open] > summary{color:var(--text);border-bottom:1px solid var(--line)}
 
   /* ---- the splitter: the reason this page exists ---- */
   .weigh{padding:18px}
@@ -372,7 +418,7 @@ HTML = """<!DOCTYPE html>
     border-right:2px solid var(--muted2);border-bottom:2px solid var(--muted2);
     transform:rotate(45deg);transition:transform .18s ease;
   }
-  details[open] summary::after{transform:rotate(-135deg)}
+  details[open] > summary::after{transform:rotate(-135deg)}
   details summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .dl{padding:2px 18px 16px}
   .dl div{padding:9px 0;border-top:1px solid var(--line)}
@@ -382,19 +428,7 @@ HTML = """<!DOCTYPE html>
   .dl .dv strong{color:var(--text)}
 
   /* ---- the planner: pick a dish, get the other one and the shopping list ---- */
-  /* min-width:0 matters here: a grid item defaults to min-width:auto, so a
-     long unbroken dish title (or a wrapped meta line) can hold the whole
-     track open past the viewport instead of wrapping inside it — that is
-     what was cutting text off on a phone. Stacking to one column below
-     480px sidesteps it entirely once titles get long, columns get narrow. */
-  .planrow{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
-  .planslot{background:var(--surface);padding:14px 16px;min-width:0}
-  .planslot-snack{border-top:1px solid var(--line);padding:14px 16px}
-  .planslot-snack .ps-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  @media (max-width:480px){
-    .planrow{grid-template-columns:1fr}
-    .planslot-snack .ps-list{grid-template-columns:1fr}
-  }
+  .planslot{margin-bottom:20px;min-width:0}
   .ps-label{
     font-family:var(--f-data);font-size:13px;
     color:var(--muted2);margin-bottom:10px;
@@ -410,24 +444,33 @@ HTML = """<!DOCTYPE html>
     margin:0 0 12px;font-family:var(--f-read);font-size:14px;line-height:1.55;
     color:var(--muted2);
   }
-  .ps-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .ps-list{display:flex;flex-direction:column;gap:10px;min-width:0}
   .dishpick{
-    color:inherit;display:block;width:100%;text-align:left;min-height:var(--tap);min-width:0;
-    background:var(--surface-2);border:1px solid var(--line-2,var(--line));
-    border-radius:12px;padding:9px 12px;cursor:pointer;position:relative;
+    color:inherit;display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-width:0;
+    background:var(--surface);border:1px solid var(--line);font-family:inherit;
+    border-radius:20px;padding:12px;cursor:pointer;
   }
+  .dishpick .pw-tile{width:76px;height:76px;border-radius:17px}
+  .dp-text{min-width:0}
+  .ps-all,.next{
+    width:100%;min-height:52px;margin-top:12px;border-radius:16px;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:600;
+    background:none;border:1px solid var(--line);color:var(--muted);
+  }
+  .next{margin:0 0 24px;background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+  .ps-all:focus-visible,.next:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .dishpick:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   .dishpick.picked{border-color:var(--accent);background:var(--accent);color:var(--bg)}
   .dp-title{
-    display:block;font-size:15px;font-weight:600;line-height:1.35;
+    display:block;font-size:17px;font-weight:600;line-height:1.3;
     overflow-wrap:break-word;word-break:break-word;
   }
   .dp-meta{
-    display:block;margin-top:3px;font-family:var(--f-data);font-size:12.5px;
+    display:block;margin-top:4px;font-size:14px;
     color:var(--muted2);font-variant-numeric:tabular-nums;line-height:1.5;
     overflow-wrap:break-word;
   }
-  .dishpick.picked .dp-meta{color:var(--bg);opacity:.82}
+  .dishpick.picked .dp-meta{color:var(--bg)}
   .dp-pair{
     display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);
     font-family:var(--f-data);font-size:12.5px;line-height:1.5;
@@ -483,21 +526,19 @@ HTML = """<!DOCTYPE html>
   .shoptick:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
   /* ---- the three jobs ------------------------------------------------ */
-  .ktabs{display:flex;gap:6px;margin-bottom:14px}
+  .ktabs{display:flex;gap:6px;margin-bottom:20px}
   .ktab{
-    flex:1;min-height:var(--tap);padding:8px 4px;border-radius:12px;
-    border:1px solid var(--line);background:var(--surface);
+    flex:1;min-height:var(--tap);padding:12px 2px 6px;text-align:left;
+    border:0;border-top:8px solid var(--line);background:none;
     font-family:inherit;font-size:15px;font-weight:600;color:var(--muted);
     cursor:pointer;
   }
-  .ktab span{
-    display:block;font-family:var(--f-data);font-size:12.5px;font-weight:400;
-    color:var(--muted2);margin-top:2px;
-  }
-  .ktab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-  /* Vary the weight on a filled accent, never the ink. */
-  .ktab[aria-selected="true"] span{color:inherit;font-weight:400;opacity:.85}
+  .ktab span{display:block;font-size:13px;font-weight:400;color:var(--muted2);margin-top:2px}
+  .ktab[aria-selected="true"]{border-color:var(--accent);color:var(--text)}
   .ktab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  details.more{border:0;margin-top:8px}
+  details.more > .card{margin-top:12px}
 
   /* ---- a dish's own scale reading ------------------------------------- */
   .dishsplit{padding:14px 18px;border-top:1px solid var(--line);background:var(--surface-2)}
@@ -532,19 +573,12 @@ HTML = """<!DOCTYPE html>
   .perserve .ps-m span{font-family:var(--f-data);font-size:13.5px;color:var(--muted)}
   .perserve .ps-m b{color:var(--text);font-weight:700}
 
-  .dp-top{display:flex;align-items:flex-start;gap:9px}
-  .dp-icon{
-    width:22px;height:22px;flex:none;margin-top:1px;
-    stroke:currentColor;fill:none;stroke-width:1.6;
-    stroke-linecap:round;stroke-linejoin:round;opacity:.75;
-  }
-  .dishpick.picked .dp-icon{opacity:.9}
   .dp-cuisine{
     display:inline-block;margin-right:8px;
-    font-family:var(--f-data);font-size:12px;
+    font-size:14px;
     color:var(--accent);font-weight:600;
   }
-  .dishpick.picked .dp-cuisine{color:inherit;opacity:.85}
+  .dishpick.picked .dp-cuisine{color:inherit}
 
   /* Inside the reference card the rows are already contained, so they drop
      their own borders and radii and read as one list. */
@@ -606,7 +640,7 @@ HTML = """<!DOCTYPE html>
     grid-template-areas:"k icon title chev" "k icon meta chev";
     align-items:center;gap:1px 10px;padding:14px 18px;
   }
-  .cookcard > details > summary .dp-icon{grid-area:icon;margin:0;align-self:center}
+  .cookcard > details > summary .pw-tile{grid-area:icon}
   .cookcard > details > summary .k{
     grid-area:k;align-self:center;
     font-family:var(--f-data);font-size:12px;
@@ -631,7 +665,7 @@ HTML = """<!DOCTYPE html>
   <div id="switcher"></div>
 </div>
 
-<h1>Kitchen</h1>
+<h1 id="title">Kitchen</h1>
 <p class="sub" id="sub"></p>
 <div id="stage"></div>
 
@@ -1024,27 +1058,11 @@ function recipeById(id){
   return found;
 }
 
-/* A shape and a cuisine, so the picker can be scanned rather than read. Both
-   are derived — the shape from the heaviest protein, the cuisine from the
-   recipe's own field — so nothing here is typed twice.
-
-   Ten of twenty-two dishes are poultry, so the shape alone would not separate
-   the ones you actually choose between. The cuisine does that work; the shape
-   catches the salmon and the pho at a glance. */
-var DISH_GLYPH = {
-  poultry: '<circle cx="9" cy="14.5" r="4.5"/><path d="M12.2 11.3 17 6.5a3 3 0 1 1 2.2 2.2l-4.8 4.8"/>',
-  fish:    '<path d="M3 12c3-4 8-5 12-3 1.6.8 3 2 4 3-1 1-2.4 2.2-4 3-4 2-9 1-12-3Z"/><path d="M19 9l2-2.5v11L19 15"/><circle cx="8" cy="11" r=".9"/>',
-  beef:    '<path d="M4 9.5C4 7.3 7.6 5.5 12 5.5s8 1.8 8 4v5c0 2.2-3.6 4-8 4s-8-1.8-8-4Z"/><path d="M9 10.5c1.6-1 4.4-1 6 0"/>',
-  dairy:   '<path d="M6.5 8.5h11l-1 10.6A2 2 0 0 1 14.5 21h-5a2 2 0 0 1-2-1.9Z"/><path d="M4.8 8.5h14.4"/><path d="M9.5 5.5h5"/>',
-  shake:   '<path d="M8.6 3.5h6.8l-.6 4H9.2Z"/><path d="M9.2 7.5h5.6l.8 11a2 2 0 0 1-2 2.1h-3.2a2 2 0 0 1-2-2.1Z"/>',
-  egg:     '<path d="M12 3.2c3.3 0 6 4.4 6 8.6S15.3 20.8 12 20.8 6 15.9 6 11.8 8.7 3.2 12 3.2Z"/>',
-  plant:   '<path d="M20 4C10 4 5 9 5 15c0 2 .6 3.7 1.6 5C13.2 20 20 14 20 4Z"/><path d="M6.6 20C9.2 15 13 11.2 18 8.4"/>'
-};
-
+/* A picture and a cuisine, so the picker can be scanned rather than read. */
 function dishIcon(r){
-  var kind = (D.dishKinds && D.dishKinds[r.id]) || "plant";
-  return '<svg class="dp-icon" viewBox="0 0 24 24" aria-hidden="true">' +
-    (DISH_GLYPH[kind] || DISH_GLYPH.plant) + '</svg>';
+  var x = D.dishIcons[r.id];
+  return '<span class="pw-tile" aria-hidden="true" style="--tile:var(--tile-' + x[1] + ')">' +
+    D.icons[x[0]] + '</span>';
 }
 
 /* "asian" is a continent rather than a cuisine, which kitchen.json already
@@ -1089,30 +1107,43 @@ function dishChip(r, opts){
 
   return '<button class="dishpick' + (opts.picked ? ' picked' : '') + '" data-slot="' +
     esc(opts.slot) + '" data-id="' + esc(r.id) + '">' +
-    '<span class="dp-top">' + dishIcon(r) +
-      '<span class="dp-title">' + esc(r.title) + '</span></span>' +
-    '<span class="dp-meta">' + cuisineTag(r) + carbTag(r) +
-      (opts.picked ? full : brief) + '</span>' +
+    dishIcon(r) + '<span class="dp-text">' +
+      '<span class="dp-title">' + esc(r.title) + '</span>' +
+      '<span class="dp-meta">' + (opts.picked ? cuisineTag(r) + carbTag(r) + full
+        /* The block is the rule, so only the exception is said up front. */
+        : (r.carb === "own" ? carbTag(r) : "") + brief) + '</span></span>' +
     '</button>';
 }
 
-/* A plain list. Lunch and dinner are the same for both of you, so there is
-   nothing to rank against — pick what you want to eat. */
-function slotHTML(slot){
-  var list = mirrorRecipes();
-  var label = slot.charAt(0).toUpperCase() + slot.slice(1);
-  var pickedId = PLAN[slot];
-  if(pickedId && !recipeById(pickedId)){ pickedId = null; PLAN[slot] = null; savePlan(PLAN); }
-
-  if(pickedId){
-    return '<div class="planslot"><div class="ps-label">' + label + '</div>' +
-      dishChip(recipeById(pickedId), {slot:slot, picked:true}) +
-      '<button class="ps-change" data-slot="' + esc(slot) + '">change</button></div>';
-  }
-  return '<div class="planslot"><div class="ps-label">' + label + '</div>' +
-    '<div class="ps-list">' + list.map(function(r){
+/* Three to choose from, the rest one tap away: eighteen at once is a decision
+   nobody makes. File order, so it is the same three every time. */
+var SHOWN = 3;
+var showAll = null;
+function pickList(slot, list){
+  var all = showAll === slot || list.length <= SHOWN + 1;
+  return '<div class="ps-list">' + (all ? list : list.slice(0, SHOWN)).map(function(r){
       return dishChip(r, {slot:slot});
-    }).join("") + '</div></div>';
+    }).join("") + '</div>' +
+    (all ? '' : '<button type="button" class="ps-all" data-all="' + esc(slot) + '">Show all ' +
+      list.length + '</button>');
+}
+
+function pickedSlot(slot){
+  var id = PLAN[slot];
+  if(id && !recipeById(id)){ PLAN[slot] = id = null; savePlan(PLAN); }
+  return id;
+}
+
+/* Lunch and dinner are the same for both of you, so there is nothing to rank
+   against: pick what you want to eat. */
+function slotHTML(slot){
+  var id = pickedSlot(slot);
+  return '<div class="planslot"><div class="ps-label">' +
+    slot.charAt(0).toUpperCase() + slot.slice(1) + '</div>' +
+    (id
+      ? dishChip(recipeById(id), {slot:slot, picked:true}) +
+        '<button type="button" class="ps-change" data-slot="' + esc(slot) + '">change</button>'
+      : pickList(slot, mirrorRecipes())) + '</div>';
 }
 
 function snackSlotHTML(){
@@ -1151,9 +1182,7 @@ function snackSlotHTML(){
     var list = snackRecipes(who);
     out += '<div class="ps-portion"><div class="ps-label">' + label(nextOpen) + '</div>' +
       (list.length
-        ? '<div class="ps-list">' + list.map(function(r){
-            return dishChip(r, {slot: "snack:" + nextOpen});
-          }).join("") + '</div>'
+        ? pickList("snack:" + nextOpen, list)
         : '<div class="empty">No snack recipes ready yet.</div>') +
       '</div>';
   }
@@ -1365,12 +1394,20 @@ function shortfallHTML(){
   return card + '</div>';
 }
 
+/* One question at a time: dinner is not asked before lunch is answered, and
+   snacks wait until both stand. */
+function planQuestion(){
+  return !pickedSlot("lunch") ? "What\u2019s for lunch?"
+    : !pickedSlot("dinner") ? "What\u2019s for dinner?" : "Meals are planned";
+}
+var moreOpen = false;
 function plannerHTML(){
-  return '<div class="card"><div class="ch"><span class="k">Plan the batch</span>' +
-    '<span class="meta">lunch &amp; dinner are the same for both of you</span></div>' +
-    '<div class="planrow">' + slotHTML("lunch") + slotHTML("dinner") + '</div>' +
-    snackSlotHTML() +
-    '</div>' + lengthFlagHTML();
+  var lunch = pickedSlot("lunch"), dinner = pickedSlot("dinner");
+  if(!lunch) return slotHTML("lunch") + (dinner ? slotHTML("dinner") : "");
+  if(!dinner) return slotHTML("dinner") + slotHTML("lunch");
+  return slotHTML("lunch") + slotHTML("dinner") + lengthFlagHTML() +
+    '<button type="button" class="next" data-goto="shop">Go to the shopping list</button>' +
+    snackSlotHTML();
 }
 
 function recipesHTML(who){
@@ -1455,10 +1492,11 @@ function pickedDetailHTML(open){
 }
 
 function render(){
-  /* base.purpose describes the Asian Base Block — one component of one dish.
-     It was standing in as the subtitle for the whole module. */
+  document.getElementById("title").textContent =
+    TAB === "shop" ? "Shopping list" : TAB === "cook" ? "Time to cook" : planQuestion();
   document.getElementById("sub").textContent =
-    "Plan the batch, shop for it, cook it, split it.";
+    TAB === "shop" ? "Tick things off as they land in the basket."
+      : TAB === "cook" ? "Cook it, weigh it, split it." : "The same plate for both of you.";
 
   var splitter =
     '<div class="card"><div class="ch"><span class="k">Split the batch</span>' +
@@ -1587,8 +1625,9 @@ function render(){
         '<b>Plan</b> and they appear here with their method and their split.</div></div>' +
         splitter + estimated + ing + steps;
   }else{
-    body = plannerHTML() + shortfallHTML() +
-      recipesHTML(PW.get()) + extras;
+    body = plannerHTML() + '<details class="more"' + (moreOpen ? ' open' : '') +
+      '><summary>More: top-ups, all recipes, reference</summary>' +
+      shortfallHTML() + recipesHTML(PW.get()) + extras + '</details>';
   }
 
   document.getElementById("stage").innerHTML = tabBar + body;
@@ -1596,6 +1635,9 @@ function render(){
   document.querySelectorAll(".ktab").forEach(function(b){
     b.addEventListener("click", function(){ setTab(b.dataset.tab); });
   });
+
+  var more = document.querySelector(".more");
+  if(more) more.addEventListener("toggle", function(){ moreOpen = more.open; });
 
   var input = document.getElementById("w");
   if(input) input.addEventListener("input", function(){
@@ -1637,10 +1679,25 @@ function setSlot(slot, id){
 document.getElementById("stage").addEventListener("click", function(ev){
   var pick = ev.target.closest(".dishpick");
   if(pick){
+    /* A picked dish is changed with its own button, not by brushing it. */
+    if(pick.classList.contains("picked")) return;
     setSlot(pick.dataset.slot, pick.dataset.id);
+    showAll = null;
     render();
+    if(pick.dataset.slot.indexOf("snack") !== 0) window.scrollTo(0, 0);
     return;
   }
+  var all = ev.target.closest("[data-all]");
+  if(all){
+    showAll = all.dataset.all;
+    render();
+    /* The button is gone; keep the keyboard where the new dishes start. */
+    var first = document.querySelectorAll('.dishpick[data-slot="' + showAll + '"]')[SHOWN];
+    if(first) first.focus({ preventScroll:true });
+    return;
+  }
+  var go = ev.target.closest("[data-goto]");
+  if(go){ setTab(go.dataset.goto); return; }
   var change = ev.target.closest(".ps-change");
   if(change){
     setSlot(change.dataset.slot, null);
@@ -1684,7 +1741,7 @@ window.addEventListener("pw:person", render);
 </html>
 """
 
-html = HTML.replace("__DATA__", data_json)\
+html = HTML.replace("__DATA__", data_json).replace("__NOTICE__", FOOD_NOTICE)\
         .replace("__CSSV__", ASSET_V["css"]).replace("__JSV__", ASSET_V["js"])
 with open(OUT, "w", encoding="utf-8") as f:
     f.write(html)
