@@ -385,7 +385,8 @@ function trainingDone(who, train){
 
 function skinTask(ids, ticks, title, min, label){
   var n = ids.filter(function(id){ return ticks[id]; }).length;
-  return { href:"skincare/", accent:"var(--skin)", title:title, sub:label || "",
+  /* #am / #pm opens that routine's step-by-step mode straight away. */
+  return { href:"skincare/" + (ids.length ? "#" + ids[0].slice(0,2) : ""), accent:"var(--skin)", title:title, sub:label || "",
     meta:min ? min + "\\u00a0min" : ids.length + " steps",
     info:(n ? n + " of " : "") + ids.length + " steps" + (min ? " · " + min + "\\u00a0min" : ""),
     btn:n ? "Continue" : "Start", done:n === ids.length };

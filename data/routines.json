@@ -60,7 +60,8 @@
             "step": "Dry fully",
             "product": null,
             "how": "Wait 60–90 seconds. Actives only go on fully dry skin.",
-            "isWait": true
+            "isWait": true,
+            "waitSec": 90
           },
           {
             "step": "Active of the night",

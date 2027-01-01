@@ -307,6 +307,51 @@ __CSS__
   .alldone{padding:14px 18px;border-top:1px solid var(--line);background:var(--accent);
     color:var(--bg);font-size:15px;font-weight:700;line-height:1.5}
   .alldone[hidden]{display:none}
+
+  /* one step per screen */
+  .startbtn,.run-nav button,.run-nav a{
+    display:flex;align-items:center;justify-content:center;min-height:56px;
+    border-radius:13px;font-family:inherit;font-size:17px;font-weight:700;
+    cursor:pointer;text-decoration:none;
+    border:1px solid var(--accent);background:var(--accent);color:var(--bg);
+  }
+  .startbtn{width:calc(100% - 32px);margin:16px 16px 4px}
+  .startbtn[hidden],.run-nav [hidden]{display:none}
+  .run{
+    width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;
+    background:var(--bg);color:var(--text);
+    padding:
+      calc(env(safe-area-inset-top) + 20px)
+      calc(env(safe-area-inset-right) + 18px)
+      calc(env(safe-area-inset-bottom) + 20px)
+      calc(env(safe-area-inset-left) + 18px);
+  }
+  .run[open]{display:flex;flex-direction:column}
+  .run > *{width:100%;max-width:560px;margin-inline:auto}
+  .run-head{display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--f-data);font-size:15px;color:var(--muted);margin-bottom:12px}
+  .run .quiet{background:none;border-color:var(--line);color:var(--muted)}
+  .run-head button{min-height:var(--tap);padding:0 16px;border-radius:11px;border:1px solid var(--line);
+    font-family:var(--f-ui);font-size:15px;font-weight:600;cursor:pointer}
+  .run-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:22px;padding:20px 0;outline:none}
+  .run .pw-tile{width:132px;height:132px;border-radius:34px}
+  .run .pw-tile .n{display:none}
+  .run .t{font-size:28px;font-weight:700;line-height:1.2}
+  .run .t.active-step{color:var(--accent)}
+  .run .p{font-size:18px;color:var(--muted);margin-top:8px;line-height:1.4}
+  .run .h{font-family:var(--f-read);font-size:18px;color:var(--muted);margin-top:12px;line-height:1.5}
+  .run .rule{text-align:left;margin:0}
+  .run-ring{
+    width:168px;height:168px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(closest-side,var(--bg) 88%,transparent 89%),
+      conic-gradient(var(--accent) var(--left,100%),var(--line) 0);
+    font-family:var(--f-data);font-variant-numeric:tabular-nums;font-size:42px;font-weight:700;
+  }
+  .run-nav{display:flex;gap:10px}
+  .run-nav > *{flex:1}
+  .run-nav .main{flex:2}
+  .run button:focus-visible,.run a:focus-visible,.startbtn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -321,6 +366,7 @@ __CSS__
 <div id="season"></div>
 <div class="days" id="days"></div>
 <div id="stage"></div>
+<dialog class="run" id="run" aria-label="Step by step"></dialog>
 
 <script src="../app.js?v=__JSV__"></script>
 <script>
@@ -466,6 +512,7 @@ function saveTicks(t){
 var ticks = {};
 
 function tickList(part, steps, render){
+  Run.steps[part] = steps;
   var rows = steps.map(function(s,i){
     var label = typeof s === "string" ? s : s.step;
     var id = part + "|" + label + "|" + ((s && s.product) || "");
@@ -476,7 +523,8 @@ function tickList(part, steps, render){
       ' aria-pressed="' + on + '" aria-label="Done: ' + esc(label) + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></li>';
   }).join("");
-  return '<ol class="steps">' + rows + '</ol>' +
+  return '<button type="button" class="startbtn" data-run="' + part + '">Start</button>' +
+    '<ol class="steps">' + rows + '</ol>' +
     '<div class="alldone" role="status" hidden>All steps done. Now tick it off in your calendar.</div>';
 }
 
@@ -487,6 +535,97 @@ function paintAllDone(card){
   if(!note) return;
   var open = card.querySelectorAll('.tick[aria-pressed="false"]:not([data-optional])');
   note.hidden = open.length > 0;
+  var start = card.querySelector(".startbtn");
+  start.hidden = !open.length;
+  start.textContent = card.querySelector('.tick[aria-pressed="true"]') ? "Continue" : "Start";
+}
+
+/* ---- step by step ------------------------------------------------------
+   The same list, one step per screen. "Done" presses that step's own tick in
+   the list behind it, so ticks and the weekly log are written in one place.
+   Only a step with waitSec gets a clock; the rest have no time pressure. */
+var Run = { steps:{}, part:null, i:0, iv:null, lock:null };
+var runEl = document.getElementById("run");
+
+function runTicks(){
+  return Array.prototype.slice.call(document.querySelectorAll('.tick[data-tick^="' + Run.part + '|"]'));
+}
+function startRun(part){
+  Run.part = part;
+  var first = runTicks().findIndex(function(b){ return b.getAttribute("aria-pressed") !== "true"; });
+  Run.i = Math.max(0, first);
+  runEl.showModal();
+  renderRun();
+  /* Phones dim after 30 s, which would hide the 90 s wait. Not vital. */
+  if(navigator.wakeLock) navigator.wakeLock.request("screen").then(function(l){
+    if(runEl.open) Run.lock = l; else l.release();
+  }, function(){});
+}
+runEl.addEventListener("close", function(){
+  clearInterval(Run.iv);
+  if(Run.lock){ Run.lock.release(); Run.lock = null; }
+});
+function goRun(i){ Run.i = i; renderRun(); }
+
+function renderRun(){
+  clearInterval(Run.iv);
+  var steps = Run.steps[Run.part], n = steps.length, s = steps[Run.i], btns = runTicks();
+  var bar = '<div class="pw-progress" aria-hidden="true">' + btns.map(function(b){
+    return '<i' + (b.getAttribute("aria-pressed") === "true" ? ' class="on"' : '') + '></i>';
+  }).join("") + '</div>';
+
+  if(!s){
+    var left = btns.filter(function(b){
+      return b.getAttribute("aria-pressed") !== "true" && !b.hasAttribute("data-optional");
+    }).length;
+    runEl.innerHTML = bar + '<div class="run-body" tabindex="-1"><div><div class="t">' +
+      (left ? left + (left === 1 ? " step" : " steps") + " left open"
+            : Run.part === "pm" ? "Done for tonight" : "Done for this morning") + '</div><div class="h">' +
+      (left ? "Fine if you skipped on purpose. You can still tick it in the list." : "Now tick it off in your calendar.") +
+      '</div></div></div><div class="run-nav"><button type="button" class="quiet" data-close>List</button>' +
+      '<a class="main" href="../">Back to Today</a></div>';
+  } else {
+    /* The limits of a risky device belong on the screen where it is used. */
+    var risky = (routine().weeklyTreatments || []).some(function(t){ return t.critical && isTreatment(t, s); });
+    var rules = risky ? (routine().safetyRules || []).filter(function(x){
+      return x.appliesTo && x.appliesTo.indexOf(todayKey().toLowerCase()) !== -1;
+    }).map(ruleHTML).join("") : "";
+    runEl.innerHTML = '<div class="run-head"><span>Step ' + (Run.i + 1) + ' of ' + n + '</span>' +
+      '<button type="button" class="quiet" data-close>Close</button></div>' + bar +
+      '<div class="run-body" tabindex="-1">' +
+      (s.waitSec ? '<div class="run-ring" role="timer"></div>' : stepIcon(typeof s === "string" ? s : s.step, Run.i)) +
+      '<div>' + stepHTML(s, true) + '</div>' + rules + '</div>' +
+      '<div class="run-nav"><button type="button" class="quiet" data-go="' + (Run.i - 1) + '"' +
+      (Run.i ? '' : ' hidden') + '>Back</button><button type="button" class="quiet" data-go="' + (Run.i + 1) + '">Skip</button>' +
+      '<button type="button" class="main" data-ok>Done</button></div>';
+    runEl.querySelector("[data-ok]").addEventListener("click", function(){
+      if(btns[Run.i].getAttribute("aria-pressed") !== "true") btns[Run.i].click();
+      goRun(Run.i + 1);
+    });
+    if(s.waitSec) runClock(s.waitSec);
+  }
+  runEl.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){ goRun(Number(b.dataset.go)); });
+  });
+  runEl.querySelector("[data-close]").addEventListener("click", function(){ runEl.close(); });
+  runEl.scrollTop = 0;
+  runEl.querySelector(".run-body").focus();
+}
+
+/* Measured against the clock, so a locked phone does not stretch the wait. */
+function runClock(sec){
+  var ring = runEl.querySelector(".run-ring"), ends = Date.now() + sec * 1000;
+  function paint(){
+    var left = Math.max(0, Math.ceil((ends - Date.now()) / 1000));
+    ring.style.setProperty("--left", left / sec * 100 + "%");
+    ring.textContent = left ? Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : "Ready";
+    if(!left){
+      clearInterval(Run.iv);
+      try{ if(navigator.vibrate) navigator.vibrate([120, 60, 120]); }catch(e){}
+    }
+  }
+  Run.iv = setInterval(paint, 250);
+  paint();
 }
 
 /* Philipp's PM is a fixed base where step 03 is a slot. Fill the slot with
@@ -562,7 +701,7 @@ function ruleHTML(rule){
    where it is the step itself (waiting, no product) or where doing it wrong
    irritates (tonight's active). Eunice's steps are single strings; whatever
    follows the name becomes the small line. */
-function stepHTML(s){
+function stepHTML(s, open){
   if(typeof s === "string"){
     var m = /^(.+?)(?: \\(| — |, )(.+)$/.exec(s);
     return '<div class="t">' + esc(m ? m[1] : s) + '</div>' +
@@ -571,7 +710,7 @@ function stepHTML(s){
   var head = '<div class="t' + (s.isActive ? ' active-step' : '') + '">' + esc(s.step) + '</div>' +
     (s.product ? '<div class="p">' + esc(s.product) + '</div>' : '');
   var how = s.how ? '<div class="h">' + esc(s.how) + '</div>' : '';
-  return how && s.product && !s.isActive
+  return how && s.product && !s.isActive && open !== true
     ? '<details class="how"><summary><span>' + head + '</span></summary>' + how + '</details>' : head + how;
 }
 
@@ -754,6 +893,9 @@ function renderStage(){
     });
   });
   stage.querySelectorAll(".card").forEach(paintAllDone);
+  stage.querySelectorAll("[data-run]").forEach(function(b){
+    b.addEventListener("click", function(){ startRun(b.dataset.run); });
+  });
 
   document.querySelectorAll("[data-done]").forEach(function(b){
     b.addEventListener("click", function(){ markDone(b.dataset.done); renderStage(); });
@@ -789,6 +931,12 @@ window.addEventListener("pw:person", renderStage);
 
 renderDays();
 renderStage();
+
+/* From the Home card: #am or #pm. Dropped from the address at once, so a
+   reload or the back gesture lands on the list. */
+var wanted = document.querySelector('[data-run="' + location.hash.slice(1).replace(/[^a-z]/g, "") + '"]');
+if(location.hash) history.replaceState(null, "", location.pathname);
+if(wanted && !wanted.hidden) startRun(wanted.dataset.run);
 </script>
 
 </body>
