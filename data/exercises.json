@@ -1348,7 +1348,8 @@
         "home/philipp/optional",
         "home/eunice/rain",
         "home/shared/fri",
-        "travel/shared/fullBody"
+        "travel/shared/fullBody",
+        "home/philipp/complement"
       ]
     },
     "rayofi-lat-pulldown": {
@@ -1586,7 +1587,8 @@
       },
       "_usedIn": [
         "home/philipp/optional",
-        "home/eunice/rain"
+        "home/eunice/rain",
+        "home/philipp/complement"
       ]
     },
     "rayofi-ankle-strap-glute-kickback": {
@@ -1636,6 +1638,123 @@
         "channel": "ChiliTri Coaching",
         "verified": "2026-09-09"
       }
+    },
+    "rayofi-reverse-fly": {
+      "id": "rayofi-reverse-fly",
+      "name": "Rayofi Reverse Fly (one arm)",
+      "equipment": "Rayofi Go-Tone Pro",
+      "locations": [
+        "home"
+      ],
+      "focus": "a",
+      "muscles": [
+        "rear delts"
+      ],
+      "cue": "Anchor at chest height, stand side-on to the door. Arm almost straight, sweep it out and back, slow on the return. Left then right back to back, then pause.",
+      "video": {
+        "id": "huMVRIWpg7s",
+        "url": "https://www.youtube.com/watch?v=huMVRIWpg7s",
+        "title": "Rayofi Go-Tone Pro | Rear delts fly",
+        "channel": "Rayofi Sports",
+        "verified": "2027-01-01"
+      },
+      "_usedIn": [
+        "home/philipp/complement"
+      ]
+    },
+    "rayofi-triceps-pushdown": {
+      "id": "rayofi-triceps-pushdown",
+      "name": "Rayofi Triceps Pushdown",
+      "equipment": "Rayofi Go-Tone Pro",
+      "locations": [
+        "home"
+      ],
+      "focus": "a",
+      "muscles": [
+        "triceps"
+      ],
+      "cue": "Anchor at the top of the door. Elbows stay at your sides, push down until the arms are straight. The video shows one arm; here both hands work together, two handles on the one cable.",
+      "video": {
+        "id": "Xo_1jdutMJ4",
+        "url": "https://www.youtube.com/watch?v=Xo_1jdutMJ4",
+        "title": "Rayofi Go-Tone Pro | tricep pushdown",
+        "channel": "Rayofi Sports",
+        "verified": "2027-01-01"
+      },
+      "_usedIn": [
+        "home/philipp/complement"
+      ]
+    },
+    "rayofi-pallof-press": {
+      "id": "rayofi-pallof-press",
+      "name": "Rayofi Pallof Press",
+      "equipment": "Rayofi Go-Tone Pro",
+      "locations": [
+        "home"
+      ],
+      "focus": "c",
+      "muscles": [
+        "abs",
+        "obliques"
+      ],
+      "cue": "Anchor at chest height, stand side-on to the door, both hands on one handle. Press straight out, hold 3s without letting it turn you, bring it back. Then the other side.",
+      "video": {
+        "id": "KOISk31eQKM",
+        "url": "https://www.youtube.com/watch?v=KOISk31eQKM",
+        "title": "Rayofi Go-Tone Pro | Palloff press",
+        "channel": "Rayofi Sports",
+        "verified": "2027-01-01"
+      },
+      "_usedIn": [
+        "home/philipp/complement"
+      ]
+    },
+    "rayofi-reverse-curl": {
+      "id": "rayofi-reverse-curl",
+      "name": "Rayofi Reverse Curl",
+      "equipment": "Rayofi Go-Tone Pro",
+      "locations": [
+        "home"
+      ],
+      "focus": "a",
+      "muscles": [
+        "forearms",
+        "biceps"
+      ],
+      "cue": "Stand on the Rayofi base with one foot, palms facing down. Elbows stay at your sides, curl up, lower slowly. The video shows one arm; here both hands work together, two handles on the one cable.",
+      "video": {
+        "id": "b565fR9c-kM",
+        "url": "https://www.youtube.com/watch?v=b565fR9c-kM",
+        "title": "Rayofi Go-Tone Pro | Reversed Curl",
+        "channel": "Rayofi Sports",
+        "verified": "2027-01-01"
+      },
+      "_usedIn": [
+        "home/philipp/complement"
+      ]
+    },
+    "rayofi-wrist-curl": {
+      "id": "rayofi-wrist-curl",
+      "name": "Rayofi Wrist Curl",
+      "equipment": "Rayofi Go-Tone Pro",
+      "locations": [
+        "home"
+      ],
+      "focus": "a",
+      "muscles": [
+        "forearms"
+      ],
+      "cue": "Sit, Rayofi base under one foot, forearms on your thighs, palms up. Move only the wrists, slowly. If 3 kg is too heavy, skip it. The video shows one arm; here both hands work together, two handles on the one cable.",
+      "video": {
+        "id": "TErt_aiYJWo",
+        "url": "https://www.youtube.com/watch?v=TErt_aiYJWo",
+        "title": "Rayofi Go-Tone Pro | forearm",
+        "channel": "Rayofi Sports",
+        "verified": "2027-01-01"
+      },
+      "_usedIn": [
+        "home/philipp/complement"
+      ]
     }
   }
 }
