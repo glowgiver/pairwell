@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workout · Pairwell</title>
 <meta name="theme-color" content="#0B1220">
-<link rel="stylesheet" href="../app.css?v=43435c14">
+<link rel="stylesheet" href="../app.css?v=1b0282a8">
 <style>
   /* Palette lives in ../app.css — only the accent choice is page-local. */
   :root{ --accent:var(--train); }
@@ -68,6 +68,42 @@
   .notice{padding:12px 18px;font-family:var(--f-read);font-size:15px;line-height:1.6;color:var(--muted);border-bottom:1px solid var(--line);background:var(--surface-2)}
   .notice strong{color:var(--text)}
 
+  .week{padding:16px 18px;border-bottom:1px solid var(--line)}
+  .wk-head{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;margin-bottom:10px}
+  .wk-head span{font-size:14px;color:var(--muted)}
+  .wk-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .wk-pick{
+    flex:1;min-width:0;min-height:56px;padding:8px 14px;text-align:left;cursor:pointer;
+    font-family:inherit;color:var(--text);background:var(--surface-2);
+    border:2px solid transparent;border-radius:14px;
+  }
+  .wk-pick b{display:block;font-size:16px;font-weight:600}
+  .wk-pick span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+  .wk-pick[aria-pressed="true"]{border-color:var(--accent)}
+  .wk-row.done .wk-pick b{color:var(--muted)}
+  .wk-tick{
+    flex:none;width:var(--tap);height:var(--tap);border-radius:50%;padding:0;cursor:pointer;
+    border:2px solid var(--muted2);background:none;color:var(--bg);
+    display:grid;place-items:center;
+  }
+  .wk-tick svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;
+    stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .wk-tick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+  .wk-tick[aria-pressed="true"] svg{opacity:1}
+  .wk-pick:focus-visible,.wk-tick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .stations{list-style:none;margin:0;padding:4px 18px 14px}
+  .stations li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .stations li:last-child{border-bottom:0}
+  .stations span{min-width:18px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .stations b{font-size:16.5px;font-weight:600}
+  .stations i{margin-left:auto;font-style:normal;font-size:14px;color:var(--muted)}
+  .wk-more{margin-top:10px}
+  .wk-more summary{min-height:var(--tap);display:flex;align-items:center;font-size:15px;color:var(--muted);cursor:pointer}
+  .wk-more summary::after{content:"";width:8px;height:8px;margin-left:10px;border:solid currentColor;
+    border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+  .wk-more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .wk-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .wk-hint{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
   .sess-tabs{display:flex;border-bottom:1px solid var(--line)}
   .sess-tab{
     flex:1;min-height:var(--tap);padding:9px 6px;text-align:center;cursor:pointer;
@@ -338,9 +374,9 @@
 <div class="pills" id="pills"></div>
 <div class="stage" id="stage"></div>
 
-<script src="../app.js?v=3f8263a7"></script>
+<script src="../app.js?v=f275a903"></script>
 <script>
-const T = {"meta": {"title": "Workout Hub · Philipp & Eunice · 2026", "edition": "Lean Athletic Edition", "structure": "Full-Body, Primary/Maintenance tiers, taper-focused", "locations": ["gym", "home", "travel"]}, "profiles": {"philipp": {"badge": "Lean Athletic", "goal": "lean and wiry · fat loss · keep the back width", "meta": {"intensity": "about 3 reps in reserve"}}, "eunice": {"badge": "Toned & Curvy", "goal": "Hwasa look · glutes · shoulder-to-hip ratio", "meta": {"focus": "Glutes + back", "intensity": "RIR 2-3"}}}, "weeklyRhythm": {"philipp": [{"day": "Mon", "what": "milon Q circuit", "type": "training"}, {"day": "Tue", "what": "Easy walk · optional", "type": "move"}, {"day": "Wed", "what": "Pad · Zone 2", "type": "move"}, {"day": "Thu", "what": "Easy walk · optional", "type": "move"}, {"day": "Fri", "what": "EGYM circuit", "type": "training"}, {"day": "Sat", "what": "Walk", "type": "move"}, {"day": "Sun", "what": "Easy walk · optional", "type": "move"}], "eunice": [{"day": "Mon", "what": "Gym solo", "type": "training"}, {"day": "Tue", "what": "Rest", "type": "rest"}, {"day": "Wed", "what": "Evening swap · Rayofi + walk", "type": "training", "light": true}, {"day": "Thu", "what": "Evening swap · Rayofi + walk", "type": "training", "light": true}, {"day": "Fri", "what": "Rayofi", "type": "training"}, {"day": "Sat", "what": "Rest", "type": "rest"}, {"day": "Sun", "what": "Rest", "type": "rest"}]}, "locationNotes": {"gym": "Guided machine circuits, milon Q and EGYM. No cable tower.", "home": "Everything at home runs on the Rayofi Go-Tone Pro: one unit, 3-30 kg, anchors to a doorframe, chair, or your own foot. Lat pulldown and lateral raise go one arm at a time; row and pull-aparts use both handles.", "travel": "The Rayofi Go-Tone Pro is the entire travel kit — under a kilo, anchors to any door. Same rules as at home: lat pulldown and lateral raise one arm at a time, row and pull-aparts with both handles."}, "equipmentByLocation": {"gym": ["milon Q circuit", "EGYM circuit"], "home": ["Rayofi Go-Tone Pro", "door anchor", "ankle strap", "second cable handle"], "travel": ["Rayofi Go-Tone Pro", "door anchor", "second cable handle"]}, "sessions": {"gym": {"philipp": {"milon": {"title": "milon Q Circuit", "day": "Monday", "focus": "full body · 8 stations · 2 rounds", "circuit": true, "note": "One set per machine, then walk the whole circle again. Stop each set with about three clean reps left.", "exercises": [{"name": "Leg Press", "focus": "g", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Seated Row", "focus": "a", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Chest Press", "focus": "a", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Lat Pulldown", "focus": "a", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Shoulder Press", "focus": "a", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Abductor", "focus": "g", "tier": "primary", "sets": 2, "extras": {}, "cue": "Knees press outward."}, {"name": "Back Extension", "focus": "c", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Abdominals", "focus": "c", "tier": "primary", "sets": 2, "extras": {}}]}, "egym": {"title": "EGYM Circuit", "day": "Friday", "focus": "full body · 9 stations · 2 rounds", "circuit": true, "note": "One set per machine, then walk the whole circle again. Stop each set with about three clean reps left.", "exercises": [{"name": "Leg Press", "ref": "M9", "focus": "g", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Chest Press", "ref": "M5", "focus": "a", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Seated Row", "ref": "M6", "focus": "a", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Shoulder Press", "ref": "M17", "focus": "a", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Lat Pulldown", "ref": "M7", "focus": "a", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Abdominals", "ref": "M2", "focus": "c", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Back Extension", "ref": "M3", "focus": "c", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Squat", "ref": "M20", "focus": "g", "tier": "primary", "sets": 2, "extras": {}}, {"name": "Hip Thrust", "ref": "M19", "focus": "g", "tier": "primary", "sets": 2, "extras": {}}]}}, "eunice": {"solo": {"title": "eGym", "day": "Monday · solo", "focus": "full body — eGym sets the resistance", "note": "Always eGym on Mondays. The machines pick and adjust resistance themselves, so there's nothing to plan a load, set count or RIR for here.", "exercises": [{"name": "eGym", "focus": "g", "tier": "primary", "sets": 1, "reps": "full body", "cue": "Whatever the eGym circuit is that day — machine-guided, full body."}], "durationMin": 30}}}, "home": {"eunice": {"fri": {"title": "Rayofi Session", "day": "Friday", "focus": "glutes · back · shoulders", "note": "Five exercises on the Rayofi.", "exercises": [{"name": "Rayofi Lateral Raise (one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rir": "RIR 2", "rest": "60s", "load": "2.5 kg · start"}, "cue": "Lead with the elbow to shoulder height, constant tension. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}, {"name": "Rayofi Hip Thrust", "focus": "g", "tier": "primary", "sets": 3, "reps": "15", "extras": {"rir": "RIR 2-3", "load": "15 kg · start · primary"}, "cue": "Demo video shows a standing variant — this one is done lying back. Rayofi under one foot, flat on the floor. Hold the handle in both hands, pressed into your hip crease. Shoulders on a low bench or the floor, knees bent, other foot flat. Drive the hips to a straight line from knee to shoulder, squeeze 2s at the top, lower under control."}, {"name": "Rayofi Rear Delt Pull-Apart", "focus": "a", "tier": "primary", "sets": 3, "reps": "15", "extras": {"rir": "RIR 1-2", "load": "5 kg · start"}, "cue": "Both handles on the one cable — apart to the chest, lead with the little fingers. No anchor needed."}, {"name": "Rayofi Row (two-handed)", "focus": "a", "tier": "primary", "sets": 3, "reps": "10-12", "extras": {"rest": "75s", "load": "16 kg · start"}, "cue": "Both handles on the one cable — sit facing the anchor, pull the elbows to the ribs, no swing."}, {"name": "Rayofi Lat Pulldown (kneeling, one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rest": "90s", "load": "10 kg · start"}, "cue": "One handle, one Rayofi — anchor high via the door anchor, kneel, pull one elbow down and out, squeeze the lat. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}], "durationMin": 33}, "rain": {"title": "Full Body — Rayofi", "day": "Home · rain stand-in for Monday", "focus": "glutes first, then back and shoulder", "note": "Home stand-in for your Monday eGym day. Seven exercises, glutes first. Short on time? Hip thrust and pulldown are the session.", "exercises": [{"name": "Rayofi Hip Thrust", "focus": "g", "tier": "primary", "sets": 3, "reps": "15", "extras": {"rir": "RIR 2-3", "rest": "75s", "load": "15 kg · start"}, "cue": "First — glutes are the priority. Demo video shows a standing variant — this one is done lying back. Rayofi under one foot, flat on the floor. Hold the handle in both hands, pressed into your hip crease. Shoulders on a low bench or the floor, knees bent, other foot flat. Drive the hips to a straight line from knee to shoulder, squeeze 2s at the top, lower under control."}, {"name": "Rayofi Squat (wide)", "focus": "g", "tier": "primary", "sets": 3, "reps": "12-15", "extras": {"rir": "RIR 2-3", "rest": "75s", "load": "12 kg · start"}, "cue": "Feet wider than shoulders, knees tracking out, 3s down. Inner thigh plus glutes."}, {"name": "Rayofi Ankle-Strap Hamstring Curl", "focus": "g", "tier": "primary", "sets": 2, "reps": "12-15/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "5 kg · start"}, "cue": "Ankle strap on, cable anchored low behind you, curl the heel towards the glute, controlled back. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}, {"name": "Rayofi Lateral Raise (one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "2.5 kg · start"}, "cue": "The shoulder that makes the waist look narrower. Lead with the elbow. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}, {"name": "Rayofi Row (two-handed)", "focus": "a", "tier": "primary", "sets": 2, "reps": "10-12", "extras": {"rir": "RIR 2-3", "rest": "75s", "load": "16 kg · start"}, "cue": "Both handles on the one cable. Upright, pull the elbows to the ribs, shoulder blades together, no swing."}, {"name": "Push-Up (knee or standard)", "focus": "a", "tier": "maint", "sets": 2, "reps": "10-15", "extras": {"rir": "RIR 2-3"}, "cue": "No equipment. Knee version to regress, 3s down. Chest and triceps in one. Runs inside the row's rest — no equipment, so no rebuild."}, {"name": "Rayofi Lat Pulldown (kneeling, one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rir": "RIR 2-3", "rest": "90s", "load": "10 kg · start"}, "cue": "Anchor high, pull the elbow down and out, shoulder blade down. Only one Rayofi, so this is one arm at a time — both sides make one set. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}], "durationMin": 38}, "evening": {"title": "Evening Swap", "day": "Wednesday & Thursday evening", "focus": "glutes · lat · side delt", "note": "Short on energy? The first two are the session — the third is a bonus.", "exercises": [{"name": "Rayofi Ankle-Strap Glute Kickback", "focus": "g", "tier": "maint", "sets": 2, "reps": "15/side", "extras": {"rir": "RIR 2-3", "rest": "45s", "load": "5 kg · start"}, "cue": "Ankle strap on, cable anchored low, kick straight back and squeeze — not swung. Left then right back to back."}, {"name": "Rayofi Lat Pulldown (kneeling, one arm)", "focus": "a", "tier": "maint", "sets": 2, "reps": "12-15/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "10 kg · start"}, "cue": "Anchor high, pull the elbow down and out, shoulder blade down. Left then right back to back."}, {"name": "Rayofi Lateral Raise (one arm)", "focus": "a", "tier": "maint", "sets": 2, "reps": "15/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "2.5 kg · start"}, "cue": "Lead with the elbow — the shoulder that makes the waist look narrower. Left then right back to back."}], "durationMin": 15}, "optional": {"title": "Optional Extras", "day": "Any free solo morning — not scheduled", "focus": "glute accessories · shoulder health · low fatigue cost", "note": "Optional — for a free morning outside Monday and Friday. Light and short so it never eats into recovery. Skip freely; nothing depends on it.", "exercises": [{"name": "Rayofi Hip Thrust", "ref": "extra glute volume", "focus": "g", "tier": "maint", "sets": 2, "reps": "15", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "15 kg · start"}, "cue": "Optional top-up on your #1 exercise — only if the morning is actually free, not a make-up session. Demo video shows a standing variant — this one is done lying back. Rayofi under one foot, flat on the floor. Hold the handle in both hands, pressed into your hip crease. Shoulders on a low bench or the floor, knees bent, other foot flat. Drive the hips to a straight line from knee to shoulder, squeeze 2s at the top, lower under control."}, {"name": "Rayofi Ankle-Strap Glute Kickback", "ref": "glute isolation", "focus": "g", "tier": "maint", "sets": 2, "reps": "15/side", "extras": {"rir": "RIR 2-3", "rest": "45s", "load": "5 kg · start"}, "cue": "Ankle strap on, cable anchored low, kick straight back and squeeze — not swung. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}, {"name": "Rayofi Face Pull", "ref": "shoulder health", "focus": "a", "tier": "maint", "sets": 2, "reps": "15", "extras": {"rir": "RIR 3", "rest": "45s", "load": "5 kg · start"}, "cue": "Both handles on the one cable — elbows high and wide, hands past the ears, the counterpart to all the pressing."}, {"name": "Hollow Hold / Dead Bug", "ref": "core", "focus": "c", "tier": "maint", "sets": 2, "reps": "30s", "extras": {"rest": "45s"}, "cue": "No equipment needed — lower back flat, your usual variant."}], "durationMin": 15}}}, "travel": {"eunice": {"fullBody": {"title": "Full Body", "day": "Travel", "focus": "full body · one Rayofi", "note": "Six exercises, one Rayofi.", "exercises": [{"name": "Rayofi Lateral Raise (one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rir": "RIR 2", "rest": "60s", "load": "2.5 kg · start"}, "cue": "Lead with the elbow to shoulder height, constant tension. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}, {"name": "Rayofi Chest Press", "focus": "a", "tier": "primary", "sets": 3, "reps": "10-12", "extras": {"rest": "90s", "load": "6 kg · start"}, "cue": "Anchor low behind you, stand away from the door, press forward and up."}, {"name": "Rayofi Hip Thrust", "focus": "g", "tier": "primary", "sets": 3, "reps": "15", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "15 kg · start"}, "cue": "Demo video shows a standing variant — this one is done lying back. Rayofi under one foot, flat on the floor. Hold the handle in both hands, pressed into your hip crease. Shoulders on a low bench or the floor, knees bent, other foot flat. Drive the hips to a straight line from knee to shoulder, squeeze 2s at the top, lower under control."}, {"name": "Rayofi Row (two-handed)", "focus": "a", "tier": "primary", "sets": 3, "reps": "10-12", "extras": {"rest": "75s", "load": "16 kg · start"}, "cue": "Both handles on the one cable. Upright, pull the elbows to the ribs, shoulder blades together, no swing."}, {"name": "Rayofi Rear Delt Pull-Apart", "focus": "a", "tier": "primary", "sets": 2, "reps": "15", "extras": {"rir": "RIR 1-2", "rest": "45s", "load": "5 kg · start"}, "cue": "Both handles on the one cable — apart to the chest, lead with the little fingers."}, {"name": "Rayofi Lat Pulldown (kneeling, one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rest": "90s", "load": "10 kg · start"}, "cue": "Anchor high on the door, kneel, elbow down and out, squeeze the lat. Only one Rayofi, so this is one arm at a time — both sides make one set. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}], "durationMin": 40}}}}, "cardioProtocol": {"context": "Why this exists at all: July on the road ran 8,000+ steps a day and dropped the most weight of any month. Zone 2 is the deliberate version of that — the part that does not depend on the day going well.", "zone2": {"heartRateRange": "106-124 bpm (age 43)", "padSettings": "5-5.5 km/h at 6% incline", "note": "at 4 km/h lands around ~100 bpm — Zone 1, too low", "appleWatchSetup": "Workout → Indoor Walk → ... → Heart Rate → Range 106-124 bpm, vibrates on drift", "duration": "20-30 min", "schedule": "Wed", "eveningRule": "after 20:00 Zone 1 only (under 100 bpm) — Zone 2 late disrupts sleep"}, "stepTarget": {"current": "7000-11000/day through early September, ~4000 while ill", "goal": 7000, "parkingHack": "park on the residential street before the destination rather than the lot — about a 5 min walk each way, same spot every time, no detour. ~1800 steps round trip, ~9000/week", "badWeather": "park in the lot — no penalty rule", "evening": "pad during show/podcast, Zone 1, effortless NEAT", "why": "+3000 steps/day ≈ 200-250 kcal without compensation — bigger lever than the weight gap alone"}}, "progression": {"philipp": {"method": "two circuits a week, two rounds each", "primaryRule": "One set per station per round. Stop with about three clean reps left. Choose weights separately for milon Q and EGYM — the numbers do not compare.", "deload": "every 6-8 weeks, 1 light week at ~60%. Err earlier if sleep or appetite go off — cortisol is the enemy of muscle retention."}, "eunice": {"method": "double progression, tuned for growth", "primaryRule": "form before load; on glutes she can push closer to failure (RIR 1-2)", "mindMuscle": "squeeze and hold at the top of every rep — feeling the muscle matters more than the number", "formFirst": "a clean rep beats a heavy one you don't feel in the target muscle", "deload": "every 8 weeks, 1 light week — needed less often than Philipp since she's building, not cutting"}}};
+const T = {"meta": {"title": "Workout Hub · Philipp & Eunice · 2026", "edition": "Lean Athletic Edition", "structure": "Full-Body, Primary/Maintenance tiers, taper-focused", "locations": ["gym", "home", "travel"]}, "profiles": {"philipp": {"badge": "Lean Athletic", "goal": "lean and wiry · fat loss · keep the back width", "meta": {"intensity": "about 3 reps in reserve"}}, "eunice": {"badge": "Toned & Curvy", "goal": "Hwasa look · glutes · shoulder-to-hip ratio", "meta": {"focus": "Glutes + back", "intensity": "RIR 2-3"}}}, "weeklyRhythm": {"philipp": [{"day": "3 ×", "what": "milon Q, EGYM, Rayofi — any day, in any order", "type": "flex"}, {"day": "1 ×", "what": "Pad · Zone 2", "type": "flex"}, {"day": "Else", "what": "Easy walk · optional", "type": "flex"}], "eunice": [{"day": "1 ×", "what": "eGym", "type": "flex"}, {"day": "1 ×", "what": "Rayofi Session", "type": "flex"}, {"day": "2 ×", "what": "Evening Swap · Rayofi + walk", "type": "flex"}, {"day": "Else", "what": "Rest", "type": "flex"}]}, "locationNotes": {"gym": "Guided machine circuits, milon Q and EGYM. No cable tower.", "home": "Everything at home runs on the Rayofi Go-Tone Pro: one unit, 3-30 kg, anchors to a doorframe, chair, or your own foot. Lat pulldown and lateral raise go one arm at a time; row and pull-aparts use both handles.", "travel": "The Rayofi Go-Tone Pro is the entire travel kit — under a kilo, anchors to any door. Same rules as at home: lat pulldown and lateral raise one arm at a time, row and pull-aparts with both handles."}, "equipmentByLocation": {"gym": ["milon Q circuit", "EGYM circuit"], "home": ["Rayofi Go-Tone Pro", "door anchor", "ankle strap", "second cable handle"], "travel": ["Rayofi Go-Tone Pro", "door anchor", "second cable handle"]}, "sessions": {"gym": {"philipp": {"milon": {"title": "milon Q Circuit", "day": "Any day", "focus": "full body · 8 stations · 2 rounds", "circuit": true, "note": "Two rounds, one set per machine. Stop each set with about three clean reps left.", "exercises": [{"name": "Leg Press"}, {"name": "Seated Row"}, {"name": "Chest Press"}, {"name": "Lat Pulldown"}, {"name": "Shoulder Press"}, {"name": "Abductor", "cue": "Knees press outward."}, {"name": "Back Extension"}, {"name": "Abdominals"}], "weekly": true}, "egym": {"title": "EGYM Circuit", "day": "Any day", "focus": "full body · 9 stations · 2 rounds", "circuit": true, "note": "Two rounds, one set per machine. Stop each set with about three clean reps left.", "exercises": [{"name": "Leg Press", "ref": "M9"}, {"name": "Chest Press", "ref": "M5"}, {"name": "Seated Row", "ref": "M6"}, {"name": "Shoulder Press", "ref": "M17"}, {"name": "Lat Pulldown", "ref": "M7"}, {"name": "Abdominals", "ref": "M2"}, {"name": "Back Extension", "ref": "M3"}, {"name": "Squat", "ref": "M20"}, {"name": "Hip Thrust", "ref": "M19"}], "weekly": true}}, "eunice": {"solo": {"title": "eGym", "day": "Any day", "focus": "full body — eGym sets the resistance", "note": "The machines pick and adjust the resistance, so there is nothing to plan here.", "exercises": [{"name": "eGym", "focus": "g", "tier": "primary", "sets": 1, "reps": "full body", "cue": "Whatever the eGym circuit is that day — machine-guided, full body."}], "durationMin": 30, "weekly": true, "circuit": true}}}, "home": {"philipp": {"complement": {"title": "Rayofi Complement", "day": "Any day", "focus": "rear delt · side delt · triceps · hamstrings · core · forearms", "note": "Start this one when you are ready for cables. Fills what the two circuits leave out. Start light; once 12 reps feel easy, go up 1-2 kg.", "exercises": [{"name": "Rayofi Reverse Fly (one arm)", "ref": "rear delt", "focus": "a", "tier": "primary", "sets": 2, "reps": "8-12/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "3 kg · start"}, "cue": "Anchor at chest height, stand side-on to the door. Arm almost straight, sweep it out and back, slow on the return. Left then right back to back, then pause. Build towards 4-6 kg."}, {"name": "Rayofi Lateral Raise (one arm)", "ref": "side delt", "focus": "a", "tier": "primary", "sets": 2, "reps": "10-12/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "3 kg · start"}, "cue": "Stand on the Rayofi base. Lead with the elbow to shoulder height, neck relaxed. Left then right back to back, then pause. Build towards 5 kg."}, {"name": "Rayofi Triceps Pushdown", "ref": "triceps", "focus": "a", "tier": "primary", "sets": 2, "reps": "8-12", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "8 kg · start"}, "cue": "Anchor at the top of the door. Elbows stay at your sides, push down until the arms are straight. The video shows one arm; here both hands work together, two handles on the one cable. Build towards 12-15 kg."}, {"name": "Rayofi Ankle-Strap Hamstring Curl", "ref": "hamstrings", "focus": "g", "tier": "primary", "sets": 2, "reps": "8-12/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "5 kg · start"}, "cue": "Ankle strap on, anchor at the bottom of the door, face the door and hold on to it. Curl the heel towards the glute, lower slowly. Build towards 8-12 kg."}, {"name": "Rayofi Pallof Press", "ref": "core, anti-rotation", "focus": "c", "tier": "primary", "sets": 2, "reps": "8/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "5 kg · start"}, "cue": "Anchor at chest height, stand side-on to the door, both hands on one handle. Press straight out, hold 3s without letting it turn you, bring it back. Then the other side. Build towards 8-10 kg."}, {"name": "Rayofi Reverse Curl", "ref": "forearms, top side", "focus": "a", "tier": "primary", "sets": 2, "reps": "10-12", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "5 kg · start"}, "cue": "Stand on the Rayofi base with one foot, palms facing down. Elbows stay at your sides, curl up, lower slowly. The video shows one arm; here both hands work together, two handles on the one cable. Build towards 8-10 kg."}, {"name": "Rayofi Wrist Curl", "ref": "forearms, underside", "focus": "a", "tier": "primary", "sets": 2, "reps": "10-15", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "3 kg · start"}, "cue": "Sit, Rayofi base under one foot, forearms on your thighs, palms up. Move only the wrists, slowly. If 3 kg is too heavy, skip it. The video shows one arm; here both hands work together, two handles on the one cable. Build towards 5-8 kg."}], "durationMin": 28, "weekly": true}}, "eunice": {"fri": {"title": "Rayofi Session", "day": "Any day", "focus": "glutes · back · shoulders", "note": "Five exercises on the Rayofi.", "exercises": [{"name": "Rayofi Lateral Raise (one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rir": "RIR 2", "rest": "60s", "load": "2.5 kg · start"}, "cue": "Lead with the elbow to shoulder height, constant tension. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}, {"name": "Rayofi Hip Thrust", "focus": "g", "tier": "primary", "sets": 3, "reps": "15", "extras": {"rir": "RIR 2-3", "load": "15 kg · start · primary"}, "cue": "Demo video shows a standing variant — this one is done lying back. Rayofi under one foot, flat on the floor. Hold the handle in both hands, pressed into your hip crease. Shoulders on a low bench or the floor, knees bent, other foot flat. Drive the hips to a straight line from knee to shoulder, squeeze 2s at the top, lower under control."}, {"name": "Rayofi Rear Delt Pull-Apart", "focus": "a", "tier": "primary", "sets": 3, "reps": "15", "extras": {"rir": "RIR 1-2", "load": "5 kg · start"}, "cue": "Both handles on the one cable — apart to the chest, lead with the little fingers. No anchor needed."}, {"name": "Rayofi Row (two-handed)", "focus": "a", "tier": "primary", "sets": 3, "reps": "10-12", "extras": {"rest": "75s", "load": "16 kg · start"}, "cue": "Both handles on the one cable — sit facing the anchor, pull the elbows to the ribs, no swing."}, {"name": "Rayofi Lat Pulldown (kneeling, one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rest": "90s", "load": "10 kg · start"}, "cue": "One handle, one Rayofi — anchor high via the door anchor, kneel, pull one elbow down and out, squeeze the lat. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}], "durationMin": 33, "weekly": true}, "rain": {"title": "Full Body — Rayofi", "day": "Instead of eGym", "focus": "glutes first, then back and shoulder", "note": "Home stand-in for eGym. Seven exercises, glutes first. Short on time? Hip thrust and pulldown are the session.", "exercises": [{"name": "Rayofi Hip Thrust", "focus": "g", "tier": "primary", "sets": 3, "reps": "15", "extras": {"rir": "RIR 2-3", "rest": "75s", "load": "15 kg · start"}, "cue": "First — glutes are the priority. Demo video shows a standing variant — this one is done lying back. Rayofi under one foot, flat on the floor. Hold the handle in both hands, pressed into your hip crease. Shoulders on a low bench or the floor, knees bent, other foot flat. Drive the hips to a straight line from knee to shoulder, squeeze 2s at the top, lower under control."}, {"name": "Rayofi Squat (wide)", "focus": "g", "tier": "primary", "sets": 3, "reps": "12-15", "extras": {"rir": "RIR 2-3", "rest": "75s", "load": "12 kg · start"}, "cue": "Feet wider than shoulders, knees tracking out, 3s down. Inner thigh plus glutes."}, {"name": "Rayofi Ankle-Strap Hamstring Curl", "focus": "g", "tier": "primary", "sets": 2, "reps": "12-15/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "5 kg · start"}, "cue": "Ankle strap on, cable anchored low behind you, curl the heel towards the glute, controlled back. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}, {"name": "Rayofi Lateral Raise (one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "2.5 kg · start"}, "cue": "The shoulder that makes the waist look narrower. Lead with the elbow. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}, {"name": "Rayofi Row (two-handed)", "focus": "a", "tier": "primary", "sets": 2, "reps": "10-12", "extras": {"rir": "RIR 2-3", "rest": "75s", "load": "16 kg · start"}, "cue": "Both handles on the one cable. Upright, pull the elbows to the ribs, shoulder blades together, no swing."}, {"name": "Push-Up (knee or standard)", "focus": "a", "tier": "maint", "sets": 2, "reps": "10-15", "extras": {"rir": "RIR 2-3"}, "cue": "No equipment. Knee version to regress, 3s down. Chest and triceps in one. Runs inside the row's rest — no equipment, so no rebuild."}, {"name": "Rayofi Lat Pulldown (kneeling, one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rir": "RIR 2-3", "rest": "90s", "load": "10 kg · start"}, "cue": "Anchor high, pull the elbow down and out, shoulder blade down. Only one Rayofi, so this is one arm at a time — both sides make one set. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}], "durationMin": 38}, "evening": {"title": "Evening Swap", "day": "Any evening", "focus": "glutes · lat · side delt", "note": "Short on energy? The first two are the session — the third is a bonus.", "exercises": [{"name": "Rayofi Ankle-Strap Glute Kickback", "focus": "g", "tier": "maint", "sets": 2, "reps": "15/side", "extras": {"rir": "RIR 2-3", "rest": "45s", "load": "5 kg · start"}, "cue": "Ankle strap on, cable anchored low, kick straight back and squeeze — not swung. Left then right back to back."}, {"name": "Rayofi Lat Pulldown (kneeling, one arm)", "focus": "a", "tier": "maint", "sets": 2, "reps": "12-15/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "10 kg · start"}, "cue": "Anchor high, pull the elbow down and out, shoulder blade down. Left then right back to back."}, {"name": "Rayofi Lateral Raise (one arm)", "focus": "a", "tier": "maint", "sets": 2, "reps": "15/side", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "2.5 kg · start"}, "cue": "Lead with the elbow — the shoulder that makes the waist look narrower. Left then right back to back."}], "durationMin": 15, "weekly": 2}, "optional": {"title": "Optional Extras", "day": "Any free morning", "focus": "glute accessories · shoulder health · low fatigue cost", "note": "Optional — light and short so it never eats into recovery. Skip freely; nothing depends on it.", "exercises": [{"name": "Rayofi Hip Thrust", "ref": "extra glute volume", "focus": "g", "tier": "maint", "sets": 2, "reps": "15", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "15 kg · start"}, "cue": "Optional top-up on your #1 exercise — only if the morning is actually free, not a make-up session. Demo video shows a standing variant — this one is done lying back. Rayofi under one foot, flat on the floor. Hold the handle in both hands, pressed into your hip crease. Shoulders on a low bench or the floor, knees bent, other foot flat. Drive the hips to a straight line from knee to shoulder, squeeze 2s at the top, lower under control."}, {"name": "Rayofi Ankle-Strap Glute Kickback", "ref": "glute isolation", "focus": "g", "tier": "maint", "sets": 2, "reps": "15/side", "extras": {"rir": "RIR 2-3", "rest": "45s", "load": "5 kg · start"}, "cue": "Ankle strap on, cable anchored low, kick straight back and squeeze — not swung. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}, {"name": "Rayofi Face Pull", "ref": "shoulder health", "focus": "a", "tier": "maint", "sets": 2, "reps": "15", "extras": {"rir": "RIR 3", "rest": "45s", "load": "5 kg · start"}, "cue": "Both handles on the one cable — elbows high and wide, hands past the ears, the counterpart to all the pressing."}, {"name": "Hollow Hold / Dead Bug", "ref": "core", "focus": "c", "tier": "maint", "sets": 2, "reps": "30s", "extras": {"rest": "45s"}, "cue": "No equipment needed — lower back flat, your usual variant."}], "durationMin": 15}}}, "travel": {"eunice": {"fullBody": {"title": "Full Body", "day": "Travel", "focus": "full body · one Rayofi", "note": "Six exercises, one Rayofi.", "exercises": [{"name": "Rayofi Lateral Raise (one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rir": "RIR 2", "rest": "60s", "load": "2.5 kg · start"}, "cue": "Lead with the elbow to shoulder height, constant tension. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}, {"name": "Rayofi Chest Press", "focus": "a", "tier": "primary", "sets": 3, "reps": "10-12", "extras": {"rest": "90s", "load": "6 kg · start"}, "cue": "Anchor low behind you, stand away from the door, press forward and up."}, {"name": "Rayofi Hip Thrust", "focus": "g", "tier": "primary", "sets": 3, "reps": "15", "extras": {"rir": "RIR 2-3", "rest": "60s", "load": "15 kg · start"}, "cue": "Demo video shows a standing variant — this one is done lying back. Rayofi under one foot, flat on the floor. Hold the handle in both hands, pressed into your hip crease. Shoulders on a low bench or the floor, knees bent, other foot flat. Drive the hips to a straight line from knee to shoulder, squeeze 2s at the top, lower under control."}, {"name": "Rayofi Row (two-handed)", "focus": "a", "tier": "primary", "sets": 3, "reps": "10-12", "extras": {"rest": "75s", "load": "16 kg · start"}, "cue": "Both handles on the one cable. Upright, pull the elbows to the ribs, shoulder blades together, no swing."}, {"name": "Rayofi Rear Delt Pull-Apart", "focus": "a", "tier": "primary", "sets": 2, "reps": "15", "extras": {"rir": "RIR 1-2", "rest": "45s", "load": "5 kg · start"}, "cue": "Both handles on the one cable — apart to the chest, lead with the little fingers."}, {"name": "Rayofi Lat Pulldown (kneeling, one arm)", "focus": "a", "tier": "primary", "sets": 3, "reps": "12-15/side", "extras": {"rest": "90s", "load": "10 kg · start"}, "cue": "Anchor high on the door, kneel, elbow down and out, squeeze the lat. Only one Rayofi, so this is one arm at a time — both sides make one set. Left then right back to back — the other side is the rest. Pause only after both, not between sides."}], "durationMin": 40}}}}, "cardioProtocol": {"context": "Why this exists at all: July on the road ran 8,000+ steps a day and dropped the most weight of any month. Zone 2 is the deliberate version of that — the part that does not depend on the day going well.", "zone2": {"heartRateRange": "106-124 bpm (age 43)", "padSettings": "5-5.5 km/h at 6% incline", "note": "at 4 km/h lands around ~100 bpm — Zone 1, too low", "appleWatchSetup": "Workout → Indoor Walk → ... → Heart Rate → Range 106-124 bpm, vibrates on drift", "duration": "20-30 min", "schedule": "once a week", "eveningRule": "after 20:00 Zone 1 only (under 100 bpm) — Zone 2 late disrupts sleep"}, "stepTarget": {"current": "7000-11000/day through early September, ~4000 while ill", "goal": 7000, "parkingHack": "park on the residential street before the destination rather than the lot — about a 5 min walk each way, same spot every time, no detour. ~1800 steps round trip, ~9000/week", "badWeather": "park in the lot — no penalty rule", "evening": "pad during show/podcast, Zone 1, effortless NEAT", "why": "+3000 steps/day ≈ 200-250 kcal without compensation — bigger lever than the weight gap alone"}}, "progression": {"philipp": {"method": "three workouts a week, on whichever days fit", "primaryRule": "Circuits: one set per station per round. Stop with about three clean reps left. Choose weights separately for milon Q and EGYM — the numbers do not compare.", "deload": "every 6-8 weeks, 1 light week at ~60%. Err earlier if sleep or appetite go off — cortisol is the enemy of muscle retention."}, "eunice": {"method": "double progression, tuned for growth", "primaryRule": "form before load; on glutes she can push closer to failure (RIR 1-2)", "mindMuscle": "squeeze and hold at the top of every rep — feeling the muscle matters more than the number", "formFirst": "a clean rep beats a heavy one you don't feel in the target muscle", "deload": "every 8 weeks, 1 light week — needed less often than Philipp since she's building, not cutting"}}};
 const VIDEOS = {"Ab Machine": "https://www.youtube.com/watch?v=G8937xqkxDo", "Adductor Machine": "https://www.youtube.com/watch?v=fpVHoidfg60", "Band Adductor Squeeze (lying)": "https://www.youtube.com/watch?v=aPA3ONyWK6I", "Band Biceps Curl": "https://www.youtube.com/watch?v=PXLF19Oqe3M", "Band Chest Press": "https://www.youtube.com/watch?v=4B6O2dHDjBw", "Band Chest Press (high-to-low)": "https://www.youtube.com/watch?v=4iVpEZ-Vl8U", "Band Face Pull": "https://www.youtube.com/watch?v=Q77ORURfeYc", "Band Face Pull (mid anchor)": "https://www.youtube.com/watch?v=Q77ORURfeYc", "Band Hip Thrust": "https://www.youtube.com/watch?v=P9Mlds5wr1I", "Band Kneeling Crunch": "https://www.youtube.com/watch?v=g3EVVCKsfmw", "Kneeling Band Crunch": "https://www.youtube.com/watch?v=g3EVVCKsfmw", "Band Lat Pulldown (kneeling)": "https://www.youtube.com/watch?v=SkT4rqrmH-M", "Band Lateral Raise (cross-body)": "https://www.youtube.com/watch?v=pBMcoR_7fd8", "Cross-Body Band Lateral Raise": "https://www.youtube.com/watch?v=pBMcoR_7fd8", "Band Overhead Triceps Extension": "https://www.youtube.com/watch?v=8GVCO0oklnI", "Band RDL (bilateral)": "https://www.youtube.com/watch?v=NaKsZos0bIY", "Band Rear Delt Pull-Apart": "https://www.youtube.com/watch?v=9IWz8v44mXs", "Band Seated Row": "https://www.youtube.com/watch?v=mnP10HI18uI", "Seated Band Row": "https://www.youtube.com/watch?v=mnP10HI18uI", "Band Seated Row (low anchor)": "https://www.youtube.com/watch?v=TBNt2DBvkl4", "Band Single-Leg RDL": "https://www.youtube.com/watch?v=j7juujU49-A", "Band Squat (light)": "https://www.youtube.com/watch?v=duP-UZsfOaQ", "Band Squat (wide)": "https://www.youtube.com/watch?v=duP-UZsfOaQ", "Band Squat (wide + high)": "https://www.youtube.com/watch?v=jz47v0Uj1cY", "Band Triceps Pushdown": "https://www.youtube.com/watch?v=gOq6Ig1skxA", "Cable Biceps Curl": "https://www.youtube.com/watch?v=16aEi1a68E0", "Cable Chest Press (high-to-low)": "https://www.youtube.com/watch?v=1XHA9ikNOCI", "Cable Crunch": "https://www.youtube.com/watch?v=kc0PRn372lo", "Cable Face Pull": "https://www.youtube.com/watch?v=eTCBSFlCJ_s", "Cable Lateral Raise": "https://www.youtube.com/watch?v=qitQHqNZbeM", "Cable Row (neutral)": "https://www.youtube.com/watch?v=xjlz8lRXOOI", "Chest Press Machine": "https://www.youtube.com/watch?v=pLofEAcfsO8", "Dead Bug": "https://www.youtube.com/watch?v=bxn9FBrt4-A", "Hollow Hold": "https://www.youtube.com/watch?v=hf00_b2sRdc", "Hollow Body Hold": "https://www.youtube.com/watch?v=hf00_b2sRdc", "Hollow Hold / Dead Bug": "https://www.youtube.com/watch?v=hf00_b2sRdc", "Lateral Lunge (tempo)": "https://www.youtube.com/watch?v=gwWv7aPcD88", "Leg Press (light)": "https://www.youtube.com/watch?v=aTgiRNwi7eY", "Leg Press (wide + high)": "https://www.youtube.com/watch?v=OIq-tsCx_9k", "Push-Up (knee or standard)": "https://www.youtube.com/watch?v=utzhPQuXWcA", "Rear Delt + Face Pull": "https://www.youtube.com/watch?v=eTCBSFlCJ_s", "Rear Delt Fly (Cable)": "https://www.youtube.com/watch?v=ATSjVXoOgVg", "Seated Hamstring Curl": "https://www.youtube.com/watch?v=Wy1SwoY2aaQ", "Seated Leg Curl": "https://www.youtube.com/watch?v=14OrOWlM5QU", "Triceps Machine": "https://www.youtube.com/watch?v=j4XSuFLiZ6I", "Triceps Pushdown (Rope)": "https://www.youtube.com/watch?v=vPeQu_L-1n0", "Wide Lat Pulldown": "https://www.youtube.com/watch?v=7JnP8dFbS14", "Rayofi Lateral Raise (one arm)": "https://www.youtube.com/watch?v=4ZhE0dGO0oo", "Rayofi Lat Pulldown (kneeling, one arm)": "https://www.youtube.com/watch?v=8nPmSKF-ssI", "Rayofi Row (two-handed)": "https://www.youtube.com/watch?v=wNF_bqilP1Q", "Rayofi Rear Delt Pull-Apart": "https://www.youtube.com/watch?v=huMVRIWpg7s", "Rayofi Chest Press": "https://www.youtube.com/watch?v=Fhje3IVKnoM", "Rayofi Face Pull": "https://www.youtube.com/watch?v=MMf4U_CXMns", "Rayofi Biceps Curl (one arm)": "https://www.youtube.com/watch?v=_PWfOo6R-lg", "Rayofi Hip Thrust": "https://www.youtube.com/shorts/00Wov5CQuvw", "Rayofi Squat (wide)": "https://www.youtube.com/watch?v=PTEB53W5nZ8", "Rayofi Ankle-Strap Hamstring Curl": "https://www.youtube.com/watch?v=HTO2aPgL4Og", "Rayofi Ankle-Strap Glute Kickback": "https://www.youtube.com/watch?v=E5LYNVZP-4k", "Rayofi Kneeling Crunch": "https://www.youtube.com/watch?v=OSlCqWjBP5g", "Rayofi Reverse Fly (one arm)": "https://www.youtube.com/watch?v=huMVRIWpg7s", "Rayofi Triceps Pushdown": "https://www.youtube.com/watch?v=Xo_1jdutMJ4", "Rayofi Pallof Press": "https://www.youtube.com/watch?v=KOISk31eQKM", "Rayofi Reverse Curl": "https://www.youtube.com/watch?v=b565fR9c-kM", "Rayofi Wrist Curl": "https://www.youtube.com/watch?v=TErt_aiYJWo"};
 
 function esc(s){
@@ -393,6 +429,11 @@ function saveState(){
 /* Which of this person's sessions belongs to today, by its own day label.
    Returns null on a day no session claims — a rest day, or a gap. */
 function todaysKey(list){
+  var w = PW.week(T.sessions, person());
+  if(w.list.length){
+    var want0 = w.next || w.list[0];
+    return list.some(function(s){ return s.key === want0.key; }) ? want0.key : null;
+  }
   var LONG = {Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",
               Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
   var want = LONG[todayKey()].toLowerCase();
@@ -488,19 +529,20 @@ function setsArr(i, n){
 function toggleSet(i, k, nSets, restSec){
   if(!RUN.setsDone) RUN.setsDone = {};
   var a = setsArr(i, nSets);
+  var sess = currentSession(), was = sess && sessionComplete(sess);
   a[k] = !a[k];
   RUN.setsDone[i] = a;
   saveRun();
+  /* Finishing the last set ticks the week; taking it back unticks it. */
+  if(sess && sess.weekly && sessionComplete(sess) !== was) {
+    var mine = PW.week(T.sessions, person()).list.filter(function(x){ return x.key === state.sess; });
+    var hit = mine.filter(function(x){ return x.today; })[0] ||
+      (was ? null : mine.filter(function(x){ return !x.done; })[0]);
+    if(hit) PW.markWeek(person(), hit.id, !was);
+  }
   /* Completing a set with work still to come starts the rest that follows it. */
   var allDone = a.filter(Boolean).length >= nSets;
   if(a[k] && !allDone && restSec) armRest(restSec);
-  /* A circuit is walked machine by machine, so a ticked round moves on by
-     itself and wraps from the last machine back to the first. */
-  var sess = currentSession();
-  if(a[k] && sess && sess.circuit && !sessionComplete(sess)){
-    goRun((i + 1) % sess.exercises.length, sess.exercises.length);
-    return;
-  }
   renderStage();
 }
 
@@ -520,7 +562,8 @@ function sessionComplete(sess){
 }
 function allDoneHTML(sess){
   return sessionComplete(sess)
-    ? '<div class="alldone" role="status">Session complete. Now tick it off in your calendar.</div>'
+    ? '<div class="alldone" role="status">' +
+      (sess.weekly ? "Session complete. Ticked off for this week." : "Session complete. Now tick it off in your calendar.") + '</div>'
     : '';
 }
 
@@ -608,7 +651,8 @@ function renderPills(){
      different meanings wearing the same clothes. It has its own button below
      the session now. */
   var locs = locsFor(person());
-  wrap.hidden = locs.length < 2;
+  /* A weekly list already names every session, wherever it is trained. */
+  wrap.hidden = locs.length < 2 || PW.week(T.sessions, person()).list.length > 0;
   locs.forEach(function(loc){
     var lbl = LOC_LABEL[loc];
     var p = el("button", "pill",
@@ -689,7 +733,7 @@ function exHTML(e, mate, mateName){
     demo + '</div>' +
     '<div class="tag-row">' +
       tierTag +
-      '<span class="tag sr">' + esc(e.sets) + (e.reps ? ' × ' + esc(e.reps) : ' rounds') + '</span>' +
+      '<span class="tag sr">' + esc(e.sets) + ' × ' + esc(e.reps) + '</span>' +
       '<span class="tag">' + esc(FOCUS_LABEL[e.focus]) + '</span>' +
       tagHTML(e.extras) +
     '</div>' +
@@ -734,7 +778,7 @@ function runnerHTML(sess){
     var xs = parseInt(x.sets, 10) || 0;
     var allTicked = xs > 0 && setsArr(n, xs).filter(Boolean).length >= xs;
     return '<button type="button" class="run-dot' + (n === i ? " on" : "") +
-      (((n < i && !sess.circuit) || allTicked) ? " done" : "") + '" data-go="' + n + '" ' +
+      ((n < i || allTicked) ? " done" : "") + '" data-go="' + n + '" ' +
       'aria-label="Exercise ' + (n+1) + ': ' + esc(x.name) + '"' +
       (n === i ? ' aria-current="true"' : '') + '></button>';
   }).join("");
@@ -745,13 +789,13 @@ function runnerHTML(sess){
   var setPills = done.map(function(on, k){
     return '<button type="button" class="set-pill' + (on ? " on" : "") + '" ' +
       'data-set="' + k + '" aria-pressed="' + on + '" ' +
-      'aria-label="' + (sess.circuit ? "Round " : "Set ") + (k+1) + (on ? ", done — tap to undo" : "") + '">' +
+      'aria-label="Set ' + (k+1) + (on ? ", done — tap to undo" : "") + '">' +
       '<span class="set-n">' + (k+1) + '</span>' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
     '</button>';
   }).join("");
   var trackHTML = '<div class="run-track" data-n="' + nSets + '">' +
-    '<div class="track-head"><span class="track-lbl">' + (sess.circuit ? "Rounds" : "Sets") + ' done</span>' +
+    '<div class="track-head"><span class="track-lbl">Sets done</span>' +
       '<span class="track-count"><b>' + nDone + '</b> / ' + nSets + '</span></div>' +
     '<div class="track-pills">' + setPills + '</div>' +
   '</div>';
@@ -781,9 +825,7 @@ function runnerHTML(sess){
     '<div class="run-nav">' +
       '<button type="button" class="run-prev" data-go="' + (i - 1) + '"' +
         (i === 0 ? " disabled" : "") + '>&larr; Back</button>' +
-      (i === ex.length - 1 && sess.circuit && !sessionComplete(sess)
-        ? '<button type="button" class="run-next" data-go="0">First station &rarr;</button>'
-        : i === ex.length - 1
+      (i === ex.length - 1
         ? '<button type="button" class="run-fin" id="runExit2">Finish</button>'
         : '<button type="button" class="run-next" data-go="' + (i + 1) + '">Next &rarr;</button>') +
     '</div>' +
@@ -862,7 +904,8 @@ function renderStage(){
     return r.day === todayKey();
   })[0];
   var restBanner = "";
-  if(!tkey && state.loc !== "guide"){
+  var week = PW.week(T.sessions, who);
+  if(!week.list.length && !tkey && state.loc !== "guide"){
     restBanner = '<div class="today-note">' +
       (rhythm && rhythm.type !== "training"
         ? 'Today is <b>' + esc(rhythm.what || "a rest day") + '</b> — nothing to train.'
@@ -885,7 +928,12 @@ function renderStage(){
       return exHTML(e, partnerSess[e.name], sess.partner);
     }).join("");
   } else if(sess.circuit){
-    body = sess.exercises.map(function(e){ return exHTML(e); }).join("");
+    /* The machines count and guide, so there is nothing to tick per station:
+       the list is a reminder of the order, the week's tick is the log. */
+    body = sess.exercises.length < 2 ? '' : '<ol class="stations">' + sess.exercises.map(function(e, i){
+      return '<li><span>' + (i + 1) + '</span><b>' + esc(e.name) + '</b>' +
+        (e.ref ? '<i>' + esc(e.ref) + '</i>' : '') + '</li>';
+    }).join("") + '</ol>';
   } else {
     body =
       '<div class="tier-head"><span class="tier-dot primary"></span><span class="tier-name">Primary</span>' +
@@ -907,13 +955,18 @@ function renderStage(){
   }
 
   stage.innerHTML =
-    '<div class="sess-tabs" role="tablist">' + tabs + '</div>' +
+    (week.list.length ? weekHTML(week)
+      : '<div class="sess-tabs" role="tablist">' + tabs + '</div>') +
     restBanner +
     '<div class="sess-head"><div class="sess-title">' + esc(sess.title) +
-    (sess.durationMin ? '<span class="sess-dur">' + esc(sess.exercises.length) +
-      ' exercises &middot; ~' + esc(sess.durationMin) + ' min</span>' : '') + '</div>' +
+    (sess.durationMin ? '<span class="sess-dur">' + (sess.exercises.length > 1 ? esc(PW.size(sess)) + ' &middot; ' : '') +
+      '~' + esc(sess.durationMin) + ' min</span>' : '') + '</div>' +
     '<div class="sess-focus">' + esc(sess.focus) + '</div>' +
-    '<button type="button" class="startbtn" id="startBtn">Start session &rarr;</button>' +
+    (sess.circuit
+      ? (week.list.some(function(x){ return x.key === state.sess && x.done; }) ? ''
+        : '<button type="button" class="startbtn" data-wkdone="' + esc(state.sess) +
+          '" aria-pressed="false">Done</button>')
+      : '<button type="button" class="startbtn" id="startBtn">Start session &rarr;</button>') +
     '</div>' +
     allDoneHTML(sess) +
     (sess.note ? '<div class="opt-banner">' + esc(sess.note) + '</div>' : '') +
@@ -926,9 +979,62 @@ function renderStage(){
   var sb = document.getElementById("startBtn");
   if(sb) sb.addEventListener("click", function(){ startRun(state.sess); window.scrollTo(0,0); });
 
+  stage.querySelectorAll("[data-wk]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.loc = b.dataset.loc; setSess(b.dataset.wk);
+    });
+  });
+  stage.querySelectorAll("[data-wkdone]").forEach(function(b){
+    b.addEventListener("click", function(){
+      PW.markWeek(person(), b.dataset.wkdone, b.getAttribute("aria-pressed") !== "true");
+      renderStage();
+      var again = document.querySelector('.wk-tick[data-wkdone="' + b.dataset.wkdone + '"]');
+      if(again) again.focus({ preventScroll:true });
+    });
+  });
   stage.querySelectorAll("[data-sess]").forEach(function(t){
     t.addEventListener("click", function(){ setSess(t.getAttribute("data-sess")); });
   });
+}
+
+/* Stand-ins, extras, travel: there when wanted, never owed. */
+function othersHTML(){
+  var rows = "", open = false;
+  locsFor(person()).forEach(function(loc){
+    sessionsFor(loc, person()).forEach(function(s){
+      if(s.data.weekly) return;
+      if(state.sess === s.key) open = true;
+      rows += '<div class="wk-row"><button type="button" class="wk-pick" data-wk="' + esc(s.key) +
+        '" data-loc="' + esc(loc) + '" aria-pressed="' + (state.sess === s.key) + '"><b>' +
+        esc(s.data.title) + '</b><span>' + esc(s.data.day) + '</span></button></div>';
+    });
+  });
+  return rows && '<details class="wk-more"' + (open ? ' open' : '') +
+    '><summary>Other sessions</summary>' + rows + '</details>';
+}
+
+/* The week as a list to tick off, in place of tabs with days on them. */
+function weekHTML(w){
+  return '<div class="week"><div class="wk-head"><b>This week</b><span>' + w.nDone + ' of ' +
+    w.list.length + ' done</span></div>' +
+    '<div class="pw-progress" aria-hidden="true">' + w.list.map(function(x, i){
+      return '<i' + (i < w.nDone ? ' class="on"' : '') + '></i>';
+    }).join("") + '</div>' +
+    w.list.map(function(x){
+      var s = x.data;
+      return '<div class="wk-row' + (x.done ? " done" : "") + '">' +
+        '<button type="button" class="wk-pick" data-wk="' + esc(x.key) + '" data-loc="' + esc(x.loc) +
+          '" aria-pressed="' + (state.sess === x.key) + '"><b>' + esc(s.title) + '</b><span>' +
+          (x.done ? "Done" : PW.size(s) +
+            (w.next && w.next.id === x.id ? " · next" : "")) + '</span></button>' +
+        '<button type="button" class="wk-tick" data-wkdone="' + esc(x.id) + '" aria-pressed="' + x.done +
+          '" aria-label="Done this week: ' + esc(s.title) + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>';
+    }).join("") +
+    (w.next && w.yesterday && !w.today
+      ? '<p class="wk-hint">You trained yesterday. A day in between is better, but it is your call.</p>' : '') +
+    (!w.next ? '<p class="wk-hint">All done. The list starts again on Monday.</p>' : '') +
+    othersHTML() + '</div>';
 }
 
 function profileHTML(){

@@ -1,15 +1,15 @@
 /* Pairwell service worker.
    Update rule: bump CACHE whenever files have changed. */
 
-const CACHE = "hub-v115";
+const CACHE = "hub-v116";
 
 const SHELL = [
   "./",
   "./index.html",
   /* Stamped by the build with a content hash; the pages request these exact
      URLs, so the cache key matches. Bare "./app.css" would never be hit. */
-  "./app.css?v=43435c14",
-  "./app.js?v=3f8263a7",
+  "./app.css?v=1b0282a8",
+  "./app.js?v=f275a903",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

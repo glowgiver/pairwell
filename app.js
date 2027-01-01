@@ -130,7 +130,7 @@
       path: '<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>' },
     { id: "kitchen", label: "Kitchen", href: "kitchen/", accent: "var(--food)",
       path: '<path d="M5 4v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4"/><path d="M7 13v7"/><path d="M17 20V4c-1.7.8-2.5 2.7-2.5 5s.8 3.8 2.5 4"/>' },
-    { id: "style", label: "Style", href: "style/", accent: "var(--style)",
+    { id: "style", label: "Style", href: "style/", accent: "var(--style)", only: "philipp",
       path: '<path d="M8 4h8l2 3-4 2 1 11H7l1-11-4-2Z"/><path d="M9 4a3 3 0 0 0 6 0"/>' }
   ];
 
@@ -148,11 +148,20 @@
          an explicit link to this page rather than an empty href. */
       var url = base + t.href || "./";
       return '<a href="' + url + '" style="--tab:' + t.accent + '"' +
+        (t.only ? ' data-only="' + t.only + '"' : '') +
         (here ? ' aria-current="page"' : '') + '>' +
         '<svg viewBox="0 0 24 24" aria-hidden="true">' + t.path + '</svg>' +
         '<span>' + t.label + '</span></a>';
     }).join("");
     document.body.appendChild(nav);
+    /* A module only one of them has data for is no tab for the other. */
+    function fit() {
+      nav.querySelectorAll("[data-only]").forEach(function (a) {
+        a.hidden = a.dataset.only !== get() && !a.hasAttribute("aria-current");
+      });
+    }
+    fit();
+    global.addEventListener("pw:person", fit);
   }
 
 
@@ -256,7 +265,69 @@
     mountStickyBar();
   }
 
+  /* ---- weekly workouts ----------------------------------------------------
+     Sessions marked `weekly` have no day, only "done this week". One date per
+     session; the week starts on Monday and last week's dates simply stop
+     counting, so nothing is ever carried over as a debt. The Workout page
+     writes, the Hub reads. */
+  function isoDay(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function dayBack(n) {
+    var d = new Date();
+    d.setDate(d.getDate() - n);
+    return isoDay(d);
+  }
+  function weekKey(who) { return "hub.workout.week." + who; }
+  /* In memory too, so ticking still works when storage is blocked. */
+  var weekMem = {};
+  function weekDates(who) {
+    try {
+      var v = JSON.parse(localStorage.getItem(weekKey(who)) || "null");
+      if (v && typeof v === "object") return v;
+    } catch (e) {}
+    return weekMem[who] || {};
+  }
+  function markWeek(who, key, on) {
+    var v = weekDates(who);
+    if (on) v[key] = dayBack(0); else delete v[key];
+    weekMem[who] = v;
+    try { localStorage.setItem(weekKey(who), JSON.stringify(v)); } catch (e) {}
+  }
+  /* Every weekly session of one person, and what that means for today. */
+  function week(sessions, who) {
+    var dates = weekDates(who), monday = dayBack((new Date().getDay() + 6) % 7);
+    var list = [];
+    Object.keys(sessions).forEach(function (loc) {
+      var own = sessions[loc][who] || {};
+      Object.keys(own).forEach(function (k) {
+        if (!own[k].weekly) return;
+        /* weekly: 2 is the same session twice, each with its own tick. */
+        for (var n = 1; n <= Number(own[k].weekly); n++) {
+          var key = who + ":" + k, id = key + (n > 1 ? "#" + n : ""), on = dates[id];
+          list.push({ key: key, id: id, loc: loc, data: own[k], done: !!on && on >= monday, today: on === dayBack(0) });
+        }
+      });
+    });
+    return {
+      list: list,
+      nDone: list.filter(function (x) { return x.done; }).length,
+      next: list.filter(function (x) { return !x.done; })[0] || null,
+      today: list.filter(function (x) { return x.today; })[0] || null,
+      yesterday: list.some(function (x) { return dates[x.id] === dayBack(1); })
+    };
+  }
+
+  /* "9 stations", "5 exercises" — or the time, when the machines decide. */
+  function size(s) {
+    var n = s.exercises.length;
+    return n === 1 ? "~" + s.durationMin + " min" : n + (s.circuit ? " stations" : " exercises");
+  }
+
   global.PW = {
+    size: size,
+    week: week,
+    markWeek: markWeek,
     PEOPLE: PEOPLE,
     ORDER: ORDER,
     get: get,
