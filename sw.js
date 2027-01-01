@@ -1,7 +1,7 @@
 /* Pairwell service worker.
    Update rule: bump CACHE whenever files have changed. */
 
-const CACHE = "hub-v117";
+const CACHE = "hub-v118";
 
 const SHELL = [
   "./",
@@ -39,7 +39,7 @@ self.addEventListener("install", (event) => {
     caches.open(CACHE)
       .then((cache) => Promise.all(
         SHELL.map((url) =>
-          cache.add(url).catch((err) => {
+          cache.add(new Request(url, { cache: "reload" })).catch((err) => {
             console.warn("[sw] could not cache", url, err);
           })
         )
@@ -59,7 +59,10 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Fetch: answer from cache immediately, refresh in the background
+// Pages: newest version first, the cached one when offline or after 2.5 s of
+// bad signal. Everything else carries a content hash, so cache first is safe.
+// waitUntil keeps the worker alive until the copy is stored; without it iOS may
+// stop the worker first and the phone stays on an old version.
 self.addEventListener("fetch", (event) => {
   const req = event.request;
 
@@ -67,19 +70,24 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  const page = req.mode === "navigate";
+  const fresh = fetch(req, page ? { cache: "no-cache" } : {}).then((res) => {
+    if (res.status === 200) {
+      const copy = res.clone();
+      event.waitUntil(caches.open(CACHE).then((cache) => cache.put(req, copy)));
+    }
+    return res;
+  });
+  event.waitUntil(fresh.catch(() => {}));
+
   event.respondWith(
     caches.match(req).then((cached) => {
-      const fresh = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-
-      return cached || fresh;
+      if (!cached) return fresh;
+      if (!page) return cached;
+      return Promise.race([
+        fresh.then((res) => (res.status >= 500 ? cached : res)),
+        new Promise((done) => setTimeout(done, 2500, cached)),
+      ]).catch(() => cached);
     })
   );
 });
