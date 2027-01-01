@@ -26,6 +26,12 @@
   --warn:#F4666F;
   --warn-fill:rgba(244,102,111,.14);
 
+  /* Grounds for the colour icons. Decoration only, never behind text. */
+  --tile-warm:#3B2A1C;
+  --tile-green:#1F3529;
+  --tile-rose:#3A2030;
+  --tile-blue:#1D2C4A;
+
   --r:18px;
 
   /* smallest comfortable touch target */
@@ -171,6 +177,7 @@ html,body{margin:0;padding:0}
 
     --warn:#B81622;
     --warn-fill:rgba(184,22,34,.10);
+    --tile-warm:#FBE6CF;--tile-green:#DDF0E3;--tile-rose:#F9DFE6;--tile-blue:#DFE8FA;
   }
 }
 
@@ -194,6 +201,7 @@ html,body{margin:0;padding:0}
 
     --warn:#B81622;
     --warn-fill:rgba(184,22,34,.10);
+    --tile-warm:#FBE6CF;--tile-green:#DDF0E3;--tile-rose:#F9DFE6;--tile-blue:#DFE8FA;
 }
 
 /* ---------- theme toggle ---------------------------------------------------
@@ -250,6 +258,14 @@ ol.steps li, ul.ing li{
   padding:11px 18px;align-items:baseline;
 }
 ol.steps li + li, ul.ing li + li{border-top:1px solid var(--line)}
+
+/* ---------- colour icon on a tinted square, and the progress bar --------- */
+.pw-tile{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:14px;
+  background:var(--tile,var(--tile-blue))}
+.pw-tile svg{width:66%;height:66%;display:block}
+.pw-progress{display:flex;gap:6px}
+.pw-progress i{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.pw-progress i.on{background:var(--accent,var(--skin))}
 
 /* ---------- shared type roles ---------------------------------------------
    Applied by the pages; defined here so all four stay in step. */
