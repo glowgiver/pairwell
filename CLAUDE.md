@@ -472,9 +472,10 @@ git push
 git subtree push --prefix hub origin gh-pages
 ```
 
-Bumping the cache version is what makes both phones pick up the change. The
-fetch strategy is stale-while-revalidate, so a stale phone self-corrects on the
-*next* open — but bump it anyway.
+Pages load network-first: online, every page opened is the newest one; offline
+or after 2.5 s of bad signal the cached copy answers. Assets stay cache-first,
+their URLs carry a content hash. Bump the cache version anyway: it is what
+refreshes the pages a phone has not opened since.
 
 ## Known gaps
 
