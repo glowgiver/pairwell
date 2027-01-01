@@ -282,8 +282,8 @@ ol.steps li + li, ul.ing li + li{border-top:1px solid var(--line)}
 .pw-num{font-family:var(--f-data);font-variant-numeric:tabular-nums}
 
 /* ---------- bottom tab bar -------------------------------------------------
-   Four modules, one tap apart, in the thumb zone. Replaces the round trip
-   through the hub that every lateral move used to cost. */
+   What is opened daily, one tap apart, in the thumb zone; the rest is behind
+   More, as a list with room to read. */
 
 .pw-tabs{
   position:fixed;left:0;right:0;bottom:0;z-index:20;
@@ -300,10 +300,11 @@ ol.steps li + li, ul.ing li + li{border-top:1px solid var(--line)}
   border-top:1px solid var(--line);
 }
 
-.pw-tabs a{
+.pw-tabs > a,.pw-tabs > button{
   flex:1;min-height:58px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   text-decoration:none;color:var(--muted2);
+  padding:0;border:0;background:none;cursor:pointer;
   /* 12px is the one deliberate exception to the 13px floor. iOS ships tab
      labels at 10px; the 22px icon carries the meaning and the whole target is
      58px, so the label is reinforcement rather than the thing you read. */
@@ -312,16 +313,29 @@ ol.steps li + li, ul.ing li + li{border-top:1px solid var(--line)}
   position:relative;
 }
 .pw-tabs a[hidden]{display:none}
-.pw-tabs a svg{
+.pw-tabs svg{
   width:22px;height:22px;stroke:currentColor;fill:none;
   stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
 }
-.pw-tabs a[aria-current="page"]{color:var(--tab)}
-.pw-tabs a[aria-current="page"]::before{
+.pw-tabs a[aria-current="page"],.pw-tabs > .here{color:var(--tab)}
+.pw-tabs > a[aria-current="page"]::before,.pw-tabs > .here::before{
   content:"";position:absolute;top:-1px;left:22%;right:22%;height:2px;
   background:var(--tab);border-radius:0 0 2px 2px;
 }
-.pw-tabs a:focus-visible{outline:2px solid var(--tab);outline-offset:-3px}
+.pw-tabs a:focus-visible,.pw-tabs > button:focus-visible{outline:2px solid var(--tab,var(--text));outline-offset:-3px}
+
+.pw-more{
+  position:fixed;inset:auto 12px calc(var(--bar) + 8px) auto;
+  margin:0;padding:6px;min-width:200px;
+  background:var(--bg);color:var(--text);
+  border:1px solid var(--line);border-radius:16px;
+}
+.pw-more a{
+  display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;
+  font-family:var(--f-ui);font-size:16px;font-weight:600;
+  color:var(--text);text-decoration:none;
+}
+.pw-more svg{color:var(--tab)}
 
 /* every page reserves room so the bar never covers the last card */
 body{padding-bottom:calc(var(--bar) + 22px)}

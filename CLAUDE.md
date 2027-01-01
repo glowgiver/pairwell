@@ -180,6 +180,9 @@ Rules learned the hard way:
 - **Type floor.** 13px for secondary, 15px+ for anything actionable. All five
   pages hold this. The single exception is the bottom-bar labels at 12px, where
   the 22px icon carries the meaning and the target is 58px.
+- **The bar holds what is opened daily:** Today, Workout, Kitchen. Skincare, Hair
+  and Style sit behind More (`more: true` in `TABS`, `hub/app.js`); Home still
+  links Skincare and Hair when they are due. Decided 2027-01-01.
 - **Contrast.** Everything clears WCAG AA (4.5:1) against its *composited*
   background. Note the trap: white on `--skin` / `--hair` / `--train` / `--food`
   fails (1.78–3.24) — those accents are built to carry dark text. Filled chips
