@@ -695,7 +695,7 @@
       "eveningRule": "after 20:00 Zone 1 only (under 100 bpm) — Zone 2 late disrupts sleep"
     },
     "stepTarget": {
-      "current": "7000-11000/day through early September, ~4000 while ill",
+      "current": "7000-11000/day through early September",
       "goal": 7000,
       "parkingHack": "park on the residential street before the destination rather than the lot — about a 5 min walk each way, same spot every time, no detour. ~1800 steps round trip, ~9000/week",
       "badWeather": "park in the lot — no penalty rule",
