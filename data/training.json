@@ -32,78 +32,41 @@
   "weeklyRhythm": {
     "philipp": [
       {
-        "day": "Mon",
-        "what": "milon Q circuit",
-        "type": "training"
+        "day": "3 ×",
+        "what": "milon Q, EGYM, Rayofi — any day, in any order",
+        "type": "flex"
       },
       {
-        "day": "Tue",
-        "what": "Easy walk · optional",
-        "type": "move"
-      },
-      {
-        "day": "Wed",
+        "day": "1 ×",
         "what": "Pad · Zone 2",
-        "type": "move"
+        "type": "flex"
       },
       {
-        "day": "Thu",
+        "day": "Else",
         "what": "Easy walk · optional",
-        "type": "move"
-      },
-      {
-        "day": "Fri",
-        "what": "EGYM circuit",
-        "type": "training"
-      },
-      {
-        "day": "Sat",
-        "what": "Walk",
-        "type": "move"
-      },
-      {
-        "day": "Sun",
-        "what": "Easy walk · optional",
-        "type": "move"
+        "type": "flex"
       }
     ],
     "eunice": [
       {
-        "day": "Mon",
-        "what": "Gym solo",
-        "type": "training"
+        "day": "1 ×",
+        "what": "eGym",
+        "type": "flex"
       },
       {
-        "day": "Tue",
+        "day": "1 ×",
+        "what": "Rayofi Session",
+        "type": "flex"
+      },
+      {
+        "day": "2 ×",
+        "what": "Evening Swap · Rayofi + walk",
+        "type": "flex"
+      },
+      {
+        "day": "Else",
         "what": "Rest",
-        "type": "rest"
-      },
-      {
-        "day": "Wed",
-        "what": "Evening swap · Rayofi + walk",
-        "type": "training",
-        "light": true
-      },
-      {
-        "day": "Thu",
-        "what": "Evening swap · Rayofi + walk",
-        "type": "training",
-        "light": true
-      },
-      {
-        "day": "Fri",
-        "what": "Rayofi",
-        "type": "training"
-      },
-      {
-        "day": "Sat",
-        "what": "Rest",
-        "type": "rest"
-      },
-      {
-        "day": "Sun",
-        "what": "Rest",
-        "type": "rest"
+        "type": "flex"
       }
     ]
   },
@@ -134,158 +97,92 @@
       "philipp": {
         "milon": {
           "title": "milon Q Circuit",
-          "day": "Monday",
+          "day": "Any day",
           "focus": "full body · 8 stations · 2 rounds",
           "circuit": true,
-          "note": "One set per machine, then walk the whole circle again. Stop each set with about three clean reps left.",
+          "note": "Two rounds, one set per machine. Stop each set with about three clean reps left.",
           "exercises": [
             {
-              "name": "Leg Press",
-              "focus": "g",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "name": "Leg Press"
             },
             {
-              "name": "Seated Row",
-              "focus": "a",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "name": "Seated Row"
             },
             {
-              "name": "Chest Press",
-              "focus": "a",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "name": "Chest Press"
             },
             {
-              "name": "Lat Pulldown",
-              "focus": "a",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "name": "Lat Pulldown"
             },
             {
-              "name": "Shoulder Press",
-              "focus": "a",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "name": "Shoulder Press"
             },
             {
               "name": "Abductor",
-              "focus": "g",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {},
               "cue": "Knees press outward."
             },
             {
-              "name": "Back Extension",
-              "focus": "c",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "name": "Back Extension"
             },
             {
-              "name": "Abdominals",
-              "focus": "c",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "name": "Abdominals"
             }
-          ]
+          ],
+          "weekly": true
         },
         "egym": {
           "title": "EGYM Circuit",
-          "day": "Friday",
+          "day": "Any day",
           "focus": "full body · 9 stations · 2 rounds",
           "circuit": true,
-          "note": "One set per machine, then walk the whole circle again. Stop each set with about three clean reps left.",
+          "note": "Two rounds, one set per machine. Stop each set with about three clean reps left.",
           "exercises": [
             {
               "name": "Leg Press",
-              "ref": "M9",
-              "focus": "g",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "ref": "M9"
             },
             {
               "name": "Chest Press",
-              "ref": "M5",
-              "focus": "a",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "ref": "M5"
             },
             {
               "name": "Seated Row",
-              "ref": "M6",
-              "focus": "a",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "ref": "M6"
             },
             {
               "name": "Shoulder Press",
-              "ref": "M17",
-              "focus": "a",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "ref": "M17"
             },
             {
               "name": "Lat Pulldown",
-              "ref": "M7",
-              "focus": "a",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "ref": "M7"
             },
             {
               "name": "Abdominals",
-              "ref": "M2",
-              "focus": "c",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "ref": "M2"
             },
             {
               "name": "Back Extension",
-              "ref": "M3",
-              "focus": "c",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "ref": "M3"
             },
             {
               "name": "Squat",
-              "ref": "M20",
-              "focus": "g",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "ref": "M20"
             },
             {
               "name": "Hip Thrust",
-              "ref": "M19",
-              "focus": "g",
-              "tier": "primary",
-              "sets": 2,
-              "extras": {}
+              "ref": "M19"
             }
-          ]
+          ],
+          "weekly": true
         }
       },
       "eunice": {
         "solo": {
           "title": "eGym",
-          "day": "Monday · solo",
+          "day": "Any day",
           "focus": "full body — eGym sets the resistance",
-          "note": "Always eGym on Mondays. The machines pick and adjust resistance themselves, so there's nothing to plan a load, set count or RIR for here.",
+          "note": "The machines pick and adjust the resistance, so there is nothing to plan here.",
           "exercises": [
             {
               "name": "eGym",
@@ -296,15 +193,127 @@
               "cue": "Whatever the eGym circuit is that day — machine-guided, full body."
             }
           ],
-          "durationMin": 30
+          "durationMin": 30,
+          "weekly": true,
+          "circuit": true
         }
       }
     },
     "home": {
+      "philipp": {
+        "complement": {
+          "title": "Rayofi Complement",
+          "day": "Any day",
+          "focus": "rear delt · side delt · triceps · hamstrings · core · forearms",
+          "note": "Start this one when you are ready for cables. Fills what the two circuits leave out. Start light; once 12 reps feel easy, go up 1-2 kg.",
+          "exercises": [
+            {
+              "name": "Rayofi Reverse Fly (one arm)",
+              "ref": "rear delt",
+              "focus": "a",
+              "tier": "primary",
+              "sets": 2,
+              "reps": "8-12/side",
+              "extras": {
+                "rir": "RIR 2-3",
+                "rest": "60s",
+                "load": "3 kg · start"
+              },
+              "cue": "Anchor at chest height, stand side-on to the door. Arm almost straight, sweep it out and back, slow on the return. Left then right back to back, then pause. Build towards 4-6 kg."
+            },
+            {
+              "name": "Rayofi Lateral Raise (one arm)",
+              "ref": "side delt",
+              "focus": "a",
+              "tier": "primary",
+              "sets": 2,
+              "reps": "10-12/side",
+              "extras": {
+                "rir": "RIR 2-3",
+                "rest": "60s",
+                "load": "3 kg · start"
+              },
+              "cue": "Stand on the Rayofi base. Lead with the elbow to shoulder height, neck relaxed. Left then right back to back, then pause. Build towards 5 kg."
+            },
+            {
+              "name": "Rayofi Triceps Pushdown",
+              "ref": "triceps",
+              "focus": "a",
+              "tier": "primary",
+              "sets": 2,
+              "reps": "8-12",
+              "extras": {
+                "rir": "RIR 2-3",
+                "rest": "60s",
+                "load": "8 kg · start"
+              },
+              "cue": "Anchor at the top of the door. Elbows stay at your sides, push down until the arms are straight. The video shows one arm; here both hands work together, two handles on the one cable. Build towards 12-15 kg."
+            },
+            {
+              "name": "Rayofi Ankle-Strap Hamstring Curl",
+              "ref": "hamstrings",
+              "focus": "g",
+              "tier": "primary",
+              "sets": 2,
+              "reps": "8-12/side",
+              "extras": {
+                "rir": "RIR 2-3",
+                "rest": "60s",
+                "load": "5 kg · start"
+              },
+              "cue": "Ankle strap on, anchor at the bottom of the door, face the door and hold on to it. Curl the heel towards the glute, lower slowly. Build towards 8-12 kg."
+            },
+            {
+              "name": "Rayofi Pallof Press",
+              "ref": "core, anti-rotation",
+              "focus": "c",
+              "tier": "primary",
+              "sets": 2,
+              "reps": "8/side",
+              "extras": {
+                "rir": "RIR 2-3",
+                "rest": "60s",
+                "load": "5 kg · start"
+              },
+              "cue": "Anchor at chest height, stand side-on to the door, both hands on one handle. Press straight out, hold 3s without letting it turn you, bring it back. Then the other side. Build towards 8-10 kg."
+            },
+            {
+              "name": "Rayofi Reverse Curl",
+              "ref": "forearms, top side",
+              "focus": "a",
+              "tier": "primary",
+              "sets": 2,
+              "reps": "10-12",
+              "extras": {
+                "rir": "RIR 2-3",
+                "rest": "60s",
+                "load": "5 kg · start"
+              },
+              "cue": "Stand on the Rayofi base with one foot, palms facing down. Elbows stay at your sides, curl up, lower slowly. The video shows one arm; here both hands work together, two handles on the one cable. Build towards 8-10 kg."
+            },
+            {
+              "name": "Rayofi Wrist Curl",
+              "ref": "forearms, underside",
+              "focus": "a",
+              "tier": "primary",
+              "sets": 2,
+              "reps": "10-15",
+              "extras": {
+                "rir": "RIR 2-3",
+                "rest": "60s",
+                "load": "3 kg · start"
+              },
+              "cue": "Sit, Rayofi base under one foot, forearms on your thighs, palms up. Move only the wrists, slowly. If 3 kg is too heavy, skip it. The video shows one arm; here both hands work together, two handles on the one cable. Build towards 5-8 kg."
+            }
+          ],
+          "durationMin": 28,
+          "weekly": true
+        }
+      },
       "eunice": {
         "fri": {
           "title": "Rayofi Session",
-          "day": "Friday",
+          "day": "Any day",
           "focus": "glutes · back · shoulders",
           "note": "Five exercises on the Rayofi.",
           "exercises": [
@@ -370,13 +379,14 @@
               "cue": "One handle, one Rayofi — anchor high via the door anchor, kneel, pull one elbow down and out, squeeze the lat. Left then right back to back — the other side is the rest. Pause only after both, not between sides."
             }
           ],
-          "durationMin": 33
+          "durationMin": 33,
+          "weekly": true
         },
         "rain": {
           "title": "Full Body — Rayofi",
-          "day": "Home · rain stand-in for Monday",
+          "day": "Instead of eGym",
           "focus": "glutes first, then back and shoulder",
-          "note": "Home stand-in for your Monday eGym day. Seven exercises, glutes first. Short on time? Hip thrust and pulldown are the session.",
+          "note": "Home stand-in for eGym. Seven exercises, glutes first. Short on time? Hip thrust and pulldown are the session.",
           "exercises": [
             {
               "name": "Rayofi Hip Thrust",
@@ -472,7 +482,7 @@
         },
         "evening": {
           "title": "Evening Swap",
-          "day": "Wednesday & Thursday evening",
+          "day": "Any evening",
           "focus": "glutes · lat · side delt",
           "note": "Short on energy? The first two are the session — the third is a bonus.",
           "exercises": [
@@ -516,13 +526,14 @@
               "cue": "Lead with the elbow — the shoulder that makes the waist look narrower. Left then right back to back."
             }
           ],
-          "durationMin": 15
+          "durationMin": 15,
+          "weekly": 2
         },
         "optional": {
           "title": "Optional Extras",
-          "day": "Any free solo morning — not scheduled",
+          "day": "Any free morning",
           "focus": "glute accessories · shoulder health · low fatigue cost",
-          "note": "Optional — for a free morning outside Monday and Friday. Light and short so it never eats into recovery. Skip freely; nothing depends on it.",
+          "note": "Optional — light and short so it never eats into recovery. Skip freely; nothing depends on it.",
           "exercises": [
             {
               "name": "Rayofi Hip Thrust",
@@ -680,7 +691,7 @@
       "note": "at 4 km/h lands around ~100 bpm — Zone 1, too low",
       "appleWatchSetup": "Workout → Indoor Walk → ... → Heart Rate → Range 106-124 bpm, vibrates on drift",
       "duration": "20-30 min",
-      "schedule": "Wed",
+      "schedule": "once a week",
       "eveningRule": "after 20:00 Zone 1 only (under 100 bpm) — Zone 2 late disrupts sleep"
     },
     "stepTarget": {
@@ -694,8 +705,8 @@
   },
   "progression": {
     "philipp": {
-      "method": "two circuits a week, two rounds each",
-      "primaryRule": "One set per station per round. Stop with about three clean reps left. Choose weights separately for milon Q and EGYM — the numbers do not compare.",
+      "method": "three workouts a week, on whichever days fit",
+      "primaryRule": "Circuits: one set per station per round. Stop with about three clean reps left. Choose weights separately for milon Q and EGYM — the numbers do not compare.",
       "deload": "every 6-8 weeks, 1 light week at ~60%. Err earlier if sleep or appetite go off — cortisol is the enemy of muscle retention."
     },
     "eunice": {
@@ -708,13 +719,13 @@
   },
   "_gaps": [
     "Sessions still duplicate exercise objects instead of referencing exercises.json by id",
-    "Eunice's Monday is recorded as 'eGym' with no station list, because the machines pick and progress the resistance themselves. Nothing about that session is trackable here, by design.",
+    "Eunice's gym session is recorded as 'eGym' with no station list, because the machines pick and progress the resistance themselves. Nothing about that session is trackable here, by design.",
     "No loads for the two circuits, and no duration: both wait for a real visit."
   ],
   "_why": {
     "fullBodyNotSplit": "At 2-3 sessions a week a push/pull split hits each muscle roughly once, which is the worst of both worlds. That is the whole reason the split was dropped in September 2026 — not that the old sessions were badly written.",
     "oneRayofi": "They own exactly one Rayofi Go-Tone Pro. Anything that would be a wide-bar two-hand pull at the gym goes one arm at a time, with per-side rep counts; the rear delt pull-apart is the exception, which is what the second cable handle is for. When both train at once they take turns and the rest period is the swap. Every load is marked '· start' because none of them has been measured on the device — see rayofiStartingLoads for where each number came from. The 30 kg ceiling only realistically bites on his one-arm lat pulldown. UPDATE 2026-11-08: the row is two-handed now (both handles on the one cable); only the pulldown and the lateral raise are still one arm at a time. See twoHandedRow.",
-    "eunicesMonday": "eGym, always, and recorded as a single line rather than a station list: the machines pick and progress their own resistance, so there is nothing here to plan a load or a set count for. Reconstructing it as individual exercises would be invention.",
+    "eunicesMonday": "Since 2027-01-01 her week has no fixed days either: the same four sessions, ticked off. eGym is recorded as a single line rather than a station list: the machines pick and progress their own resistance, so there is nothing here to plan a load or a set count for. Reconstructing it as individual exercises would be invention.",
     "rayofiStartingLoads": "Now written into the sessions rather than kept here, because a number he cannot see while standing at the device is no use. Philipp's are derived from his MacroFactor workout log (Aug 2026 cable sets): lateral raise 5 kg transfers directly since it was already logged single-arm; row and pulldown are roughly 55% of his two-handed loads; face pull 10 kg and crunch 20 kg transfer near enough; biceps curl 7 kg is half of the 15 kg he did two-armed on a straight bar. Eunice has no workout export, so hers are conservative guesses to climb from, not derived. Everything is marked '· start' and should be replaced with real numbers after the first session. The stack figures they came from are not force at the handle, which is what the Rayofi reads.",
     "sessionLength": "First real Rayofi session ran 70 minutes and four exercises still went undone, against a 45-60 minute target. Cause was the single-arm work: three exercises at three sets a side is 18 of the 32 bouts, and the implied pattern was left, rest, right, rest. Two fixes, no volume cut. Sides now run back to back with one rest after the pair, which removes about twelve minutes and actually gives each arm more recovery, not less. And the order is grouped by anchor height rather than by muscle priority, because on a single unit each re-anchor costs what walking to the next station costs at a gym — roughly three anchor changes now instead of seven. Realistic result is 50-55 minutes, not the 44 first estimated: that figure undercounted the rests on the single-arm sets. A second Rayofi would allow genuinely two-handed pulls, but on one motor both hands share the same 30 kg, so going two-handed would halve the load per arm exactly where he is closest to the ceiling.",
     "timePoorDesign": "Cut on 2026-09-09 after the first real Rayofi session ran 70 minutes against a 45-60 target and four exercises went undone anyway — he had already voted with his feet on which ones were expendable. The rule applied: at two or three sessions a week the maintenance tier is what gets bought back as time. Triceps and the light squat go because the chest press and the gym leg press already cover them; core holds go because they are the one thing that genuinely can be done outside a session. What survives is the four taper drivers, one press, one posterior movement. Anything that needs no anchor now runs inside another exercise's rest rather than owning a slot. Each session also names its own minimum — the first two or three exercises — so a collapsed week still produces the part that matters instead of nothing.",
@@ -726,6 +737,6 @@
     "gymTrim": "2026-11-01. His idea: give the non-gym days a job so the gym days stay short. Weekly sets are moved, not dropped. Gym 9 -> 6 exercises, ~58 -> ~46 min: Rear Delt Fly gone (the Rayofi pull-apart does it at the evening swap and on Friday), Triceps Pushdown gone (the press loads the triceps), Hollow Hold moved to the evening (no equipment), Lateral Raise 3 -> 2 sets (4 more a week at home). Kept: lat pulldown, chest press, row, hip thrust, leg press -- the heavy work the Rayofi's 30 kg cannot replace, and what holds muscle while the focus is fat loss. Biceps curl removed from both people's Optional Extras: rows and pulldowns already train it, and for an athletic-lean, not-bodybuilder look more arm is the wrong direction. REVISIT when he is clearly leaner: add 1-2 sets of arm work if the arms look flat, and give the legs a little more than maintenance so the body does not read top-heavy. Eunice's gym is eGym and untouched. The evenings must actually happen for this to work; if they are skipped, the gym has lost the sets. No body-composition figure belongs here: this file ships to a public site.",
     "twoHandedRow": "2026-11-08. He asked to do pulls with both hands to save time and confirmed he can pull with two handles on the one cable. Row is now two-handed everywhere (home, Friday, travel). The saving is smaller than it sounds, about 1-2 min per exercise, because sides already ran back to back with one rest after the pair. Loads are doubled (12 -> 24, 8 -> 16 kg), assuming the cable force splits evenly across the two handles -- an assumption, not measured; they are still '- start'. Lat pulldown stays one arm: his 20 kg per arm would be 40 kg on one cable, over the 30 kg ceiling. Eunice's pulldown (10 -> 20 kg) would fit, but Friday shares the exercise and his load blocks it, so it stays one arm for both. Lateral raise stays one arm: two handles on one cable pull the same way, a side raise needs two directions. The demo video (Rayofi's bent-over row with the door attachment) is kept as the demo.",
     "rayofiComplement": "2027-01-01. One weekly Rayofi session beside two gym machine circuits, covering what those leave out. Loads are estimates, none measured on the device: lateral raise, triceps and reverse curl lean on the 2026 workout log, the rest are guesses. Demo videos checked against their still frames, not watched in full; the triceps, reverse curl and forearm ones show one arm.",
-    "circuits": "2027-01-01: Philipp trains two machine circuits a week and no cable or Rayofi sessions. Station order is confirmed by him; no loads are recorded because none were given. Monday and Friday are an example spacing, not fixed days. The Rayofi sessions are Eunice's alone now; Friday and travel used to be shared."
+    "circuits": "2027-01-01: Philipp trains two machine circuits a week plus one Rayofi complement, ticked off a weekly list with no fixed days (weekly: true). Moving sessions between days was considered and rejected: every move is a decision, and a missed day reads as failure. File order is the suggested order, so the Rayofi comes last. Circuit loads are unrecorded because none were given. The other Rayofi sessions are Eunice's alone now; Friday and travel used to be shared."
   }
 }

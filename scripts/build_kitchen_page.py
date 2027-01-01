@@ -41,6 +41,22 @@ def strip_body(profiles):
     out.pop("_bodyNote", None)
     return out
 
+# The walk through the shop. An ingredient's role decides; these are the exceptions.
+AISLES = ["Vegetables & fruit", "Meat & fish", "Chilled", "Pantry", "Frozen"]
+_AISLE_BY_ROLE = {"veg": 0, "protein": 1}
+_AISLE_BY_FOOD = {
+    0: "knoblauch ingwer chili zitronengras banane apfel",
+    2: "tofu tempeh eier eiklar magerquark skyr huettenkaese ehrmann_pudding feta parmesan sahne butter proteinmilch",
+    3: "whey getrocknete_tomaten",
+    4: "edamame blattspinat beeren_tk garnelen",
+}
+
+def aisle(fid, food):
+    for n, ids in _AISLE_BY_FOOD.items():
+        if fid in ids.split():
+            return n
+    return _AISLE_BY_ROLE.get(food.get("role"), 3)
+
 def strip_buildonly(kitchen):
     """topUps is for adapt_recipe.py, not for the browser.
 
@@ -193,6 +209,8 @@ data = {
     "kitchen": strip_buildonly(json.load(open(KITCHEN, encoding="utf-8"))),
     "profiles": strip_body(json.load(open(PROFILES, encoding="utf-8"))),
     "recipes": _recipes,
+    "foodAisles": dict((k, aisle(k, v)) for k, v in _foods.items()),
+    "aisles": AISLES,
     "foodNames": dict((k, v["name"]) for k, v in _foods.items()),
     "dishIcons": _dish_icons(),
     "icons": icon_set("food"),
@@ -496,6 +514,18 @@ __NOTICE__ -->
      The whole row is the button. In a shop the phone is held one-handed
      and the other hand is full. */
   ul.ing li.shop{padding:0;display:block}
+  ul.ing li.aisle{display:block;padding:16px 18px 6px;font-size:14px;font-weight:600;color:var(--muted)}
+  .left{margin:0 0 14px;font-size:16px;line-height:1.5}
+  .left b{font-variant-numeric:tabular-nums}
+  .share{display:block;width:100%;min-height:var(--tap);margin:-12px 0 24px;border-radius:12px;
+    border:1px solid var(--line);background:none;color:var(--text);font:600 15px var(--f-ui);cursor:pointer}
+  .share:focus-visible,.paste input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .paste{margin:0 0 16px;border:0}
+  .paste input{width:100%;min-height:var(--tap);padding:0 14px;border-radius:12px;font-size:16px;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--text)}
+  .offer{padding:16px 18px}
+  .offer p{margin:0 0 12px;font-size:16px;line-height:1.5}
+  .offer .next,.offer .share{margin:0 0 10px}
   .shoptick{
     width:100%;min-height:var(--tap);
     display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;
@@ -1241,10 +1271,15 @@ function shoppingListHTML(){
      whole row is the target, not a 20 px box, and the state survives the
      screen locking between aisles. */
   var got = loadGot();
-  var rows = Object.keys(totals).sort(function(a,b2){ return totals[b2] - totals[a]; })
+  var aisle = null;
+  var rows = Object.keys(totals).sort(function(a,b2){
+      return D.foodAisles[a] - D.foodAisles[b2] || totals[b2] - totals[a];
+    })
     .map(function(fid){
       var on = got.indexOf(fid) !== -1;
-      return '<li class="shop' + (on ? ' got' : '') + '">' +
+      var head = D.foodAisles[fid] === aisle ? '' :
+        '<li class="aisle">' + esc(D.aisles[aisle = D.foodAisles[fid]]) + '</li>';
+      return head + '<li class="shop' + (on ? ' got' : '') + '">' +
         '<button type="button" class="shoptick" data-food="' + esc(fid) + '" ' +
         'aria-pressed="' + on + '">' +
         '<span class="box" aria-hidden="true"></span>' +
@@ -1407,7 +1442,54 @@ function plannerHTML(){
   if(!dinner) return slotHTML("dinner") + slotHTML("lunch");
   return slotHTML("lunch") + slotHTML("dinner") + lengthFlagHTML() +
     '<button type="button" class="next" data-goto="shop">Go to the shopping list</button>' +
-    snackSlotHTML();
+    '<button type="button" class="share" id="share">Share this plan</button>' +
+    leftHTML() + snackSlotHTML();
+}
+
+/* What the fixed parts of the day leave open. A number, not a verdict. */
+function leftHTML(){
+  var who = PW.get(), p = D.profiles.people[who];
+  var kcal = p.dailyTargets.calories - p.fixedBreakfast.calories;
+  var prot = p.dailyTargets.proteinG - p.fixedBreakfast.proteinG;
+  ["lunch", "dinner"].forEach(function(s){
+    var r = recipeById(pickedSlot(s)), pl = plateFor(r, blocksFor(r, who));
+    kcal -= pl.kcal; prot -= pl.p;
+  });
+  pickedSnacks(who).forEach(function(id){
+    var c = (recipeById(id) || {}).computed || {};
+    kcal -= c.calories || 0; prot -= c.proteinG || 0;
+  });
+  return '<p class="left">' + (kcal < 25 ? 'Nothing left for snacks today.'
+    : 'Left for snacks: <b>' + n0(kcal) + ' kcal</b>' +
+      (prot >= 1 ? ' &middot; <b>' + n0(prot) + ' g</b> protein' : '')) + '</p>';
+}
+
+/* ---- sharing the plan ---------------------------------------------------
+   Two phones, no server: the two dish ids travel in a link's fragment, which
+   is never sent to the host. iOS opens links in Safari, whose storage is not
+   the home-screen app's, so the same link can also be pasted here. */
+var OFFER = null, offerBad = false;
+function readOffer(text){
+  var m = /plan=([^,&\\s]+),([^,&\\s]+)/.exec(text || "");
+  if(!m) return null;
+  var ids = mirrorRecipes().map(function(r){ return r.id; });
+  return ids.indexOf(m[1]) !== -1 && ids.indexOf(m[2]) !== -1 ? { lunch:m[1], dinner:m[2] } : null;
+}
+function offerHTML(){
+  if(OFFER) return '<div class="card offer"><p>Shared plan: <b>' + esc(recipeById(OFFER.lunch).title) +
+    '</b> and <b>' + esc(recipeById(OFFER.dinner).title) + '</b></p>' +
+    '<button type="button" class="next" data-offer="yes">Use this plan</button>' +
+    '<button type="button" class="share" data-offer="no">Keep mine</button></div>';
+  return '<details class="paste"' + (offerBad ? ' open' : '') + '><summary>Got a shared plan?</summary>' +
+    '<input id="paste" type="text" autocomplete="off" placeholder="Paste the link here" aria-label="Paste a shared plan link">' +
+    (offerBad ? '<p class="left" role="status">That link holds no plan this app knows.</p>' : '') + '</details>';
+}
+function sharePlan(btn){
+  var url = location.origin + location.pathname + "#plan=" + PLAN.lunch + "," + PLAN.dinner;
+  if(navigator.share){ navigator.share({ title:"Pairwell plan", url:url }).catch(function(){}); return; }
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+    .then(function(){ btn.textContent = "Link copied"; })
+    .catch(function(){ window.prompt("Copy this link", url); });
 }
 
 function recipesHTML(who){
@@ -1450,7 +1532,9 @@ function recipesHTML(who){
 /* The dish actually being cooked, spelled out. Until now the method for your
    picked dish sat collapsed inside a list of twenty other dishes, while the
    page gave three full cards to the carb base nobody has to look up. */
-function pickedDetailHTML(open){
+/* One card open at a time; null means "the first dish". */
+var cookOpen = null;
+function pickedDetailHTML(){
   var want = [];
   if(PLAN.lunch && PLAN.lunch === PLAN.dinner){
     want.push({ slot: "Lunch & dinner", id: PLAN.lunch });
@@ -1466,7 +1550,7 @@ function pickedDetailHTML(open){
     want.push({ slot: "Snack", id: id });
   });
 
-  return want.map(function(x){
+  return want.map(function(x, i){
     var r = recipeById(x.id);
     if(!r) return "";
     var ing = (r.ingredients || []).map(function(i){
@@ -1476,9 +1560,8 @@ function pickedDetailHTML(open){
     var steps = (r.steps || []).map(function(st, i){
       return '<li><span class="n">' + (i + 1) + '</span><div class="t">' + esc(st) + '</div></li>';
     }).join("");
-    /* Open on the Cook tab — this is now the page you are standing in front of
-       with the pan, so the dish should not need a tap to appear. */
-    return '<div class="card cookcard"><details' + (open ? ' open' : '') + '><summary>' +
+    return '<div class="card cookcard"><details name="cook" data-cook="' + esc(x.id) + '"' +
+      ((cookOpen === null ? i === 0 : cookOpen === x.id) ? ' open' : '') + '><summary>' +
       '<span class="k">' + esc(x.slot) + '</span>' + dishIcon(r) +
       '<span class="title">' + esc(r.title) + '</span>' +
       '<span class="meta">' + n0(r.servings) + ' serving' + (r.servings === 1 ? '' : 's') + '</span>' +
@@ -1499,27 +1582,19 @@ function render(){
       : TAB === "cook" ? "Cook it, weigh it, split it." : "The same plate for both of you.";
 
   var splitter =
-    '<div class="card"><div class="ch"><span class="k">Split the batch</span>' +
-    '<span class="meta">' + n0(per100.calories) + ' kcal / 100 g</span></div>' +
+    '<div class="card cookcard"><details name="cook" data-cook="split"' + (cookOpen === "split" ? ' open' : '') +
+    '><summary><span class="k">Base block</span><span class="title">Split the batch</span>' +
+    '<span class="meta">' + n0(per100.calories) + ' kcal / 100 g</span></summary>' +
     '<div class="weigh">' +
       '<label for="w">Weigh the pan, minus the pan</label>' +
       '<div class="weigh-row">' +
         '<input id="w" type="number" inputmode="decimal" min="1" step="1" value="' + n0(weight) + '">' +
         '<span class="unit">grams</span>' +
       '</div>' +
-      '<p class="hint">Cooked weight, not raw. Everything below follows from this one number.</p>' +
-    '</div>' + splitHTML() + '</div>';
-
-  /* The data's own note is written for whoever maintains the file. This is the
-     version for whoever is holding the pan. */
-  var estimated = base.yield._status === "ESTIMATED"
-    ? '<div class="flag"><div class="ft">Worth doing once</div><p>' +
-      'These numbers assume the batch comes out at about ' +
-      n0(comp.gramsPerBlock * base.yield.blocks) + ' g. Nobody has weighed one yet. ' +
-      'Next time you cook it, put the real cooked weight in the box above and tell ' +
-      'Claude — being 50 g out shifts every figure here by roughly 6%.' +
-      '</p></div>'
-    : '';
+      '<p class="hint">Cooked weight, not raw.' + (base.yield._status === "ESTIMATED"
+        ? ' ' + n0(comp.gramsPerBlock * base.yield.blocks) + ' g is an estimate: weigh one batch and tell Claude.'
+        : '') + '</p>' +
+    '</div>' + splitHTML() + '</details></div>';
 
   /* The base block is a component cooked the same way every time, so it folds
      like the dishes do rather than occupying twelve hundred pixels between the
@@ -1530,7 +1605,7 @@ function render(){
      is how you end up with half the rice. */
   var bp = blockPlan();
   var nb = bp ? bp.batches : 1;
-  var ing = '<div class="card cookcard"><details><summary>' +
+  var ing = '<div class="card cookcard"><details name="cook" data-cook="ing"' + (cookOpen === "ing" ? ' open' : '') + '><summary>' +
     '<span class="k">Base block</span><span class="title">Ingredients</span>' +
     '<span class="meta">' + (bp ? n0(nb) + ' batch' + (nb === 1 ? '' : 'es') +
       ' &middot; ' + n0(nb * bp.per) + ' blocks' : 'one batch') + '</span></summary>' +
@@ -1545,7 +1620,7 @@ function render(){
              '<div class="amt">' + esc(scaleAmount(i.amount, nb)) + '</div></li>';
     }).join("") + '</ul></details></div>';
 
-  var steps = '<div class="card cookcard"><details><summary>' +
+  var steps = '<div class="card cookcard"><details name="cook" data-cook="method"' + (cookOpen === "method" ? ' open' : '') + '><summary>' +
     '<span class="k">Base block</span><span class="title">Method</span>' +
     '<span class="meta">' + esc(D.kitchen.hardware.device.split(" ").slice(0,2).join(" ")) + '</span></summary>' +
     '<ol class="steps">' + base.steps.map(function(s,i){
@@ -1619,13 +1694,13 @@ function render(){
     body = shoppingListHTML();
   }else if(TAB === "cook"){
     body = basis
-      ? pickedDetailHTML(true) + splitter + estimated + ing + steps
+      ? pickedDetailHTML() + splitter + ing + steps
       : '<div class="card"><div class="ch"><span class="k">Cook</span></div>' +
         '<div class="empty">Nothing picked yet. Choose a lunch and a dinner under ' +
         '<b>Plan</b> and they appear here with their method and their split.</div></div>' +
-        splitter + estimated + ing + steps;
+        splitter + ing + steps;
   }else{
-    body = plannerHTML() + '<details class="more"' + (moreOpen ? ' open' : '') +
+    body = (OFFER ? offerHTML() : '') + plannerHTML() + (OFFER ? '' : offerHTML()) + '<details class="more"' + (moreOpen ? ' open' : '') +
       '><summary>More: top-ups, all recipes, reference</summary>' +
       shortfallHTML() + recipesHTML(PW.get()) + extras + '</details>';
   }
@@ -1638,6 +1713,20 @@ function render(){
 
   var more = document.querySelector(".more");
   if(more) more.addEventListener("toggle", function(){ moreOpen = more.open; });
+
+  var paste = document.getElementById("paste");
+  if(paste) paste.addEventListener("input", function(){
+    if(!paste.value.trim()) return;
+    OFFER = readOffer(paste.value); offerBad = !OFFER;
+    render();
+    if(OFFER) window.scrollTo(0, 0);
+  });
+  document.querySelectorAll("[data-cook]").forEach(function(d){
+    d.addEventListener("toggle", function(){
+      if(d.open) cookOpen = d.dataset.cook;
+      else if(cookOpen === d.dataset.cook) cookOpen = "";
+    });
+  });
 
   var input = document.getElementById("w");
   if(input) input.addEventListener("input", function(){
@@ -1672,6 +1761,7 @@ function setSlot(slot, id){
   else PLAN[slot] = id;
   savePlan(PLAN);
   clearGot();
+  cookOpen = null;
 }
 
 /* Delegated once on the stage, not inside render() — the buttons are replaced
@@ -1694,6 +1784,15 @@ document.getElementById("stage").addEventListener("click", function(ev){
     /* The button is gone; keep the keyboard where the new dishes start. */
     var first = document.querySelectorAll('.dishpick[data-slot="' + showAll + '"]')[SHOWN];
     if(first) first.focus({ preventScroll:true });
+    return;
+  }
+  var sh = ev.target.closest("#share");
+  if(sh){ sharePlan(sh); return; }
+  var of = ev.target.closest("[data-offer]");
+  if(of){
+    if(of.dataset.offer === "yes"){ setSlot("lunch", OFFER.lunch); setSlot("dinner", OFFER.dinner); }
+    OFFER = null;
+    render();
     return;
   }
   var go = ev.target.closest("[data-goto]");
@@ -1733,6 +1832,14 @@ document.getElementById("stage").addEventListener("click", function(ev){
 PW.mountRail();
 PW.mountSwitcher(document.getElementById("switcher"));
 PW.mountTabs("kitchen", "../");
+function takeHash(){
+  OFFER = readOffer(location.hash);
+  if(!OFFER) return;
+  TAB = "plan";
+  history.replaceState(null, "", location.pathname);
+}
+takeHash();
+window.addEventListener("hashchange", function(){ takeHash(); render(); });
 render();
 window.addEventListener("pw:person", render);
 </script>

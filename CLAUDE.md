@@ -36,7 +36,7 @@ data/*.json  --[scripts/build_*.py]-->  hub/**/index.html
 pairwell/
 ├── data/
 │   ├── profiles.json      daily targets, mirror-meal logic
-│   ├── training.json      8 sessions; still holds full exercise objects
+│   ├── training.json      9 sessions; still holds full exercise objects
 │   ├── exercises.json     canonical library — 43 movements, one cue, one demo video
 │   ├── routines.json      skincare (both people, two different shapes) + hair
 │   ├── kitchen.json       standards + Asian Base Block + energyFactors
@@ -151,6 +151,23 @@ from what the Skincare and Workout pages store. Before 12:00 the morning
 routine leads, from 18:00 the evening does, and a missed morning drops out.
 Kitchen asks for lunch, then dinner, then snacks, three dishes at a time.
 Reference material sits behind *More*.
+
+**Weekly workouts** have no day. A session with `weekly: true` is ticked off a
+list that resets on Monday; `PW.week()` in `app.js` is the one place that knows
+what counts as this week. Home offers the next one but never counts it as
+undone. Finishing every set ticks it automatically. A `circuit` has
+no runner at all: the machines count, so it is a station list and one tick.
+Both people have a weekly list. `weekly: 2` is the same session twice, each
+with its own tick; sessions without `weekly` sit under *Other sessions*.
+
+**Skincare shows names, not instructions.** A step's `how` opens on a tap; only
+tonight's active and the waiting step show theirs outright. Inline rules use
+`short`, the full `rule` stays under *All rules*. A weekly device that is a step
+today is logged by that step's tick and leaves the *Weekly check*.
+
+**Sharing a plan** puts two dish ids in a link's fragment, which never reaches
+a server. iOS opens links in Safari, whose storage is not the installed app's,
+so Kitchen also takes the link pasted. Ticks and the freezer count stay local.
 
 **Colour icons** live in `scripts/icons/` and are inlined by `icon_set.py`:
 `food/` is github.com/iconi-to/free-food (MIT, the notice ships in the page),
@@ -308,7 +325,8 @@ did not change: psyllium closes a rounding error and cannot replace a dish.
 
 What was deliberately **kept**: the per-person block dial and snack counts
 (that is how 1900 and 1580 kcal share one plate), the "different lengths"
-warning when two dishes do not last the same days, and everything on the data
+warning when two dishes do not last the same days, one line with the kcal and
+protein left for snacks (a number, not a verdict), and everything on the data
 side — `check_targets.py` and `adapt_recipe.py` still prove the targets are
 reachable and fit a dish to them. Only the page stopped judging.
 

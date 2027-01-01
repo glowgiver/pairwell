@@ -422,7 +422,7 @@ function foodHTML(prof){
     /* Why the number changed: without it, the scale going up reads as failure. */
     (ph ? '<div class="phase"><div class="pt">' + esc(ph.name) + '</div>' +
       '<div class="pm">' + (ph.was == null ? '' : 'was ' + esc(ph.was) + ' kcal · ') +
-      'review ' + esc(ph.reviewOn) + '</div>' +
+      (new Date(ph.reviewOn) < new Date() ? 'review due' : 'review ' + esc(ph.reviewOn)) + '</div>' +
       (ph.expect ? '<details class="why"><summary>What to expect</summary><p>' +
         esc(ph.expect) + '</p></details>' : '') + '</div>' : '') +
     '</details>';
@@ -451,8 +451,27 @@ function render(){
     if(due.length > 1) hair.sub += " · plus " + due[1].t.title.toLowerCase();
   }
 
-  var tr = trainingToday(who, day);
-  if(tr){
+  var week = PW.week(D.training.sessions, who);
+  var tr = week.list.length ? null : trainingToday(who, day);
+  if(week.list.length){
+    /* No fixed day, so an untrained day is not an unfinished one: the next
+       workout is offered but only counts once it is done. */
+    var w = week.today || week.next, count = week.nDone + " of " + week.list.length + " this week";
+    training = { href:"workout/", accent:"var(--train)", flex:true, done:!!week.today };
+    if(!w){
+      training.rest = true; training.title = "Workouts done for this week"; training.meta = "";
+    } else {
+      training.title = w.data.title;
+      training.sub = count;
+      training.meta = "any day";
+      if(w.data.circuit) training.btn = "Open";
+      training.info = PW.size(w.data);
+      if(!week.today && week.yesterday){
+        training.rest = true; training.title = "Workout: better tomorrow";
+        training.sub = count + " · trained yesterday"; training.meta = "";
+      }
+    }
+  } else if(tr){
     training = { href:"workout/", accent:"var(--train)" };
     if(tr.rest || !tr.session){
       training.rest = true;
@@ -462,7 +481,7 @@ function render(){
       if(!tr.rest) training.sub = "No session recorded for today.";
     } else {
       var s = tr.session;
-      var n = s.exercises.length + (s.circuit ? " stations" : " exercises");
+      var n = PW.size(s);
       training.title = s.title;
       training.sub = tr.loc.charAt(0).toUpperCase() + tr.loc.slice(1) +
         (/together|with /i.test(s.day || "") ? " · together" : "");
@@ -487,8 +506,10 @@ function render(){
     : hour >= 12 ? [hair, training, food, morning, tonight]
     : [morning, hair, training, food, tonight]).filter(Boolean);
 
-  var real = tasks.filter(function(t){ return !t.rest; });
-  var next = real.filter(function(t){ return !t.done; })[0];
+  var next = tasks.filter(function(t){
+    return !t.rest && !t.done && !(t.flex && hour >= 18);
+  })[0];
+  var real = tasks.filter(function(t){ return !t.rest && (!t.flex || t.done); });
   var nDone = real.filter(function(t){ return t.done; }).length;
 
   document.getElementById("date").textContent =

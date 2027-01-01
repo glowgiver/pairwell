@@ -23,27 +23,27 @@
           {
             "step": "Cleanse",
             "product": "CeraVe Hydrating Cream-to-Foam",
-            "how": "Lukewarm water, 20 seconds of gentle massage, rinse fully."
+            "how": "Lukewarm, 20 seconds, rinse fully."
           },
           {
             "step": "Vitamin C",
             "product": "Rohto Melano CC Premium Essence",
-            "how": "3–4 drops · targeted on cheekbones and existing spots."
+            "how": "3–4 drops on cheekbones and spots."
           },
           {
             "step": "Eye area",
             "product": "CeraVe Eye Repair Cream",
-            "how": "Ring finger · small dab per eye · tap along the orbital bone · never rub."
+            "how": "Small dab per eye. Tap with the ring finger, never rub."
           },
           {
             "step": "Moisturizer",
             "product": "Beauty of Joseon Dynasty Cream",
-            "how": "Pea-sized amount, thin layer. Optional: skip on days the T-zone feels oily and go straight to sunscreen."
+            "how": "Pea-sized, thin. Skip if the T-zone feels oily."
           },
           {
             "step": "Sunscreen",
             "product": "Biore UV Aqua Rich (or BoJ Relief Sun)",
-            "how": "Two full finger-lengths · face + neck + ears. Every day, indoor or outdoor."
+            "how": "Two finger-lengths for face, neck and ears. Every day."
           }
         ]
       },
@@ -54,12 +54,12 @@
           {
             "step": "Cleanse",
             "product": "CeraVe Hydrating Cream-to-Foam",
-            "how": "Heavy sunscreen day? Double cleanse — first pass with cleansing oil or micellar, then CeraVe."
+            "how": "After heavy sunscreen: cleansing oil or micellar first."
           },
           {
             "step": "Dry fully",
             "product": null,
-            "how": "Wait 60–90 seconds until the skin is completely dry. Applying actives to damp skin sharply increases irritation.",
+            "how": "Wait 60–90 seconds. Actives only go on fully dry skin.",
             "isWait": true
           },
           {
@@ -70,12 +70,12 @@
           {
             "step": "Hyaluronic acid",
             "product": "The Ordinary Hyaluronic Acid 2% + B5",
-            "how": "On slightly damp skin, then press in gently. Buffers active nights, restores hydration on rest nights."
+            "how": "On slightly damp skin, press in gently."
           },
           {
             "step": "Eye area",
             "product": "Rohto Melano CC Moisture Cream",
-            "how": "Rice-grain per eye · 3 dots along the orbital bone · ring finger · stay 5 mm below the lash line."
+            "how": "Rice-grain per eye, tap with the ring finger. Stay 5 mm below the lash line."
           },
           {
             "step": "Moisturizer",
@@ -87,20 +87,20 @@
       "actives": {
         "adapalene": {
           "name": "Differin Adapalene 0.1% (℞)",
-          "how": "Pea-sized amount. Dot on forehead, both cheeks and chin, spread thin over the whole face. Stay 5 mm from the lash line and mouth corners. Weeks 1–4: wait 20 min before moisturizer, then directly."
+          "how": "Pea-sized, thin over the whole face. Keep 5 mm from the lash line and mouth corners. Weeks 1–4: wait 20 min before moisturizer."
         },
         "bha": {
           "name": "Paula's Choice BHA 2% Liquid",
-          "how": "Soak a cotton pad, swipe over the T-zone (forehead, nose, chin). One pass, no rubbing. Let absorb 30 seconds."
+          "how": "Cotton pad over the T-zone. One pass, no rubbing, 30 seconds to absorb."
         },
         "glycolic": {
           "name": "The Ordinary Glycolic Acid 7% Toner",
-          "how": "Soak a cotton pad, sweep over the full face. Avoid the eye area. One pass. Optional — skip if the skin feels tight."
+          "how": "Cotton pad over the face, one pass. Avoid the eye area. Skip if the skin feels tight."
         },
         "niacinamide": {
           "name": "The Ordinary Niacinamide 10%",
           "optional": true,
-          "how": "Fingertip amount over the whole face. Gentle, no irritation risk. Optional — skipping step 03 entirely on a rest night is always fine."
+          "how": "Fingertip amount over the whole face. Fine to skip."
         }
       },
       "phases": [
@@ -220,13 +220,15 @@
           "id": "no-adapalene-with-acids",
           "title": "Never combine adapalene and acids",
           "rule": "Adapalene together with AHA or BHA in one application massively irritates the skin without boosting results. Always separate nights. To exfoliate the same day: BHA in the morning, adapalene at night — and only when skin is calm.",
-          "critical": true
+          "critical": true,
+          "short": "Separate nights. Same day only as BHA in the morning, adapalene at night, on calm skin."
         },
         {
           "id": "retinoid-needs-spf",
           "title": "Retinoid without SPF is net-negative",
           "rule": "Retinoids temporarily increase UV sensitivity. Without daily sunscreen, new pigmentation forms faster than the retinoid clears old damage. If you are not committed to SPF every day, do not start adapalene.",
-          "critical": true
+          "critical": true,
+          "short": "No daily sunscreen, no adapalene."
         },
         {
           "id": "spf-amount",
@@ -316,13 +318,15 @@
           "appliesTo": [
             "sat"
           ],
-          "critical": true
+          "critical": true,
+          "short": "Once a week at most. Only jowls, lower face and sides of the neck. Never eyes, lips, jawbone edge or the centre of the neck."
         },
         {
           "id": "no-mix-actives",
           "title": "The no-mix actives rule",
           "rule": "0.2% Retinol must never land on the same night as the Exosome Shot or the Booster Pro Air Shot, and never on a High Focus Shot night. That does not forbid pairing the Exosome Shot with the Booster Pro Air Shot on the same night — only pairing either of them with Retinol or a High Focus Shot.",
-          "critical": true
+          "critical": true,
+          "short": "Never on the same night: Retinol with Exosome Shot, Booster Pro Air Shot or High Focus Shot. High Focus Shot also stays apart from the other two."
         },
         {
           "id": "conductivity",

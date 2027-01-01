@@ -311,6 +311,7 @@ ol.steps li + li, ul.ing li + li{border-top:1px solid var(--line)}
   letter-spacing:.02em;
   position:relative;
 }
+.pw-tabs a[hidden]{display:none}
 .pw-tabs a svg{
   width:22px;height:22px;stroke:currentColor;fill:none;
   stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;

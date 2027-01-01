@@ -135,6 +135,42 @@ html = """<!DOCTYPE html>
   .notice{padding:12px 18px;font-family:var(--f-read);font-size:15px;line-height:1.6;color:var(--muted);border-bottom:1px solid var(--line);background:var(--surface-2)}
   .notice strong{color:var(--text)}
 
+  .week{padding:16px 18px;border-bottom:1px solid var(--line)}
+  .wk-head{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;margin-bottom:10px}
+  .wk-head span{font-size:14px;color:var(--muted)}
+  .wk-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .wk-pick{
+    flex:1;min-width:0;min-height:56px;padding:8px 14px;text-align:left;cursor:pointer;
+    font-family:inherit;color:var(--text);background:var(--surface-2);
+    border:2px solid transparent;border-radius:14px;
+  }
+  .wk-pick b{display:block;font-size:16px;font-weight:600}
+  .wk-pick span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+  .wk-pick[aria-pressed="true"]{border-color:var(--accent)}
+  .wk-row.done .wk-pick b{color:var(--muted)}
+  .wk-tick{
+    flex:none;width:var(--tap);height:var(--tap);border-radius:50%;padding:0;cursor:pointer;
+    border:2px solid var(--muted2);background:none;color:var(--bg);
+    display:grid;place-items:center;
+  }
+  .wk-tick svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;
+    stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .wk-tick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+  .wk-tick[aria-pressed="true"] svg{opacity:1}
+  .wk-pick:focus-visible,.wk-tick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .stations{list-style:none;margin:0;padding:4px 18px 14px}
+  .stations li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .stations li:last-child{border-bottom:0}
+  .stations span{min-width:18px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .stations b{font-size:16.5px;font-weight:600}
+  .stations i{margin-left:auto;font-style:normal;font-size:14px;color:var(--muted)}
+  .wk-more{margin-top:10px}
+  .wk-more summary{min-height:var(--tap);display:flex;align-items:center;font-size:15px;color:var(--muted);cursor:pointer}
+  .wk-more summary::after{content:"";width:8px;height:8px;margin-left:10px;border:solid currentColor;
+    border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+  .wk-more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .wk-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .wk-hint{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
   .sess-tabs{display:flex;border-bottom:1px solid var(--line)}
   .sess-tab{
     flex:1;min-height:var(--tap);padding:9px 6px;text-align:center;cursor:pointer;
@@ -460,6 +496,11 @@ function saveState(){
 /* Which of this person's sessions belongs to today, by its own day label.
    Returns null on a day no session claims — a rest day, or a gap. */
 function todaysKey(list){
+  var w = PW.week(T.sessions, person());
+  if(w.list.length){
+    var want0 = w.next || w.list[0];
+    return list.some(function(s){ return s.key === want0.key; }) ? want0.key : null;
+  }
   var LONG = {Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",
               Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
   var want = LONG[todayKey()].toLowerCase();
@@ -555,19 +596,20 @@ function setsArr(i, n){
 function toggleSet(i, k, nSets, restSec){
   if(!RUN.setsDone) RUN.setsDone = {};
   var a = setsArr(i, nSets);
+  var sess = currentSession(), was = sess && sessionComplete(sess);
   a[k] = !a[k];
   RUN.setsDone[i] = a;
   saveRun();
+  /* Finishing the last set ticks the week; taking it back unticks it. */
+  if(sess && sess.weekly && sessionComplete(sess) !== was) {
+    var mine = PW.week(T.sessions, person()).list.filter(function(x){ return x.key === state.sess; });
+    var hit = mine.filter(function(x){ return x.today; })[0] ||
+      (was ? null : mine.filter(function(x){ return !x.done; })[0]);
+    if(hit) PW.markWeek(person(), hit.id, !was);
+  }
   /* Completing a set with work still to come starts the rest that follows it. */
   var allDone = a.filter(Boolean).length >= nSets;
   if(a[k] && !allDone && restSec) armRest(restSec);
-  /* A circuit is walked machine by machine, so a ticked round moves on by
-     itself and wraps from the last machine back to the first. */
-  var sess = currentSession();
-  if(a[k] && sess && sess.circuit && !sessionComplete(sess)){
-    goRun((i + 1) % sess.exercises.length, sess.exercises.length);
-    return;
-  }
   renderStage();
 }
 
@@ -587,7 +629,8 @@ function sessionComplete(sess){
 }
 function allDoneHTML(sess){
   return sessionComplete(sess)
-    ? '<div class="alldone" role="status">Session complete. Now tick it off in your calendar.</div>'
+    ? '<div class="alldone" role="status">' +
+      (sess.weekly ? "Session complete. Ticked off for this week." : "Session complete. Now tick it off in your calendar.") + '</div>'
     : '';
 }
 
@@ -675,7 +718,8 @@ function renderPills(){
      different meanings wearing the same clothes. It has its own button below
      the session now. */
   var locs = locsFor(person());
-  wrap.hidden = locs.length < 2;
+  /* A weekly list already names every session, wherever it is trained. */
+  wrap.hidden = locs.length < 2 || PW.week(T.sessions, person()).list.length > 0;
   locs.forEach(function(loc){
     var lbl = LOC_LABEL[loc];
     var p = el("button", "pill",
@@ -756,7 +800,7 @@ function exHTML(e, mate, mateName){
     demo + '</div>' +
     '<div class="tag-row">' +
       tierTag +
-      '<span class="tag sr">' + esc(e.sets) + (e.reps ? ' × ' + esc(e.reps) : ' rounds') + '</span>' +
+      '<span class="tag sr">' + esc(e.sets) + ' × ' + esc(e.reps) + '</span>' +
       '<span class="tag">' + esc(FOCUS_LABEL[e.focus]) + '</span>' +
       tagHTML(e.extras) +
     '</div>' +
@@ -801,7 +845,7 @@ function runnerHTML(sess){
     var xs = parseInt(x.sets, 10) || 0;
     var allTicked = xs > 0 && setsArr(n, xs).filter(Boolean).length >= xs;
     return '<button type="button" class="run-dot' + (n === i ? " on" : "") +
-      (((n < i && !sess.circuit) || allTicked) ? " done" : "") + '" data-go="' + n + '" ' +
+      ((n < i || allTicked) ? " done" : "") + '" data-go="' + n + '" ' +
       'aria-label="Exercise ' + (n+1) + ': ' + esc(x.name) + '"' +
       (n === i ? ' aria-current="true"' : '') + '></button>';
   }).join("");
@@ -812,13 +856,13 @@ function runnerHTML(sess){
   var setPills = done.map(function(on, k){
     return '<button type="button" class="set-pill' + (on ? " on" : "") + '" ' +
       'data-set="' + k + '" aria-pressed="' + on + '" ' +
-      'aria-label="' + (sess.circuit ? "Round " : "Set ") + (k+1) + (on ? ", done — tap to undo" : "") + '">' +
+      'aria-label="Set ' + (k+1) + (on ? ", done — tap to undo" : "") + '">' +
       '<span class="set-n">' + (k+1) + '</span>' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
     '</button>';
   }).join("");
   var trackHTML = '<div class="run-track" data-n="' + nSets + '">' +
-    '<div class="track-head"><span class="track-lbl">' + (sess.circuit ? "Rounds" : "Sets") + ' done</span>' +
+    '<div class="track-head"><span class="track-lbl">Sets done</span>' +
       '<span class="track-count"><b>' + nDone + '</b> / ' + nSets + '</span></div>' +
     '<div class="track-pills">' + setPills + '</div>' +
   '</div>';
@@ -848,9 +892,7 @@ function runnerHTML(sess){
     '<div class="run-nav">' +
       '<button type="button" class="run-prev" data-go="' + (i - 1) + '"' +
         (i === 0 ? " disabled" : "") + '>&larr; Back</button>' +
-      (i === ex.length - 1 && sess.circuit && !sessionComplete(sess)
-        ? '<button type="button" class="run-next" data-go="0">First station &rarr;</button>'
-        : i === ex.length - 1
+      (i === ex.length - 1
         ? '<button type="button" class="run-fin" id="runExit2">Finish</button>'
         : '<button type="button" class="run-next" data-go="' + (i + 1) + '">Next &rarr;</button>') +
     '</div>' +
@@ -929,7 +971,8 @@ function renderStage(){
     return r.day === todayKey();
   })[0];
   var restBanner = "";
-  if(!tkey && state.loc !== "guide"){
+  var week = PW.week(T.sessions, who);
+  if(!week.list.length && !tkey && state.loc !== "guide"){
     restBanner = '<div class="today-note">' +
       (rhythm && rhythm.type !== "training"
         ? 'Today is <b>' + esc(rhythm.what || "a rest day") + '</b> — nothing to train.'
@@ -952,7 +995,12 @@ function renderStage(){
       return exHTML(e, partnerSess[e.name], sess.partner);
     }).join("");
   } else if(sess.circuit){
-    body = sess.exercises.map(function(e){ return exHTML(e); }).join("");
+    /* The machines count and guide, so there is nothing to tick per station:
+       the list is a reminder of the order, the week's tick is the log. */
+    body = sess.exercises.length < 2 ? '' : '<ol class="stations">' + sess.exercises.map(function(e, i){
+      return '<li><span>' + (i + 1) + '</span><b>' + esc(e.name) + '</b>' +
+        (e.ref ? '<i>' + esc(e.ref) + '</i>' : '') + '</li>';
+    }).join("") + '</ol>';
   } else {
     body =
       '<div class="tier-head"><span class="tier-dot primary"></span><span class="tier-name">Primary</span>' +
@@ -974,13 +1022,18 @@ function renderStage(){
   }
 
   stage.innerHTML =
-    '<div class="sess-tabs" role="tablist">' + tabs + '</div>' +
+    (week.list.length ? weekHTML(week)
+      : '<div class="sess-tabs" role="tablist">' + tabs + '</div>') +
     restBanner +
     '<div class="sess-head"><div class="sess-title">' + esc(sess.title) +
-    (sess.durationMin ? '<span class="sess-dur">' + esc(sess.exercises.length) +
-      ' exercises &middot; ~' + esc(sess.durationMin) + ' min</span>' : '') + '</div>' +
+    (sess.durationMin ? '<span class="sess-dur">' + (sess.exercises.length > 1 ? esc(PW.size(sess)) + ' &middot; ' : '') +
+      '~' + esc(sess.durationMin) + ' min</span>' : '') + '</div>' +
     '<div class="sess-focus">' + esc(sess.focus) + '</div>' +
-    '<button type="button" class="startbtn" id="startBtn">Start session &rarr;</button>' +
+    (sess.circuit
+      ? (week.list.some(function(x){ return x.key === state.sess && x.done; }) ? ''
+        : '<button type="button" class="startbtn" data-wkdone="' + esc(state.sess) +
+          '" aria-pressed="false">Done</button>')
+      : '<button type="button" class="startbtn" id="startBtn">Start session &rarr;</button>') +
     '</div>' +
     allDoneHTML(sess) +
     (sess.note ? '<div class="opt-banner">' + esc(sess.note) + '</div>' : '') +
@@ -993,9 +1046,62 @@ function renderStage(){
   var sb = document.getElementById("startBtn");
   if(sb) sb.addEventListener("click", function(){ startRun(state.sess); window.scrollTo(0,0); });
 
+  stage.querySelectorAll("[data-wk]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.loc = b.dataset.loc; setSess(b.dataset.wk);
+    });
+  });
+  stage.querySelectorAll("[data-wkdone]").forEach(function(b){
+    b.addEventListener("click", function(){
+      PW.markWeek(person(), b.dataset.wkdone, b.getAttribute("aria-pressed") !== "true");
+      renderStage();
+      var again = document.querySelector('.wk-tick[data-wkdone="' + b.dataset.wkdone + '"]');
+      if(again) again.focus({ preventScroll:true });
+    });
+  });
   stage.querySelectorAll("[data-sess]").forEach(function(t){
     t.addEventListener("click", function(){ setSess(t.getAttribute("data-sess")); });
   });
+}
+
+/* Stand-ins, extras, travel: there when wanted, never owed. */
+function othersHTML(){
+  var rows = "", open = false;
+  locsFor(person()).forEach(function(loc){
+    sessionsFor(loc, person()).forEach(function(s){
+      if(s.data.weekly) return;
+      if(state.sess === s.key) open = true;
+      rows += '<div class="wk-row"><button type="button" class="wk-pick" data-wk="' + esc(s.key) +
+        '" data-loc="' + esc(loc) + '" aria-pressed="' + (state.sess === s.key) + '"><b>' +
+        esc(s.data.title) + '</b><span>' + esc(s.data.day) + '</span></button></div>';
+    });
+  });
+  return rows && '<details class="wk-more"' + (open ? ' open' : '') +
+    '><summary>Other sessions</summary>' + rows + '</details>';
+}
+
+/* The week as a list to tick off, in place of tabs with days on them. */
+function weekHTML(w){
+  return '<div class="week"><div class="wk-head"><b>This week</b><span>' + w.nDone + ' of ' +
+    w.list.length + ' done</span></div>' +
+    '<div class="pw-progress" aria-hidden="true">' + w.list.map(function(x, i){
+      return '<i' + (i < w.nDone ? ' class="on"' : '') + '></i>';
+    }).join("") + '</div>' +
+    w.list.map(function(x){
+      var s = x.data;
+      return '<div class="wk-row' + (x.done ? " done" : "") + '">' +
+        '<button type="button" class="wk-pick" data-wk="' + esc(x.key) + '" data-loc="' + esc(x.loc) +
+          '" aria-pressed="' + (state.sess === x.key) + '"><b>' + esc(s.title) + '</b><span>' +
+          (x.done ? "Done" : PW.size(s) +
+            (w.next && w.next.id === x.id ? " · next" : "")) + '</span></button>' +
+        '<button type="button" class="wk-tick" data-wkdone="' + esc(x.id) + '" aria-pressed="' + x.done +
+          '" aria-label="Done this week: ' + esc(s.title) + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>';
+    }).join("") +
+    (w.next && w.yesterday && !w.today
+      ? '<p class="wk-hint">You trained yesterday. A day in between is better, but it is your call.</p>' : '') +
+    (!w.next ? '<p class="wk-hint">All done. The list starts again on Monday.</p>' : '') +
+    othersHTML() + '</div>';
 }
 
 function profileHTML(){

@@ -215,7 +215,7 @@ SHARED_CSS = """
   .sr-state.due,.sr-state.late,.sr-state.unknown{color:var(--accent);font-weight:600}
   .sr-btn{
     grid-column:2;grid-row:2;justify-self:end;
-    min-height:36px;padding:0 14px;border-radius:10px;
+    min-height:var(--tap);padding:0 14px;border-radius:10px;
     font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
   }
   .sr-btn.dobtn{background:var(--accent);border:1px solid var(--accent);color:var(--bg)}
@@ -286,6 +286,9 @@ __CSS__
   ol.steps li{grid-template-columns:52px 1fr;align-items:center;gap:14px;padding:13px 16px}
   ol.steps li.tickable{grid-template-columns:52px 1fr var(--tap)}
   .pw-tile{position:relative}
+  h1{margin-bottom:16px}
+  details.how{background:none;border:0;border-radius:0;margin:0;overflow:visible}
+  details.how > summary{padding:0;min-height:var(--tap);display:flex;align-items:center;gap:10px}
   ol.steps .pw-tile .n{
     position:absolute;left:-6px;top:-6px;min-width:21px;height:21px;border-radius:11px;
     display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);
@@ -314,7 +317,6 @@ __CSS__
 </div>
 
 <h1>Skincare</h1>
-<p class="sub" id="sub"></p>
 
 <div id="season"></div>
 <div class="days" id="days"></div>
@@ -354,9 +356,25 @@ function markDone(id){
   var iso = d.getFullYear() + "-" +
             String(d.getMonth()+1).padStart(2,"0") + "-" +
             String(d.getDate()).padStart(2,"0");
-  try{ localStorage.setItem(doneKey(id), iso); }catch(e){}
+  try{
+    /* The date before this one, so taking a tick back restores it. */
+    var old = localStorage.getItem(doneKey(id));
+    if(old && old !== iso) localStorage.setItem(doneKey(id) + ".prev", old);
+    localStorage.setItem(doneKey(id), iso);
+  }catch(e){}
 }
-function clearDone(id){ try{ localStorage.removeItem(doneKey(id)); }catch(e){} }
+function clearDone(id){
+  try{
+    var prev = localStorage.getItem(doneKey(id) + ".prev");
+    if(prev) localStorage.setItem(doneKey(id), prev); else localStorage.removeItem(doneKey(id));
+    localStorage.removeItem(doneKey(id) + ".prev");
+  }catch(e){}
+}
+
+/* "High Focus Shot (MFU)" is the step "High Focus Shot (600–1200 shots …)". */
+function isTreatment(t, step){
+  return typeof step === "string" && step.indexOf(t.title.split(" (")[0]) === 0;
+}
 
 /* Returns {state, days, label} where state is one of
    unknown | done | soon | due | late. */
@@ -537,13 +555,29 @@ function phaseHTML(r){
 function ruleHTML(rule){
   return '<div class="rule' + (rule.critical ? ' critical' : '') + '">' +
     '<div class="rt">' + (rule.critical ? '&#9888; ' : '') + esc(rule.title) + '</div>' +
-    '<p>' + esc(rule.rule) + '</p></div>';
+    '<p>' + esc(rule.short || rule.rule) + '</p></div>';
+}
+
+/* One step: name and product, the instruction behind a tap. It stays open
+   where it is the step itself (waiting, no product) or where doing it wrong
+   irritates (tonight's active). Eunice's steps are single strings; whatever
+   follows the name becomes the small line. */
+function stepHTML(s){
+  if(typeof s === "string"){
+    var m = /^(.+?)(?: \\(| — |, )(.+)$/.exec(s);
+    return '<div class="t">' + esc(m ? m[1] : s) + '</div>' +
+      (m ? '<div class="p">' + esc(m[2].replace(")", "")) + '</div>' : '');
+  }
+  var head = '<div class="t' + (s.isActive ? ' active-step' : '') + '">' + esc(s.step) + '</div>' +
+    (s.product ? '<div class="p">' + esc(s.product) + '</div>' : '');
+  var how = s.how ? '<div class="h">' + esc(s.how) + '</div>' : '';
+  return how && s.product && !s.isActive
+    ? '<details class="how"><summary><span>' + head + '</span></summary>' + how + '</details>' : head + how;
 }
 
 function renderStage(){
   var r = routine();
   var stage = document.getElementById("stage");
-  var sub = document.getElementById("sub");
   var seasonEl = document.getElementById("season");
   var isToday = state.day === todayKey();
   var when = isToday ? "Today" : DAY_LONG[state.day];
@@ -556,7 +590,6 @@ function renderStage(){
   /* Nothing recorded for this person yet — say so, don't show the other one's. */
   if(!r || (!r.am && !r.seasons)){
     seasonEl.innerHTML = "";
-    sub.textContent = "";
     stage.innerHTML = '<div class="card"><div class="empty">' +
       'No routine recorded for ' + esc(PW.PEOPLE[person()].name) + ' yet.' +
       '</div></div>';
@@ -569,12 +602,10 @@ function renderStage(){
   if(season){
     seasonEl.innerHTML = '<div class="season">' + esc(season.data.months) +
       ' &middot; <b>' + esc(season.key) + '</b></div>';
-    sub.textContent = season.data.goal;
     am = season.data.am;
     var ev = season.data.pmWeekly.filter(function(e){ return e.day === state.day; })[0];
     if(ev){ pmSteps = ev.steps; pmFocus = ev.focus; }
   } else {
-    sub.textContent = r.skinType || "";
     am = r.am;
     seasonEl.innerHTML = r.phases ? phaseHTML(r) : "";
     pmSteps = buildPhasedPM(r);
@@ -582,12 +613,7 @@ function renderStage(){
 
   /* Morning */
   var amBody = am && am.steps && am.steps.length
-    ? list("am", am.steps, function(s){
-        if(typeof s === "string") return '<div class="t">' + esc(s) + '</div>';
-        return '<div class="t">' + esc(s.step) + '</div>' +
-               (s.product ? '<div class="p">' + esc(s.product) + '</div>' : '') +
-               (s.how ? '<div class="h">' + esc(s.how) + '</div>' : '');
-      })
+    ? list("am", am.steps, stepHTML)
     : '<div class="empty">No morning routine recorded.</div>';
 
   var amExtra = "";
@@ -611,22 +637,12 @@ function renderStage(){
       (pmFocus ? '<span class="focus">' + esc(pmFocus) + '</span>' : '') +
       (restNight ? '<span class="focus">Rest night — no active</span>' : '') +
       '</div>' +
-      list("pm", pmSteps, function(s){
-        if(typeof s === "string") return '<div class="t">' + esc(s) + '</div>';
-        return '<div class="t' + (s.isActive ? ' active-step' : '') + '">' + esc(s.step) + '</div>' +
-               (s.product ? '<div class="p">' + esc(s.product) + '</div>' : '') +
-               (s.how ? '<div class="h">' + esc(s.how) + '</div>' : '');
-      }) + '</div>';
+      list("pm", pmSteps, stepHTML) + '</div>';
   } else {
     evening = '<div class="card"><div class="card-head"><span class="k">' +
       (isToday ? 'Tonight' : esc(DAY_LONG[state.day]) + ' evening') +
       '</span></div><div class="empty">No evening routine recorded.</div></div>';
   }
-  if(r.applicationRule){
-    evening += '<div class="rule"><div class="rt">How to apply</div><p>' +
-      esc(r.applicationRule) + '</p></div>';
-  }
-
   /* Inline only what you need to see before touching anything: rules tied to
      this specific day, plus the critical ones. The always-on advisory rules
      live in the disclosure below, so nothing appears twice. */
@@ -639,7 +655,8 @@ function renderStage(){
 
   /* Everything else, behind a tap */
   var details = "";
-  var allRules = (r.safetyRules || []);
+  var allRules = (r.applicationRule ? [{ title:"How to apply", rule:r.applicationRule }] : [])
+    .concat(r.safetyRules || []);
   if(allRules.length){
     details += '<details><summary>All rules (' + allRules.length + ')</summary><div class="dl">' +
       allRules.map(function(x){
@@ -674,10 +691,19 @@ function renderStage(){
      then forget about entirely, since nothing else on the page would tell
      you. Only rendered when the person actually has any (Eunice today). */
   var weekly = "";
-  if(r.weeklyTreatments && r.weeklyTreatments.length){
+  /* A device that is one of today's steps is logged by ticking that step. */
+  var todays = pmSteps || [];
+  if(season && !isToday){
+    var tev = season.data.pmWeekly.filter(function(e){ return e.day === todayKey(); })[0];
+    todays = tev ? tev.steps : [];
+  }
+  var loose = (r.weeklyTreatments || []).filter(function(t){
+    return !todays.some(function(s){ return isTreatment(t, s); });
+  });
+  if(loose.length){
     weekly = '<div class="card"><div class="card-head">' +
       '<span class="k">Weekly check</span></div>' +
-      r.weeklyTreatments.map(function(t){
+      loose.map(function(t){
         var d = dueState(t);
         return '<div class="schedrow">' +
           '<div class="sr-name">' + esc(t.title) + '</div>' +
@@ -721,6 +747,9 @@ function renderStage(){
       b.setAttribute("aria-pressed", String(on));
       if(on) ticks[b.dataset.tick] = true; else delete ticks[b.dataset.tick];
       saveTicks(ticks);
+      (routine().weeklyTreatments || []).forEach(function(t){
+        if(isTreatment(t, b.dataset.tick.split("|")[1])){ if(on) markDone(t.id); else clearDone(t.id); }
+      });
       paintAllDone(b.closest(".card"));
     });
   });
